@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Meet Course · TECNOVARA</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="canonical" href="https://tecnovara.vercel.app/en/googlemeetcourse/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TECNOVARA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Google Meet Course · TECNOVARA">
+<meta property="og:description" content="Free Google Meet course: learn how to create an online meeting and invite other people, step by step. With a free completion certificate from TECNOVARA.">
+<meta property="og:url" content="https://tecnovara.vercel.app/en/googlemeetcourse/">
+<meta property="og:image" content="https://tecnovara.vercel.app/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2f5bff">
+<meta name="description" content="Free Google Meet course: learn how to create an online meeting and invite other people, step by step. With a free completion certificate from TECNOVARA.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#f4f6fb;--surf:#fff;--ink:#14213d;--mut:#4d5a78;--line:#d9dfec;--acc:#2f5bff;--acc2:#ffc93c;--ok:#0f8a5f;--bad:#c0392b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1730;--surf:#18223f;--ink:#eef1fa;--mut:#a9b4d0;--line:#2c3860;--acc:#7b97ff;--ok:#4cd1a0;--bad:#ff8a7a}}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+header.hero{padding:48px 20px 36px;max-width:1100px;margin:auto}
+.brand{font:700 18px "Bricolage Grotesque",sans-serif;color:var(--acc)}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);margin:18px 0 12px}
+.hero p{max-width:60ch;color:var(--mut);margin:0 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tags span{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:15px}
+.tags .free{background:var(--acc2);border-color:var(--acc2);color:#14213d;font-weight:600}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:600}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0f1730}}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:1100px;margin:20px auto 0;padding:0 20px 60px;display:grid;grid-template-columns:290px 1fr;gap:28px;align-items:start}
+nav.side{position:sticky;top:12px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px}
+nav.side h2{font-size:1.05rem;margin-bottom:6px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 12px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+nav.side ol{list-style:none;margin:0;padding:0}
+nav.side li button{width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:8px;display:flex;gap:10px;font-size:15px;line-height:1.35}
+nav.side li button:hover{background:var(--bg)}
+nav.side li button[aria-current=true]{background:var(--acc);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.side li button[aria-current=true]{color:#0f1730}}
+nav.side .n{font-weight:700;min-width:1.4em}
+nav.side li.done .n::after{content:"✓";color:var(--ok);margin-left:2px}
+nav.side li button[aria-current=true] .n::after{color:inherit}
+main.lesson{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:30px;min-width:0}
+main h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:14px}
+main h3{font-size:1.2rem;margin:26px 0 8px}
+main p,main li{max-width:68ch}
+main ul,main ol{padding-left:22px}
+.ex{border-left:5px solid var(--acc2);background:var(--bg);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.ex b{display:block}
+.note{border:1px dashed var(--mut);border-radius:10px;padding:10px 14px;font-size:15px;color:var(--mut);margin:18px 0}
+figure{margin:20px 0}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;display:block}
+figure svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.quiz{margin-top:30px;border-top:2px solid var(--line);padding-top:20px}
+.q{margin:16px 0}
+.q p{font-weight:600;margin:0 0 6px}
+.q label{display:block;padding:6px 10px;border-radius:8px;cursor:pointer}
+.q label:hover{background:var(--bg)}
+.fb{font-size:15px;margin-top:6px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.cert{border:3px double var(--acc);border-radius:14px;padding:30px;text-align:center;margin-top:20px}
+.cert h3{font-size:1.8rem}
+.cert .nm{font:700 2rem "Bricolage Grotesque",sans-serif;margin:12px 0}
+input[type=text]{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,320px)}
+footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-size:14px}
+@media(max-width:820px){.app{grid-template-columns:1fr}nav.side{position:static}main.lesson{padding:20px}}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;left:0;top:0;width:100%}}
+
+.topbar{border-bottom:1px solid var(--line);background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
+.topbar .in{max-width:1100px;margin:auto;padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.topbar a{text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.topbar .brand{font:700 21px "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.topbar .brand b{color:var(--acc)}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+.hero2{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:56px 20px 48px;max-width:1100px;margin:auto}
+.hero2 h1{font-size:clamp(2.6rem,7vw,4.6rem);letter-spacing:-.02em;margin:0 0 14px}
+.hero2 p{color:var(--mut);font-size:1.15rem;max-width:52ch;margin:0 0 22px}
+.ficha{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+.ficha dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
+.ficha dt{color:var(--mut);font-size:15px}
+.ficha dd{margin:0;font-weight:600}
+.ficha dd.free{background:var(--acc2);color:#14213d;display:inline-block;border-radius:6px;padding:0 10px;justify-self:start}
+.band{background:var(--surf);border-block:1px solid var(--line);padding:52px 0;margin-bottom:44px}
+.band h2,.info h2,.go h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:14px}
+.one{max-width:760px}.canva{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.canva img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:var(--bg);min-height:120px}
+.canva p{margin:0 0 12px;max-width:58ch}
+.canva ul{padding-left:20px;margin:0 0 12px}
+.info{margin-bottom:44px}
+.info .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.info .col{border-top:3px solid var(--acc);padding-top:12px}
+.info h3{font-size:1.2rem;margin-bottom:6px}
+.info .col p,.info .col ul{margin:0;color:var(--mut)}
+.info .col ul{padding-left:18px}
+.go{max-width:1100px;margin:0 auto 18px;padding:0 20px}
+.go p{color:var(--mut);margin:0}
+@media(max-width:820px){.hero2,.canva{grid-template-columns:1fr}.hero2{padding-top:36px}}
+.heroside{display:grid;gap:16px}.heroimg{width:100%;height:auto;max-height:260px;object-fit:contain;display:block;border-radius:14px}
+.canva img{max-height:460px;object-fit:contain}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Google Meet Course", "description": "Free Google Meet course: learn how to create an online meeting and invite other people, step by step. With a free completion certificate from TECNOVARA.", "url": "https://tecnovara.vercel.app/en/googlemeetcourse/", "inLanguage": "en", "isAccessibleForFree": true, "educationalLevel": "Beginner", "provider": {"@type": "Organization", "name": "TECNOVARA", "url": "https://tecnovara.vercel.app/en/"}, "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "USD"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
+</head>
+<body>
+<div class="topbar"><div class="in"><a class="brand" href="/en/">TECNO<b>VARA</b></a><a href="/en/courses/">← All courses</a></div></div>
+
+<header class="hero2">
+  <div>
+    <h1>Google Meet Course <small style="display:block;font-size:.45em;color:var(--mut);margin-top:6px">How to create a meeting</small></h1>
+    <p>Learn how to create an online meeting with Google Meet and invite other people, step by step.</p>
+    <button class="btn" id="start">Start the course</button>
+  </div>
+  <aside class="ficha" aria-label="Course details">
+    <dl>
+      <dt>Category</dt><dd>Digital tools</dd>
+      <dt>Level</dt><dd>Beginner</dd>
+      <dt>Price</dt><dd class="free">100% free</dd>
+      <dt>Format</dt><dd>Self-paced</dd>
+      <dt>Lessons</dt><dd>5</dd>
+      <dt>Certificate</dt><dd>Free, issued by TECNOVARA</dd>
+    </dl>
+    <div style="margin-top:14px;font-size:15px;color:var(--mut)">What do you think of this course?</div>
+    <div class="valora" data-rating="google-meet" data-schema="1"></div>
+  </aside>
+</header>
+
+<section class="band" aria-labelledby="what-is">
+  <div class="wrap one">
+    <h2 id="what-is">What is Google Meet?</h2>
+    <p>Google Meet is a free Google service for video calls and online meetings. It's used for distance classes, chats with family, or work meetings.</p>
+    <p>It works in the browser and also on your phone. To use it you need a Google account and, if you want to be seen and heard, a camera and a microphone.</p>
+    <p>If you don't know how to sign in to your account yet, see the <a href="/en/gmailcourse/part2/">Gmail Course (Part 2)</a>.</p>
+  </div>
+</section>
+
+<section class="info wrap" aria-labelledby="how-it-works">
+  <h2 id="how-it-works">How the course works</h2>
+  <div class="cols">
+    <div class="col"><h3>Practical lessons</h3><p>Three simple steps, with images and examples, to create your meeting and invite other people.</p></div>
+    <div class="col"><h3>Assessment</h3><ul><li>Quizzes in some lessons.</li><li>Practical activity.</li><li>Final project: create a meeting.</li></ul></div>
+    <div class="col"><h3>Free certificate</h3><p>Complete all lessons and pass the final assessment to get your completion certificate.</p></div>
+  </div>
+</section>
+
+<div class="go"><h2>Start now</h2><p>Pick a lesson from the menu or follow the order using the "Complete and continue" button.</p></div>
+
+
+<div class="app" id="course">
+  <nav class="side" aria-label="Course lessons">
+    <h2>Syllabus</h2>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pbar"><i></i></div>
+    <div id="ptxt" style="font-size:14px;color:var(--mut)"></div>
+    <button class="btn alt" id="reset" style="margin:10px 0;padding:6px 12px;font-size:14px">Reset progress</button>
+    <ol id="menu"></ol>
+  </nav>
+  <main class="lesson" id="lesson" tabindex="-1"></main>
+</div>
+
+<footer>
+  TECNOVARA is an independent educational platform and has no official partnership with Google or Google Meet. Google Meet is a trademark of its respective owners. Its interface changes over time, so button names may vary slightly.
+</footer>
+
+<script>
+/* ---------- Lessons ---------- */
+const FIG={};
+const I=(src,alt)=>`<figure><img src="/assets/${src}" alt="${alt}" loading="lazy"></figure>`;
+const L=[
+{t:"What is an online meeting",h:`<p>An online meeting is a video call where several people see and hear each other from different places. Google Meet lets you create one for free.</p>
+<h3>What is it for?</h3><ul><li>Taking a class or doing group homework at a distance.</li><li>Talking with family or friends.</li><li>Holding work meetings.</li></ul>
+<div class="ex"><b>Practical example</b>Your study group can't meet in person. You create a meeting, share the link, and everyone joins from home.</div>
+<h3>Stay safe</h3><p>Share the link or code of your meeting only with the people you want to invite. If you are a minor, ask an adult to stay with you.</p>
+<h3>Activity</h3><p>Think of a trusted person you'd like to have your first meeting with, and write down their email.</p>`},
+{t:"Step 1: Search for and open Google Meet",h:`<ol><li>Open your preferred browser.</li><li>In the search bar, type <b>Google Meet</b>.</li><li>Open the official Google result.</li></ol>
+${I("GoogleMeet1.png","Searching for Google Meet in the browser")}
+<div class="note">Watch out for fake pages: the official address belongs to google.com. If something looks odd, don't type your password.</div>`},
+{t:"Step 2: Sign in and start a meeting",h:`<p>Now start your meeting.</p>
+<ol><li>Sign in with your Google account.</li><li>Click <b>New</b>.</li></ol>
+${I("GoogleMeet2.png","New button in Google Meet")}
+<ol start="3"><li>Choose <b>Start an instant meeting</b>.</li></ol>
+${I("GoogleMeet3.png","Start an instant meeting option in Google Meet")}
+<div class="note">If you don't know how to sign in to your account, see the <a href="/en/gmailcourse/part2/">Gmail Course (Part 2)</a>. Your browser may ask for permission to use the camera and microphone; allow it if you want to be seen and heard.</div>
+<div class="ex"><b>Practical example</b>You click New, choose Start an instant meeting, and your meeting opens in a new screen.</div>`},
+{t:"Step 3: Invite other people",q:"m4",h:`<p>A meeting needs participants. There are two ways to invite them.</p>
+<h3>With the meeting code</h3><p>The meeting link ends with a code made of letters, for example <b>abc-defg-hij</b>. Get that code from the link and send it to the people so they can join.</p>
+<h3>With their email</h3><p>If you prefer, click <b>Add people</b> (the option appears from your profile picture, in the corner) and enter the email address of the person you want to invite.</p>
+${I("GoogleMeet4.png","Adding people to a Google Meet meeting")}
+<div class="ex"><b>Practical example</b>You copy the code abc-defg-hij, send it to your classmate by message, and she joins the meeting with it.</div>
+<div class="note">Google may change the location or name of these options. Look carefully at what's on screen.</div>
+<div class="note">Don't post the link on social media or give it to strangers. That way you avoid uninvited people joining.</div>`},
+{t:"Final project: create a meeting",final:1,q:"fin",h:`<h3>The challenge</h3><p>Create a test meeting and invite a trusted person.</p>
+<ol><li>Search for Google Meet and open it.</li><li>Sign in with your Google account.</li><li>Click "New" and then "Start an instant meeting".</li><li>Get the code from the meeting link, or use "Add people" and type their email.</li><li>Send the code or the invitation to the person.</li></ol>
+<div class="note">If you are a minor, ask an adult to stay with you and share the meeting only with people you know.</div>
+<h3>Final assessment</h3><p>Answer this quiz. You need at least 3 out of 4 correct answers. When you finish, you'll go to your achievement and can generate your certificate.</p>`}
+];
+
+const Q={
+m4:[["Where can you get the meeting code?",["In the taskbar","In the meeting link","In the trash"],1],["Who should you share the link or code with?",["Only the people you want to invite","Anyone","No one, it's forbidden"],0]],
+fin:[["Which button do you click after signing in with your account?",["New","Compose","File"],0],["Which option do you choose to start a meeting instantly?",["Download document","Create form","Start an instant meeting"],2],["What do you need to use Google Meet?",["A Google account","A paid subscription","A mandatory special program"],0],["How do you invite someone by email?",["Using Add people and entering their email","Giving them your password","Deleting the meeting"],0]]
+};
+
+/* ---------- State (optional storage, with protection) ---------- */
+let st={cur:0,done:[],quiz:{}};
+try{const s=localStorage.getItem("tecnovara-meet");if(s)st=JSON.parse(s)}catch(e){}
+if(!st||typeof st!=="object")st={cur:0,done:[],quiz:{}};if(!Array.isArray(st.done))st.done=[];if(!st.quiz||typeof st.quiz!=="object")st.quiz={};if(!(st.cur>=0&&st.cur<L.length))st.cur=0;
+const save=()=>{try{localStorage.setItem("tecnovara-meet",JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+function menu(){
+  $("menu").innerHTML=L.map((l,i)=>`<li class="${st.done.includes(i)?"done":""}"><button data-i="${i}" ${i===st.cur?'aria-current="true"':""}><span class="n">${i+1}.</span><span>${l.t}</span></button></li>`).join("");
+  const p=Math.round(st.done.length/L.length*100);
+  $("pbar").firstElementChild.style.width=p+"%";$("pbar").setAttribute("aria-valuenow",p);
+  $("ptxt").textContent=st.done.length+" of "+L.length+" lessons completed";
+}
+function render(){
+  const l=L[st.cur];let body=l.h.replace("FIGURE",l.f?FIG[l.f]:"");
+  if(l.f&&!l.h.includes("FIGURE"))body+=FIG[l.f];
+  let q="";
+  if(l.q){const qs=Q[l.q],r=st.quiz[l.q];
+    q=`<div class="quiz"><h3>${l.final?"Final assessment":"Module quiz"}</h3>`+qs.map((x,i)=>`<div class="q"><p>${i+1}. ${x[0]}</p>${x[1].map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>`<label><input type="radio" name="${l.q}${i}" value="${j}"> ${o}</label>`).join("")}</div>`).join("")+`<button class="btn" id="chk">Check answers</button><div class="fb" id="fb" aria-live="polite">${r?r.msg:""}</div></div>`}
+  const cert=l.final?`<div id="certbox"></div>`:"";
+  $("lesson").innerHTML=`<h2>${st.cur+1}. ${l.t}</h2>${body}${q}${cert}<div class="nav2"><button class="btn alt" id="prev" ${st.cur?"":"disabled"}>Previous</button><button class="btn" id="next">${st.cur<L.length-1?"Complete and continue":"Complete lesson"}</button></div>`;
+  if(l.final)certUI();
+  menu();save();
+}
+function ready(){return L.slice(0,-1).every((_,i)=>st.done.includes(i))&&st.quiz.fin&&st.quiz.fin.pass}
+function certUI(){
+  $("certbox").innerHTML=ready()?`<div class="note" aria-live="polite">You meet all the requirements. Press "Complete lesson" to go to your achievement and get your certificate.</div>`:`<div class="note" aria-live="polite">To finish the course you must complete lessons 1 to 4 and pass the final assessment.</div>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="reset"){if(confirm("Delete your progress for this course? This cannot be undone.")){try{localStorage.removeItem("tecnovara-meet")}catch(err){}st={cur:0,done:[],quiz:{}};render();$("lesson").focus()}return}
+  if(b.dataset.i){st.cur=+b.dataset.i;render();$("lesson").focus();return}
+  if(b.id==="start"){$("course").scrollIntoView();return}
+  if(b.id==="prev"){st.cur--;render();$("lesson").focus()}
+  if(b.id==="next"){if(!st.done.includes(st.cur))st.done.push(st.cur);save();if(st.cur===L.length-1){if(ready()){location.href="/en/googlemeetcourse/logrado/";return}render();return}st.cur++;render();$("lesson").scrollIntoView();$("lesson").focus()}
+  if(b.id==="chk"){const k=L[st.cur].q,qs=Q[k];let n=0,miss=0;
+    qs.forEach((x,i)=>{const s=document.querySelector(`input[name="${k}${i}"]:checked`);if(!s)miss++;else if(+s.value===x[2])n++});
+    if(miss){$("fb").innerHTML='<span class="bad">Answer all the questions.</span>';return}
+    const need=k==="fin"?3:qs.length-(qs.length>2?1:0),pass=n>=need;
+    const msg=`<span class="${pass?"ok":"bad"}">You got ${n} out of ${qs.length}. ${pass?"Passed!":"Review the lesson and try again."}</span>`;
+    st.quiz[k]={pass,msg,n,total:qs.length};try{var ac=JSON.parse(localStorage.getItem("tecnovara-aciertos")||"{}");ac["tecnovara-meet"]=ac["tecnovara-meet"]||{};ac["tecnovara-meet"][k]={n:n,t:qs.length};localStorage.setItem("tecnovara-aciertos",JSON.stringify(ac))}catch(err){}$("fb").innerHTML=msg;save();if(L[st.cur].final)certUI()}
+});
+render();
+if(st.done.length&&$("start"))$("start").textContent="Continue the course";
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+<script src="/en/ratings.js" defer></script>
+<script src="/lang-float.js" defer></script>
+</body>
+</html>
