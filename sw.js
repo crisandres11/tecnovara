@@ -1,5 +1,6 @@
-const V = "tecnovara-v16";
+const V = "tecnovara-v17";
 const PRE = [
+  /* ---------- Spanish ---------- */
   "/", "/cursos/", "/contacto/", "/noticias/", "/noticias/tecnovara1", "/clase/", "/prueba/",
   "/cursodecanva/", "/cursodecanva/logrado/",
   "/cursodecanva/parte2/", "/cursodecanva/parte2/logrado/",
@@ -12,7 +13,25 @@ const PRE = [
   "/cursodegooglemeet/", "/cursodegooglemeet/logrado/",
   "/cursodeclassroom/", "/cursodeclassroom/logrado/",
   "/cursodegoogledrive/seccion2/parte1/", "/cursodegoogledrive/seccion2/parte1/logrado/",
-  "/favicon.ico", "/valoraciones.js", "/assets/Star.png", "/assets/StarNoColor.png", "/assets/icon-192.png", "/assets/icon-512.png",
+
+  /* ---------- English ---------- */
+  "/en/", "/en/courses/", "/en/courses/part2/",
+  "/en/contact/", "/en/news/", "/en/news/tecnovara1",
+  "/en/canvacourse/", "/en/canvacourse/logrado/",
+  "/en/canvacourse/part2/", "/en/canvacourse/part2/logrado/",
+  "/en/gmailcourse/", "/en/gmailcourse/logrado/",
+  "/en/gmailcourse/part2/", "/en/gmailcourse/part2/logrado/",
+  "/en/gmailcourse/part3/", "/en/gmailcourse/part3/logrado/",
+  "/en/googleformscourse/", "/en/googleformscourse/logrado/",
+  "/en/googledocscourse/", "/en/googledocscourse/logrado/",
+  "/en/googledocscourse/section2/part2/", "/en/googledocscourse/section2/part2/logrado/",
+  "/en/googlemeetcourse/", "/en/googlemeetcourse/logrado/",
+  "/en/classroomcourse/", "/en/classroomcourse/logrado/",
+  "/en/googledrivecourse/section2/part1/", "/en/googledrivecourse/section2/part1/logrado/",
+
+  /* ---------- shared assets ---------- */
+  "/favicon.ico", "/valoraciones.js", "/ratings.js",
+  "/assets/Star.png", "/assets/StarNoColor.png", "/assets/icon-192.png", "/assets/icon-512.png",
   "/assets/Canva.png", "/assets/Canva1.png", "/assets/Canva2.png",
   "/assets/CanvaPanel.png", "/assets/CanvaTama%C3%B1o.png", "/assets/CanvaColor.png", "/assets/CanvaCreado.png",
   "/assets/Gmail1.png", "/assets/Gmail2.png", "/assets/Gmail3.png", "/assets/Gmail4.png",
@@ -45,7 +64,7 @@ self.addEventListener("activate", function (e) {
   );
 });
 
-function guardar(req, res) {
+function save(req, res) {
   if (res && res.ok && !res.redirected) {
     var cp = res.clone();
     caches.open(V).then(function (c) { c.put(req, cp); });
@@ -57,31 +76,33 @@ self.addEventListener("fetch", function (e) {
   var r = e.request;
   if (r.method !== "GET" || r.headers.has("range")) return;
   var u = new URL(r.url);
-  if (u.origin !== location.origin) return; /* no tocar Firebase, fuentes, etc. */
+  if (u.origin !== location.origin) return; /* don't touch Firebase, fonts, etc. */
 
-  /* /prueba/curso/ID no es un archivo: se sirve la página /prueba/, que lee la dirección */
-  if (r.mode === "navigate" && /^\/prueba\/[^\/]+\/[^\/]+\/?$/.test(u.pathname)) {
+  /* /prueba/curso/ID is not a file: serve /prueba/ which reads the address
+     (same behaviour for /en/test/course/ID) */
+  if (r.mode === "navigate" && (/^\/prueba\/[^\/]+\/[^\/]+\/?$/.test(u.pathname) || /^\/en\/test\/[^\/]+\/[^\/]+\/?$/.test(u.pathname))) {
+    var fallback = u.pathname.startsWith("/en/") ? "/en/test/" : "/prueba/";
     e.respondWith(
-      fetch("/prueba/").then(function (res) { return guardar(new Request("/prueba/"), res); })
-        .catch(function () { return caches.match("/prueba/"); })
+      fetch(fallback).then(function (res) { return save(new Request(fallback), res); })
+        .catch(function () { return caches.match(fallback); })
     );
     return;
   }
 
-  /* Páginas y config.js: primero la red; si no hay internet, la copia guardada */
+  /* Pages and config.js: network first, fall back to cache */
   if (r.mode === "navigate" || u.pathname.endsWith("config.js")) {
     e.respondWith(
-      fetch(r).then(function (res) { return guardar(r, res); })
-        .catch(function () { return caches.match(r).then(function (m) { return m || caches.match("/"); }); })
+      fetch(r).then(function (res) { return save(r, res); })
+        .catch(function () { return caches.match(r).then(function (m) { return m || caches.match(u.pathname.startsWith("/en/") ? "/en/" : "/"); }); })
     );
     return;
   }
 
-  /* Imágenes y demás: copia guardada primero y se actualiza en segundo plano */
+  /* Images and everything else: cache first, update in background */
   e.respondWith(
     caches.match(r).then(function (m) {
-      var red = fetch(r).then(function (res) { return guardar(r, res); }).catch(function () { return m; });
-      return m || red;
+      var net = fetch(r).then(function (res) { return save(r, res); }).catch(function () { return m; });
+      return m || net;
     })
   );
 });
