@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("tecnovara-tema");
+      if (savedTheme === "dark" || savedTheme === "light") document.documentElement.setAttribute("data-theme", savedTheme);
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TECNOVARA · Free Digital Academy</title>
+  <meta name="description" content="TECNOVARA is an independent, free digital academy. Learn tech skills with simple courses, practical examples, and activities at your own pace.">
+  <link rel="canonical" href="https://tecnovara.vercel.app/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TECNOVARA">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="TECNOVARA · Digital Academy">
+  <meta property="og:description" content="Learn tech skills with free courses, simple explanations, and practical activities.">
+  <meta property="og:url" content="https://tecnovara.vercel.app/en/">
+  <meta property="og:image" content="https://tecnovara.vercel.app/assets/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2f5bff">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+  <style>
+    :root { --bg:#f4f6fb; --surf:#fff; --ink:#14213d; --mut:#4d5a78; --line:#d9dfec; --acc:#2f5bff; --acc2:#ffc93c; --onacc:#fff; }
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme=light]) { --bg:#0f1730; --surf:#18223f; --ink:#eef1fa; --mut:#a9b4d0; --line:#2c3860; --acc:#7b97ff; --onacc:#0f1730; }
+    }
+    :root[data-theme=dark] { --bg:#0f1730; --surf:#18223f; --ink:#eef1fa; --mut:#a9b4d0; --line:#2c3860; --acc:#7b97ff; --onacc:#0f1730; }
+    :root[data-theme=light] { color-scheme:light; }
+    :root[data-theme=dark] { color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:75px; }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.65 "Source Sans 3",system-ui,sans-serif; padding-bottom:env(safe-area-inset-bottom,0px); }
+    h1,h2,h3 { font-family:"Bricolage Grotesque",system-ui,sans-serif; line-height:1.1; margin:0; }
+    a { color:var(--acc); }
+    :focus-visible { outline:3px solid var(--acc2); outline-offset:3px; }
+    .wrap { max-width:1060px; margin:auto; padding:0 20px; }
+    .top { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top,0px); }
+    .top .wrap { display:flex; align-items:center; justify-content:space-between; min-height:60px; flex-wrap:wrap; gap:8px 16px; padding-top:6px; padding-bottom:6px; }
+    .logo { display:inline-flex; align-items:center; gap:10px; font:700 22px "Bricolage Grotesque",sans-serif; color:var(--ink); text-decoration:none; }
+    .logo b { color:var(--acc); }
+    .logo img { width:30px; height:30px; display:block; border-radius:6px; }
+    .top nav { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+    .top nav a { color:var(--ink); text-decoration:none; font-weight:600; font-size:16px; }
+    .top nav a:hover { color:var(--acc); }
+    .tema { font:inherit; font-size:15px; background:var(--surf); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:4px 8px; cursor:pointer; }
+    .hero { padding:70px 0 60px; position:relative; isolation:isolate; }
+    .hero h1 { font-size:clamp(2.6rem,8vw,5.4rem); max-width:14ch; letter-spacing:-.02em; }
+    .hero h1 span { background:linear-gradient(transparent 62%,var(--acc2) 62%) no-repeat 0 0 / 0% 100%; animation:marca .9s .7s ease forwards; }
+    .hero p { max-width:56ch; color:var(--mut); font-size:1.2rem; margin:22px 0 28px; }
+    .btn { display:inline-block; background:var(--acc); color:var(--onacc); text-decoration:none; font-weight:600; border:0; cursor:pointer; border-radius:10px; padding:13px 24px; font:600 17px "Source Sans 3",sans-serif; transition:transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .btn[hidden] { display:none; }
+    .btn:hover { transform:translateY(-3px); box-shadow:0 8px 22px rgba(47,91,255,.2); }
+    .btn:active { transform:translateY(0) scale(.98); }
+    .btn.alt { background:transparent; color:var(--ink); border:1px solid var(--line); margin-left:8px; }
+    .acciones { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .acciones .btn.alt { margin:0; }
+    .btn.dl { display:inline-flex; align-items:center; gap:10px; }
+    .btn.dl img { width:22px; height:22px; display:block; flex:none; }
+    .noticia { display:block; background:var(--surf); border:1px solid var(--line); border-left:5px solid var(--acc2); border-radius:0 14px 14px 0; padding:22px 24px; text-decoration:none; color:var(--ink); max-width:760px; transition:transform .25s ease, border-color .25s ease; }
+    .noticia:hover { transform:translateY(-4px); border-color:var(--acc); }
+    .noticia .meta { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; color:var(--mut); font-size:15px; margin-bottom:6px; }
+    .noticia .tag { background:var(--acc2); color:#14213d; font-weight:600; border-radius:6px; padding:0 10px; font-size:14px; }
+    .noticia h3 { font-size:1.5rem; margin-bottom:8px; }
+    .noticia p { margin:0 0 8px; color:var(--mut); }
+    .noticia .mas { color:var(--acc); font-weight:600; }
+    .vermas { margin-top:20px; }
+    .vermas .btn.alt { margin:0; }
+    .grafico { margin:0; max-width:700px; }
+    .grafico iframe { display:block; width:100%; height:500px; padding:0; margin:0; border:0 none; }
+    .grafico .cap { display:block; margin-top:16px; font:700 clamp(1.5rem,4vw,2rem)/1.15 "Bricolage Grotesque",system-ui,sans-serif; }
+    .grafico .sub { display:block; margin-top:4px; color:var(--mut); font-size:15px; }
+    .grafico .credito { display:inline-block; margin-top:10px; font-size:14px; }
+    @media(max-width:760px) { .grafico iframe { height:420px; } }
+    section { padding:56px 0; }
+    section h2 { font-size:clamp(1.8rem,4.5vw,2.6rem); margin-bottom:12px; }
+    .lead { color:var(--mut); max-width:60ch; margin:0 0 30px; }
+    .why { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; border-top:2px solid var(--ink); padding-top:22px; }
+    .why h3 { font-size:1.3rem; margin-bottom:6px; }
+    .why p { margin:0; color:var(--mut); }
+    .alt-bg { background:var(--surf); border-block:1px solid var(--line); }
+    .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; counter-reset:s; list-style:none; padding:0; margin:0; }
+    .steps li { counter-increment:s; padding-top:12px; border-top:3px solid var(--acc); }
+    .steps li::before { content:"Step " counter(s); display:block; font-weight:600; color:var(--acc); font-size:15px; }
+    .about { max-width:700px; }
+    .about p { max-width:60ch; }
+    .note { border-left:5px solid var(--acc2); background:var(--bg); padding:10px 16px; border-radius:0 10px 10px 0; color:var(--mut); margin-top:18px; }
+    footer { padding:30px 0 40px; color:var(--mut); font-size:15px; border-top:1px solid var(--line); }
+    footer p { max-width:70ch; margin:0 0 8px; }
+    dialog { background:var(--surf); color:var(--ink); border:1px solid var(--line); border-radius:14px; max-width:480px; width:calc(100% - 40px); padding:22px; }
+    dialog::backdrop { background:rgba(0,0,0,.5); }
+    dialog h2 { font-size:1.5rem; margin-bottom:8px; }
+
+    /* Entrance animations and small interaction details */
+    .js .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.visible { opacity:1; transform:translateY(0); }
+    .js .hero h1 { animation:heroIn .8s cubic-bezier(.2,.7,.2,1) both; }
+    .js .hero p { animation:heroIn .8s .14s cubic-bezier(.2,.7,.2,1) both; }
+    .js .hero .btn { animation:heroIn .7s .25s both; }
+    .logo img { transition:transform .35s ease; }
+    .logo:hover img { transform:rotate(-8deg) scale(1.08); }
+    .why > div { transition:transform .25s ease; }
+    .why > div:hover { transform:translateY(-5px); }
+    @keyframes heroIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+    /* Underline that draws itself in the title */
+    @keyframes marca { to { background-size:100% 100%; } }
+
+    /* Background circles floating slowly in the hero */
+    .hero::before, .hero::after { content:""; position:absolute; border-radius:50%; z-index:-1; pointer-events:none; }
+    .hero::before { width:200px; height:200px; right:20px; top:30px; background:var(--acc); opacity:.1; animation:flota 9s ease-in-out infinite alternate; }
+    .hero::after { width:90px; height:90px; right:190px; bottom:40px; background:var(--acc2); opacity:.35; animation:flota 7s -3s ease-in-out infinite alternate; }
+    @keyframes flota { from { transform:translateY(0) scale(1); } to { transform:translateY(-22px) scale(1.07); } }
+
+    /* Cards and steps appear one after another */
+    .js .reveal.visible .why > div, .js .reveal.visible .steps li { animation:itemIn .6s var(--d,0s) cubic-bezier(.2,.7,.2,1) backwards; }
+    .why > div:nth-child(2), .steps li:nth-child(2) { --d:.12s; }
+    .why > div:nth-child(3), .steps li:nth-child(3) { --d:.24s; }
+    .steps li:nth-child(4) { --d:.36s; }
+    @keyframes itemIn { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+
+    /* Animated underline on menu links */
+    .top nav a:not(.tema) { position:relative; }
+    .top nav a:not(.tema)::after { content:""; position:absolute; left:0; right:0; bottom:-3px; height:2px; background:var(--acc); transform:scaleX(0); transform-origin:left; transition:transform .25s ease; }
+    .top nav a:not(.tema):hover::after, .top nav a:not(.tema):focus-visible::after { transform:scaleX(1); }
+
+    /* Contact button with a gently pulsing ring */
+    .btn.pulse { animation:late 2.6s ease-out infinite; }
+    .btn.pulse:hover { animation:none; }
+    @keyframes late { 0% { box-shadow:0 0 0 0 rgba(47,91,255,.45); } 70%, 100% { box-shadow:0 0 0 16px rgba(47,91,255,0); } }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .js .reveal { opacity:1; transform:none; }
+      .btn.pulse { animation:none; }
+    }
+    @media(max-width:760px) { .why { grid-template-columns:1fr; } .top nav { gap:12px; } .btn.alt { margin:10px 0 0; } .hero { padding:44px 0; } .hero::before { width:130px; height:130px; right:10px; top:10px; } .hero::after { right:110px; bottom:10px; } }
+  </style>
+  <script type="application/ld+json">
+  { "@context":"https://schema.org", "@type":"WebSite", "name":"TECNOVARA", "url":"https://tecnovara.vercel.app/en/", "inLanguage":"en", "description":"Independent digital academy with free courses." }
+  </script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home"><img src="/favicon.ico" alt="" width="30" height="30"><span>TECNO<b>VARA</b></span></a>
+    <nav aria-label="Main">
+      <a href="#what-is">What it is</a>
+      <a href="/en/courses/">Courses</a>
+      <a href="/en/classroom/">Classroom</a>
+      <a href="/en/news/">News</a>
+      <a href="#project">The project</a>
+      <a href="/en/contact/">Contact</a>
+      <select id="tema" class="tema" aria-label="Color theme"><option value="auto">Default</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </nav>
+  </div>
+</header>
+<main id="home">
+  <div class="wrap hero">
+    <h1>Learning technology <span>shouldn't cost anything.</span></h1>
+    <p>TECNOVARA is an independent digital academy with simple, free courses. Learn tech skills with practical examples and move forward at your own pace.</p>
+    <div class="acciones">
+      <a class="btn" href="/en/courses/">View courses</a>
+      <a class="btn alt" href="#project">About the project</a>
+      <button class="btn alt" id="inst" type="button">Install app</button>
+      <a class="btn alt dl" href="https://www.appcreator24.com/app4240020-qjs6mv" target="_blank" rel="noopener noreferrer"><img src="/assets/Android.webp" alt="" width="22" height="22"><span>Download phone app</span></a>
+    </div>
+  </div>
+  <section id="what-is" class="alt-bg reveal">
+    <div class="wrap">
+      <h2>What is TECNOVARA?</h2>
+      <p class="lead">It's an educational platform where anyone can learn digital skills for free. Its goal is to bring technology closer to more people through clear explanations and practical activities.</p>
+      <div class="why">
+        <div><h3>100% free</h3><p>Courses are available with no fees and no paid plans.</p></div>
+        <div><h3>At your own pace</h3><p>Learn whenever you want and move at your own speed.</p></div>
+        <div><h3>With activities</h3><p>Practice what you learn through exercises and assessments.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="courses" class="reveal">
+    <div class="wrap">
+      <h2>Explore the courses</h2>
+      <p class="lead">Find content on digital tools, productivity, and technology. Choose a course and start learning.</p>
+      <a class="btn" href="/en/courses/">View course catalog</a>
+    </div>
+  </section>
+  <section class="alt-bg reveal" id="how-it-works">
+    <div class="wrap">
+      <h2>How does it work?</h2>
+      <ol class="steps">
+        <li><b>Choose a course</b><br>Pick the topic you want to learn.</li>
+        <li><b>Follow the lessons</b><br>Find simple explanations and examples.</li>
+        <li><b>Practice what you learn</b><br>Complete activities and quizzes.</li>
+        <li><b>Complete the course</b><br>Work through its lessons and final assessment.</li>
+      </ol>
+    </div>
+  </section>
+  <section id="news" class="reveal">
+    <div class="wrap">
+      <h2>News</h2>
+      <p class="lead">The latest from TECNOVARA: new courses, site improvements, and digital academy announcements.</p>
+      <a class="noticia" href="/en/news/tecnovara1.html">
+        <div class="meta"><span class="tag">News</span><time datetime="2026-11-23">November 23, 2026</time></div>
+        <h3>Tecnovara develops new courses for its system</h3>
+        <p>TECNOVARA is preparing a major expansion of its free educational offering, with ten new courses focused on learning digital tools, platforms, and web page creation.</p>
+        <span class="mas">Read news →</span>
+      </a>
+      <div class="vermas"><a class="btn alt" href="/en/news/">See all news</a></div>
+    </div>
+  </section>
+  <section id="project" class="alt-bg reveal">
+    <div class="wrap about">
+      <h2>About the project</h2>
+      <p>TECNOVARA was born from a simple idea: learning technology should be within everyone's reach. That's why it brings together free courses that explain digital tools and concepts in a clear, practical way.</p>
+      <p>The project is independent and aims to grow progressively, adding new content and improving the learning experience.</p>
+      <div class="note">TECNOVARA is an independent educational project. It does not represent and is not officially associated with Canva, Google, or any other brands mentioned in its courses.</div>
+    </div>
+  </section>
+  <section id="numbers" class="reveal" aria-label="TECNOVARA numbers chart">
+    <div class="wrap">
+      <figure class="grafico">
+        <iframe title="TECNOVARA numbers chart" loading="lazy" src="https://chartgo.com/embed.do?id=e949e501aa"></iframe>
+        <figcaption>
+          <strong class="cap">These numbers can improve!</strong>
+          <small class="sub">Updated every week</small>
+          <a class="credito" href="https://chartgo.com" target="_blank" rel="noopener noreferrer">Chart creator</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="contact" class="alt-bg reveal">
+    <div class="wrap about">
+      <h2>Something to tell us?</h2>
+      <p class="lead">Report a bug or tell us what you think of TECNOVARA. Your opinion matters.</p>
+      <a class="btn pulse" href="/en/contact/">Contact</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><p><b>TECNOVARA</b> · Digital Academy</p><p>Learn. Discover. Progress.</p><p>Independent, free educational project.</p><p><a href="/en/news/">News</a> · <a href="/en/contact/">Contact</a></p></div></footer>
+<dialog id="dinst" aria-labelledby="tdinst">
+  <h2 id="tdinst">Install TECNOVARA</h2>
+  <p>Your browser didn't show the automatic installation. Try this:</p>
+  <ul>
+    <li><b>Chrome or Edge on desktop:</b> look for the install icon in the address bar or open the menu and choose «Install TECNOVARA».</li>
+    <li><b>Android (Chrome):</b> menu ⋮ → «Install app» or «Add to Home screen».</li>
+    <li><b>iPhone or iPad (Safari):</b> tap Share and then «Add to Home screen».</li>
+  </ul>
+  <button class="btn" id="cinst" type="button">Got it</button>
+</dialog>
+<script>
+(function () {
+  const selector = document.getElementById("tema");
+  const root = document.documentElement;
+  let current = "auto";
+  try { current = localStorage.getItem("tecnovara-tema") || "auto"; } catch (e) {}
+  if (current !== "light" && current !== "dark") current = "auto";
+  selector.value = current;
+  selector.addEventListener("change", function () {
+    const value = selector.value;
+    try {
+      if (value === "auto") localStorage.removeItem("tecnovara-tema");
+      else localStorage.setItem("tecnovara-tema", value);
+    } catch (e) {}
+    if (value === "auto") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", value);
+  });
+})();
+(function () {
+  const button = document.getElementById("inst");
+  const dialog = document.getElementById("dinst");
+  const closeBtn = document.getElementById("cinst");
+  let installEvent = null;
+  const alreadyInstalled = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone;
+  if (alreadyInstalled) { button.hidden = true; return; }
+  window.addEventListener("beforeinstallprompt", function (event) { event.preventDefault(); installEvent = event; });
+  window.addEventListener("appinstalled", function () { button.hidden = true; });
+  button.addEventListener("click", function () {
+    if (installEvent) {
+      installEvent.prompt();
+      installEvent.userChoice.then(function () { installEvent = null; });
+    } else if (dialog && dialog.showModal) dialog.showModal();
+  });
+  closeBtn.addEventListener("click", function () { dialog.close(); });
+})();
+(function () {
+  document.documentElement.classList.add("js");
+  const elements = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach(function (element) { element.classList.add("visible"); });
+    return;
+  }
+  const observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  elements.forEach(function (element) { observer.observe(element); });
+})();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>
