@@ -1,12 +1,12 @@
 /*
   TECNOVARA Promo Widget · Blogger-compatible edition.
+  Modo "always": aparece siempre, sin botón de cierre ni persistencia.
 
   USO EN BLOGGER (dentro de la plantilla HTML, justo antes de </body>):
     <script id="tecnovara-promo" src="https://tecnovara.vercel.app/promo-blogger.js"
       data-mode="card"
       data-position="bottom-right"
       data-lang="auto"
-      data-dismiss-days="7"
       data-delay="3"></script>
 */
 (function () {
@@ -43,11 +43,9 @@
     href: safeHref(attr("data-href", "https://tecnovara.vercel.app/en/")),
     message: attr("data-message", ""),
     cta: attr("data-cta", ""),
-    dismissDays: num("data-dismiss-days", 7),
     theme: attr("data-theme", "auto").toLowerCase(),
     delay: Math.max(0, num("data-delay", 0)),
     target: attr("data-target", "_blank").toLowerCase() === "_self" ? "_self" : "_blank",
-    storageKey: attr("data-storage-key", "tecnovara-promo"),
     z: num("data-z", 9998),
     hideOnMobile: attr("data-hide-on-mobile", "0") === "1"
   };
@@ -67,26 +65,10 @@
   var lang = detectLang();
 
   var TEXTS = {
-    en: { title: "TECNOVARA", tag: "Free digital academy", message: "Learn tech skills with free, self-paced courses.", cta: "Explore free courses", close: "Close", newTab: "opens in a new tab" },
-    es: { title: "TECNOVARA", tag: "Academia digital gratuita", message: "Aprende tecnología con cursos gratuitos a tu ritmo.", cta: "Explorar cursos gratis", close: "Cerrar", newTab: "abre en una pestaña nueva" }
+    en: { title: "TECNOVARA", tag: "Free digital academy", message: "Learn tech skills with free, self-paced courses.", cta: "Explore free courses", newTab: "opens in a new tab" },
+    es: { title: "TECNOVARA", tag: "Academia digital gratuita", message: "Aprende tecnología con cursos gratuitos a tu ritmo.", cta: "Explorar cursos gratis", newTab: "abre en una pestaña nueva" }
   };
   var T = TEXTS[lang];
-
-  /* ---------- Persistencia del cierre ---------- */
-  function isDismissed() {
-    if (opts.dismissDays <= 0) return false;
-    try {
-      var ts = localStorage.getItem(opts.storageKey + "-dismissed");
-      if (!ts) return false;
-      return Date.now() - parseInt(ts, 10) < opts.dismissDays * 86400000;
-    } catch (e) { return false; }
-  }
-  function dismiss() {
-    if (opts.dismissDays > 0) {
-      try { localStorage.setItem(opts.storageKey + "-dismissed", String(Date.now())); } catch (e) {}
-    }
-  }
-  if (isDismissed()) return;
 
   function resolveTheme() {
     if (opts.theme === "dark" || opts.theme === "light") return opts.theme;
@@ -112,7 +94,7 @@
     "." + P + "pos-top{top:0;left:0;right:0}",
     "." + P + "pos-bottom{bottom:0;left:0;right:0}",
     "." + P + "card{background:var(--tvp-bg);border:1px solid var(--tvp-line);border-radius:16px;padding:18px 18px 16px;width:min(320px,calc(100vw - 32px));box-shadow:var(--tvp-shadow);animation:" + P + "in .4s cubic-bezier(.2,.7,.2,1) both}",
-    "." + P + "card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-right:28px}",
+    "." + P + "card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}",
     "." + P + "logo{width:28px;height:28px;display:block;border-radius:6px;flex:none}",
     "." + P + "brand{font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--tvp-ink);text-decoration:none}",
     "." + P + "brand b{color:var(--tvp-acc)}",
@@ -121,9 +103,6 @@
     "." + P + "cta{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;background:var(--tvp-acc);color:var(--tvp-onacc);text-decoration:none;font-weight:600;font-size:14px;border-radius:9px;border:0;transition:transform .2s ease,filter .2s ease}",
     "." + P + "cta:hover{transform:translateY(-1px);filter:brightness(1.05)}",
     "." + P + "cta:focus-visible{outline:3px solid var(--tvp-acc2);outline-offset:2px}",
-    "." + P + "close{position:absolute;top:8px;right:8px;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--tvp-mut);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}",
-    "." + P + "close:hover{background:var(--tvp-line);color:var(--tvp-ink)}",
-    "." + P + "close:focus-visible{outline:3px solid var(--tvp-acc2);outline-offset:1px}",
     "." + P + "badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;background:var(--tvp-bg);border:1px solid var(--tvp-line);border-radius:999px;box-shadow:var(--tvp-shadow);text-decoration:none;color:var(--tvp-ink);font-weight:600;font-size:14px;animation:" + P + "in .4s cubic-bezier(.2,.7,.2,1) both}",
     "." + P + "badge:hover{border-color:var(--tvp-acc)}",
     "." + P + "badge ." + P + "logo{width:22px;height:22px}",
@@ -202,10 +181,8 @@
     banner.appendChild(makeCta());
     root.appendChild(banner);
   } else {
-    var card = el("div", { class: P + "card", style: "position:relative" });
-    var closeBtn = el("button", { class: P + "close", type: "button", "aria-label": T.close, title: T.close });
-    closeBtn.innerHTML = "&times;";
-    card.appendChild(closeBtn);
+    /* Modo card: sin botón de cierre */
+    var card = el("div", { class: P + "card" });
     var head = el("div", { class: P + "card-head" });
     head.appendChild(el("img", { class: P + "logo", src: LOGO_SVG, alt: "", width: "28", height: "28" }));
     var brandWrap = document.createElement("div");
@@ -218,13 +195,6 @@
     card.appendChild(el("p", { class: P + "msg", text: opts.message || T.message }));
     card.appendChild(makeCta());
     root.appendChild(card);
-    closeBtn.addEventListener("click", function () {
-      dismiss();
-      root.style.transition = "opacity .2s ease, transform .2s ease";
-      root.style.opacity = "0";
-      root.style.transform = "translateY(10px)";
-      setTimeout(function () { if (root.parentNode) root.parentNode.removeChild(root); }, 220);
-    });
   }
 
   function show() {
