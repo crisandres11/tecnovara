@@ -1,6 +1,17 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tecnovara.vercel.app/</loc><lastmod>2026-11-30</lastmod></url>
+
+  <url>
+    <loc>https://tecnovara.vercel.app/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+
+  <url>
+    <loc>https://tecnovara.vercel.app/pase/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+
   <url><loc>https://tecnovara.vercel.app/cursos/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/cursodecanva/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/cursodecanva/parte2/</loc><lastmod>2026-11-11</lastmod></url>
@@ -16,7 +27,8 @@
   <url><loc>https://tecnovara.vercel.app/cursodegoogledrive/seccion2/parte1/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/contacto/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/noticias/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://tecnovara.vercel.app/noticias/tecnovara1</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://tecnovara.vercel.app/noticias/tecnovara1.html</loc><lastmod>2026-11-23</lastmod></url>
+
   <url><loc>https://tecnovara.vercel.app/en/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/en/courses/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/en/courses/part2/</loc><lastmod>2026-12-01</lastmod></url>
@@ -35,4 +47,5 @@
   <url><loc>https://tecnovara.vercel.app/en/contact/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/en/news/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/en/news/tecnovara1</loc><lastmod>2026-12-01</lastmod></url>
+
 </urlset>
