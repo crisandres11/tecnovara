@@ -1,4 +1,10 @@
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
 User-agent: *
 Allow: /
 
-Sitemap: https://tecnovara.pages.dev/sitemap.xml
+Sitemap: https://tecnovara.vercel.app/sitemap.xml
