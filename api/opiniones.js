@@ -1,0 +1,161 @@
+"use strict";
+
+const { randomUUID } = require("node:crypto");
+const admin = require("firebase-admin");
+
+const DATABASE_URL = process.env.FIREBASE_DATABASE_URL;
+const SERVICE_ACCOUNT_JSON = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+const APP_ORIGINS = new Set(["https://tecnovara.vercel.app"]);
+const ALLOWED_COURSES = new Set([
+  "canva",
+  "canva-parte-2",
+  "gmail",
+  "gmail-parte-2",
+  "gmail-parte-3",
+  "google-forms",
+  "google-docs",
+  "google-meet",
+  "classroom",
+  "google-drive"
+]);
+
+function getApp() {
+  if (admin.apps.length) return admin.app();
+  if (!DATABASE_URL || !SERVICE_ACCOUNT_JSON) {
+    throw new Error("Firebase server environment is not configured");
+  }
+
+  let serviceAccount;
+  try {
+    serviceAccount = JSON.parse(SERVICE_ACCOUNT_JSON);
+  } catch {
+    throw new Error("FIREBASE_SERVICE_ACCOUNT_JSON must contain valid JSON");
+  }
+
+  return admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount),
+    databaseURL: DATABASE_URL
+  });
+}
+
+function send(res, status, payload) {
+  res.status(status).setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  return res.send(JSON.stringify(payload));
+}
+
+function allowedOrigin(req, res) {
+  const origin = req.headers.origin;
+  if (!origin || !APP_ORIGINS.has(origin)) return false;
+  res.setHeader("Access-Control-Allow-Origin", origin);
+  res.setHeader("Vary", "Origin");
+  return true;
+}
+
+function cleanText(value) {
+  return typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
+}
+
+module.exports = async function handler(req, res) {
+  if (!allowedOrigin(req, res)) {
+    return send(res, 403, { error: "Origen no autorizado." });
+  }
+
+  if (req.method === "OPTIONS") {
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Firebase-AppCheck");
+    res.setHeader("Access-Control-Max-Age", "600");
+    return res.status(204).end();
+  }
+
+  if (req.method !== "GET" && req.method !== "POST") {
+    res.setHeader("Allow", "GET, POST, OPTIONS");
+    return send(res, 405, { error: "Método no permitido." });
+  }
+
+  try {
+    const app = getApp();
+    const db = admin.database(app);
+    const opinionsRef = db.ref("opiniones");
+
+    if (req.method === "GET") {
+      const snapshot = await opinionsRef.child("publicadas").get();
+      const raw = snapshot.val() || {};
+      const opinions = Object.entries(raw)
+        .map(([id, item]) => ({
+          id,
+          curso: item && item.curso,
+          alias: item && item.alias,
+          comentario: item && item.comentario,
+          estrellas: item && item.estrellas,
+          fecha_publicacion: item && item.fecha_publicacion
+        }))
+        .filter(item =>
+          ALLOWED_COURSES.has(item.curso) &&
+          typeof item.comentario === "string" &&
+          Number.isInteger(item.estrellas) &&
+          item.estrellas >= 1 && item.estrellas <= 5 &&
+          Number.isFinite(Date.parse(item.fecha_publicacion))
+        )
+        .sort((a, b) => Date.parse(b.fecha_publicacion) - Date.parse(a.fecha_publicacion))
+        .slice(0, 100);
+
+      return send(res, 200, { opiniones });
+    }
+
+    // A valid Firebase App Check token is mandatory for every submission.
+    const appCheckToken = req.headers["x-firebase-appcheck"];
+    if (typeof appCheckToken !== "string" || !appCheckToken) {
+      return send(res, 401, { error: "No se pudo verificar esta solicitud." });
+    }
+    try {
+      await admin.appCheck(app).verifyToken(appCheckToken);
+    } catch {
+      return send(res, 401, { error: "No se pudo verificar esta solicitud." });
+    }
+
+    const contentType = String(req.headers["content-type"] || "");
+    if (!contentType.toLowerCase().includes("application/json")) {
+      return send(res, 415, { error: "Se requiere contenido JSON." });
+    }
+
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const curso = cleanText(body.curso);
+    const alias = cleanText(body.alias);
+    const comentario = typeof body.comentario === "string" ? body.comentario.trim() : "";
+    const estrellas = Number(body.estrellas);
+
+    if (!ALLOWED_COURSES.has(curso)) {
+      return send(res, 400, { error: "Selecciona un curso válido." });
+    }
+    if (alias.length > 25 || /[<>]/.test(alias)) {
+      return send(res, 400, { error: "El alias no es válido." });
+    }
+    if (!comentario || comentario.length > 500 || /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(comentario)) {
+      return send(res, 400, { error: "La opinión debe tener entre 1 y 500 caracteres." });
+    }
+    if (!Number.isInteger(estrellas) || estrellas < 1 || estrellas > 5) {
+      return send(res, 400, { error: "La puntuación debe ser de 1 a 5 estrellas." });
+    }
+
+    const id = randomUUID();
+    const record = {
+      curso,
+      alias,
+      comentario,
+      estrellas,
+      fecha_envio: new Date().toISOString()
+    };
+
+    await opinionsRef.child("pendientes").child(id).set(record);
+    return send(res, 201, {
+      ok: true,
+      mensaje: "Opinión recibida. Se revisará antes de publicarse."
+    });
+  } catch (error) {
+    // Keep internal configuration and Firebase errors out of public responses.
+    console.error("[TECNOVARA opiniones API]", error && error.message ? error.message : "Unknown error");
+    return send(res, 500, { error: "No se pudo procesar la solicitud." });
+  }
+};
