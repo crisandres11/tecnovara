@@ -1,0 +1,12 @@
+{
+  "name": "tecnovara",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TECNOVARA - academia digital gratuita e independiente",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.4.0"
+  }
+}
