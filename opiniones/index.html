@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f5bff">
+  <meta name="description" content="Lee opiniones sobre los cursos gratuitos de TECNOVARA y comparte tu experiencia.">
+  <link rel="canonical" href="https://tecnovara.vercel.app/opiniones/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/opiniones/opiniones.css">
+  <title>La Opinión I · TECNOVARA</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="TECNOVARA, inicio">TECNO<span>VARA</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="/cursos/">Cursos</a>
+      <a class="nav-active" href="/opiniones/" aria-current="page">Opiniones</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> COMUNIDAD TECNOVARA</p>
+        <h1>La Opinión <span>I</span></h1>
+        <p class="hero-lead">Aprender también es compartir. Lee experiencias y ayuda a otras personas a descubrir qué pueden aprender.</p>
+        <a class="hero-link" href="#compartir">Comparte tu experiencia <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card art-card-back"></div>
+        <div class="art-card art-card-front">
+          <div class="art-stars">★★★★★</div>
+          <div class="art-line art-line-long"></div>
+          <div class="art-line"></div>
+          <div class="art-line art-line-short"></div>
+          <div class="art-avatar"></div>
+        </div>
+        <div class="art-spark">✦</div>
+      </div>
+    </section>
+
+    <section class="content-grid" aria-label="Opiniones y formulario">
+      <div class="opinions-column">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXPERIENCIAS REALES</p>
+            <h2>Opiniones de la comunidad</h2>
+          </div>
+          <span class="count-pill" id="opinion-count">0 publicadas</span>
+        </div>
+
+        <div class="filter-row">
+          <label class="filter-label" for="course-filter">Ver opiniones de</label>
+          <select id="course-filter">
+            <option value="todos">Todos los cursos</option>
+            <option value="canva">Canva</option>
+            <option value="canva-parte-2">Canva · Parte 2</option>
+            <option value="gmail">Gmail</option>
+            <option value="gmail-parte-2">Gmail · Parte 2</option>
+            <option value="gmail-parte-3">Gmail · Parte 3</option>
+            <option value="google-forms">Google Forms</option>
+            <option value="google-docs">Google Docs</option>
+            <option value="google-meet">Google Meet</option>
+            <option value="classroom">Google Classroom</option>
+            <option value="google-drive">Google Drive</option>
+          </select>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">✎</div>
+          <h3>Las primeras opiniones están por llegar</h3>
+          <p>Aquí aparecerán las experiencias aprobadas de quienes aprenden con TECNOVARA. No mostramos comentarios inventados.</p>
+        </div>
+        <div class="opinion-list" id="opinion-list" aria-live="polite"></div>
+      </div>
+
+      <aside class="form-card" id="compartir">
+        <div class="form-card-head">
+          <span class="form-icon" aria-hidden="true">✦</span>
+          <p class="eyebrow">TU EXPERIENCIA CUENTA</p>
+          <h2>Comparte tu opinión</h2>
+          <p>Tu experiencia puede ayudar a alguien más a dar su primer paso.</p>
+        </div>
+
+        <form id="opinion-form">
+          <label class="field-label" for="course">Curso <span class="required">*</span></label>
+          <select id="course" name="course" required>
+            <option value="">Selecciona un curso</option>
+            <option value="canva">Canva</option>
+            <option value="canva-parte-2">Canva · Parte 2</option>
+            <option value="gmail">Gmail</option>
+            <option value="gmail-parte-2">Gmail · Parte 2</option>
+            <option value="gmail-parte-3">Gmail · Parte 3</option>
+            <option value="google-forms">Google Forms</option>
+            <option value="google-docs">Google Docs</option>
+            <option value="google-meet">Google Meet</option>
+            <option value="classroom">Google Classroom</option>
+            <option value="google-drive">Google Drive</option>
+          </select>
+
+          <label class="field-label" for="alias">Nombre o alias <span class="optional">· opcional</span></label>
+          <input id="alias" name="alias" type="text" maxlength="25" placeholder="Puedes participar como anónimo" autocomplete="off">
+          <p class="field-hint">No escribas tu nombre completo ni datos de contacto.</p>
+
+          <fieldset class="rating-field">
+            <legend class="field-label">¿Cómo calificarías el curso? <span class="required">*</span></legend>
+            <div class="star-picker" role="group" aria-label="Puntuación de 1 a 5 estrellas">
+              <button type="button" class="star-button" data-value="1" aria-label="1 estrella" aria-pressed="false">★</button>
+              <button type="button" class="star-button" data-value="2" aria-label="2 estrellas" aria-pressed="false">★</button>
+              <button type="button" class="star-button" data-value="3" aria-label="3 estrellas" aria-pressed="false">★</button>
+              <button type="button" class="star-button" data-value="4" aria-label="4 estrellas" aria-pressed="false">★</button>
+              <button type="button" class="star-button" data-value="5" aria-label="5 estrellas" aria-pressed="false">★</button>
+            </div>
+            <input type="hidden" id="rating" name="rating" value="">
+            <p class="rating-hint" id="rating-hint" aria-live="polite">Selecciona una puntuación</p>
+          </fieldset>
+
+          <label class="field-label" for="comment">Escribe tu opinión <span class="required">*</span></label>
+          <textarea id="comment" name="comment" rows="5" maxlength="500" required placeholder="¿Qué aprendiste? ¿Qué te pareció el curso? ¿Qué mejorarías?"></textarea>
+          <div class="textarea-meta"><span>Evita incluir datos personales.</span><span id="char-count">0 / 500</span></div>
+
+          <div class="privacy-note">
+            <span class="privacy-icon" aria-hidden="true">✓</span>
+            <p><strong>Publicación responsable</strong><br>Las opiniones se revisarán antes de aparecer públicamente. Tu alias es opcional y no pedimos correo ni teléfono.</p>
+          </div>
+
+          <button class="submit-button" type="submit" disabled>Envío próximamente <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="form-status" role="status">Estamos preparando el envío seguro de opiniones. Este formulario todavía no recibe comentarios.</p>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="/">TECNO<span>VARA</span></a>
+    <p>Aprendizaje tecnológico gratuito e independiente.</p>
+    <a href="/cursos/">Explorar cursos</a>
+  </footer>
+
+  <script src="/opiniones/opiniones.js" defer></script>
+</body>
+</html>
