@@ -47,7 +47,9 @@ function send(res, status, payload) {
 
 function allowedOrigin(req, res) {
   const origin = req.headers.origin;
-  if (!origin || !APP_ORIGINS.has(origin)) return false;
+  // Same-origin GET requests may omit Origin; POST and preflight must provide it.
+  if (!origin) return req.method === "GET";
+  if (!APP_ORIGINS.has(origin)) return false;
   res.setHeader("Access-Control-Allow-Origin", origin);
   res.setHeader("Vary", "Origin");
   return true;
@@ -121,6 +123,9 @@ module.exports = async function handler(req, res) {
     }
 
     const body = req.body && typeof req.body === "object" ? req.body : {};
+    if (Buffer.byteLength(JSON.stringify(body), "utf8") > 4096) {
+      return send(res, 413, { error: "La solicitud es demasiado grande." });
+    }
     const curso = cleanText(body.curso);
     const alias = cleanText(body.alias);
     const comentario = typeof body.comentario === "string" ? body.comentario.trim() : "";
