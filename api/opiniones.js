@@ -103,7 +103,7 @@ module.exports = async function handler(req, res) {
         .sort((a, b) => Date.parse(b.fecha_publicacion) - Date.parse(a.fecha_publicacion))
         .slice(0, 100);
 
-      return send(res, 200, { opiniones });
+      return send(res, 200, { opiniones: opinions });
     }
 
     // A valid Firebase App Check token is mandatory for every submission.
