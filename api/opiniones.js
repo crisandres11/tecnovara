@@ -1,10 +1,12 @@
 "use strict";
 
-const { randomUUID } = require("node:crypto");
+const { randomUUID, createHmac } = require("node:crypto");
+const { isIP } = require("node:net");
 const admin = require("firebase-admin");
 
 const DATABASE_URL = process.env.FIREBASE_DATABASE_URL;
 const SERVICE_ACCOUNT_JSON = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+const RATE_LIMIT_SECRET = process.env.OPINION_RATE_LIMIT_SECRET;
 const APP_ORIGINS = new Set(["https://tecnovara.vercel.app"]);
 const ALLOWED_COURSES = new Set([
   "canva",
@@ -18,6 +20,8 @@ const ALLOWED_COURSES = new Set([
   "classroom",
   "google-drive"
 ]);
+const RATE_WINDOW_MS = 60 * 60 * 1000;
+const MAX_SUBMISSIONS_PER_WINDOW = 3;
 
 function getApp() {
   if (admin.apps.length) return admin.app();
@@ -59,6 +63,54 @@ function cleanText(value) {
   return typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
 }
 
+function getClientIp(req) {
+  const realIp = req.headers["x-real-ip"];
+  if (typeof realIp === "string" && isIP(realIp.trim())) return realIp.trim();
+
+  // Vercel appends the connecting address to x-forwarded-for.
+  const forwarded = req.headers["x-forwarded-for"];
+  if (typeof forwarded === "string") {
+    const candidates = forwarded.split(",").map(value => value.trim()).filter(Boolean);
+    const candidate = candidates[candidates.length - 1];
+    if (candidate && isIP(candidate)) return candidate;
+  }
+  return null;
+}
+
+async function applyRateLimit(db, req) {
+  if (typeof RATE_LIMIT_SECRET !== "string" || RATE_LIMIT_SECRET.length < 32) {
+    throw new Error("OPINION_RATE_LIMIT_SECRET is missing or too short");
+  }
+
+  const ip = getClientIp(req);
+  if (!ip) throw new Error("Client address is unavailable");
+
+  // Store only a keyed HMAC, never the original IP address.
+  const key = createHmac("sha256", RATE_LIMIT_SECRET).update(ip).digest("hex");
+  const ref = db.ref("opiniones_control/limites").child(key);
+  const now = Date.now();
+
+  const result = await ref.transaction(current => {
+    if (
+      !current ||
+      !Number.isFinite(current.windowStart) ||
+      !Number.isFinite(current.count) ||
+      now < current.windowStart ||
+      now - current.windowStart >= RATE_WINDOW_MS
+    ) {
+      return { windowStart: now, count: 1 };
+    }
+
+    return {
+      windowStart: current.windowStart,
+      count: Math.min(current.count + 1, MAX_SUBMISSIONS_PER_WINDOW + 1)
+    };
+  });
+
+  const current = result.snapshot.val();
+  return Boolean(current && current.count > MAX_SUBMISSIONS_PER_WINDOW);
+}
+
 module.exports = async function handler(req, res) {
   if (!allowedOrigin(req, res)) {
     return send(res, 403, { error: "Origen no autorizado." });
@@ -66,7 +118,7 @@ module.exports = async function handler(req, res) {
 
   if (req.method === "OPTIONS") {
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Firebase-AppCheck");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
     res.setHeader("Access-Control-Max-Age", "600");
     return res.status(204).end();
   }
@@ -98,23 +150,13 @@ module.exports = async function handler(req, res) {
           typeof item.comentario === "string" &&
           Number.isInteger(item.estrellas) &&
           item.estrellas >= 1 && item.estrellas <= 5 &&
+          typeof item.fecha_publicacion === "string" &&
           Number.isFinite(Date.parse(item.fecha_publicacion))
         )
         .sort((a, b) => Date.parse(b.fecha_publicacion) - Date.parse(a.fecha_publicacion))
         .slice(0, 100);
 
-      return send(res, 200, { opiniones: opinions });
-    }
-
-    // A valid Firebase App Check token is mandatory for every submission.
-    const appCheckToken = req.headers["x-firebase-appcheck"];
-    if (typeof appCheckToken !== "string" || !appCheckToken) {
-      return send(res, 401, { error: "No se pudo verificar esta solicitud." });
-    }
-    try {
-      await admin.appCheck(app).verifyToken(appCheckToken);
-    } catch {
-      return send(res, 401, { error: "No se pudo verificar esta solicitud." });
+      return send(res, 200, { opiniones });
     }
 
     const contentType = String(req.headers["content-type"] || "");
@@ -122,10 +164,21 @@ module.exports = async function handler(req, res) {
       return send(res, 415, { error: "Se requiere contenido JSON." });
     }
 
-    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const body = req.body && typeof req.body === "object" && !Array.isArray(req.body)
+      ? req.body
+      : {};
     if (Buffer.byteLength(JSON.stringify(body), "utf8") > 4096) {
       return send(res, 413, { error: "La solicitud es demasiado grande." });
     }
+
+    // Honeypot: bots that fill this field receive a neutral response but are not saved.
+    if (typeof body.website === "string" && body.website.trim()) {
+      return send(res, 201, {
+        ok: true,
+        mensaje: "Opinión recibida. Se revisará antes de publicarse."
+      });
+    }
+
     const curso = cleanText(body.curso);
     const alias = cleanText(body.alias);
     const comentario = typeof body.comentario === "string" ? body.comentario.trim() : "";
@@ -137,11 +190,28 @@ module.exports = async function handler(req, res) {
     if (alias.length > 25 || /[<>]/.test(alias)) {
       return send(res, 400, { error: "El alias no es válido." });
     }
-    if (!comentario || comentario.length > 500 || /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(comentario)) {
+    if (
+      !comentario ||
+      comentario.length > 500 ||
+      /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(comentario)
+    ) {
       return send(res, 400, { error: "La opinión debe tener entre 1 y 500 caracteres." });
     }
     if (!Number.isInteger(estrellas) || estrellas < 1 || estrellas > 5) {
       return send(res, 400, { error: "La puntuación debe ser de 1 a 5 estrellas." });
+    }
+
+    let rateLimited;
+    try {
+      rateLimited = await applyRateLimit(db, req);
+    } catch (error) {
+      console.error("[TECNOVARA opiniones rate limit]", error && error.message ? error.message : "Unknown error");
+      return send(res, 503, { error: "La recepción está temporalmente no disponible." });
+    }
+    if (rateLimited) {
+      return send(res, 429, {
+        error: "Has alcanzado el límite de envíos. Inténtalo nuevamente dentro de una hora."
+      });
     }
 
     const id = randomUUID();
