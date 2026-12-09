@@ -2,6 +2,9 @@
   "use strict";
   const containers = [...document.querySelectorAll("[data-rating]")];
   if (!containers.length) return;
+  const style = document.createElement("style");
+  style.textContent = ".rt{margin-top:10px;font-size:14px}.rt-avg{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:var(--mut,#555)}.rt-x{color:#e6a323;letter-spacing:2px;font-size:18px}";
+  document.head.append(style);
 
   function render(container, summary) {
     container.replaceChildren();
