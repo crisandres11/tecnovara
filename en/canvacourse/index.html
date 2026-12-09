@@ -118,6 +118,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 .canva img{max-height:460px;object-fit:contain}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Canva Course", "description": "Free beginner-friendly Canva course with a free completion certificate from TECNOVARA.", "url": "https://tecnovara.vercel.app/en/canvacourse/", "inLanguage": "en", "isAccessibleForFree": true, "educationalLevel": "Beginner", "provider": {"@type": "Organization", "name": "TECNOVARA", "url": "https://tecnovara.vercel.app/en/"}, "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "USD"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
+  <link rel="stylesheet" href="/opiniones/curso.css">
 </head>
 <body>
 <div class="topbar"><div class="in"><a class="brand" href="/en/">TECNO<b>VARA</b></a><a href="/en/courses/">← All courses</a></div></div>
@@ -141,6 +142,8 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
     <div class="valora" data-rating="canva"></div>
   </aside></div>
 </header>
+
+<section class="course-opinions" data-course-opinions="canva" data-course-title="Canva Course" aria-label="Canva Course reviews"></section>
 
 <section class="band" aria-labelledby="what-is">
   <div class="wrap canva">
@@ -301,5 +304,6 @@ if(st.done.length&&$("start"))$("start").textContent="Continue the course";
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 <script src="/en/ratings.js" defer></script>
 <script src="/lang-float.js" defer></script>
+  <script src="/opiniones/curso.js" defer></script>
 </body>
 </html>
