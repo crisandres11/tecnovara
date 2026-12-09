@@ -54,11 +54,14 @@ function validId(id) {
 
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin;
-  if (origin !== APP_ORIGIN) {
+  // Browsers may omit Origin on same-origin GET requests.
+  if ((origin && origin !== APP_ORIGIN) || (req.method !== "GET" && origin !== APP_ORIGIN)) {
     return send(res, 403, { error: "Origen no autorizado." });
   }
-  res.setHeader("Access-Control-Allow-Origin", APP_ORIGIN);
-  res.setHeader("Vary", "Origin");
+  if (origin === APP_ORIGIN) {
+    res.setHeader("Access-Control-Allow-Origin", APP_ORIGIN);
+    res.setHeader("Vary", "Origin");
+  }
 
   if (req.method === "OPTIONS") {
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
