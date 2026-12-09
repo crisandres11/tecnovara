@@ -64,10 +64,21 @@ self.addEventListener("activate", function (e) {
   );
 });
 
+function unavailableResponse() {
+  return new Response("Recurso no disponible sin conexión.", {
+    status: 503,
+    statusText: "Service Unavailable",
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
+  });
+}
+
 function save(req, res) {
   if (res && res.ok && !res.redirected) {
     var cp = res.clone();
-    caches.open(V).then(function (c) { c.put(req, cp); });
+    /* Cache writes are best-effort: they must never break the response. */
+    caches.open(V)
+      .then(function (c) { return c.put(req, cp); })
+      .catch(function () {});
   }
   return res;
 }
@@ -76,7 +87,10 @@ self.addEventListener("fetch", function (e) {
   var r = e.request;
   if (r.method !== "GET" || r.headers.has("range")) return;
   var u = new URL(r.url);
-  if (u.origin !== location.origin) return; /* don't touch Firebase, fonts, etc. */
+  if (u.origin !== location.origin) return; /* don't touch external services */
+
+  /* API requests must always go directly to the network, never Cache Storage. */
+  if (u.pathname === "/api" || u.pathname.startsWith("/api/")) return;
 
   /* /prueba/curso/ID is not a file: serve /prueba/ which reads the address
      (same behaviour for /en/test/course/ID) */
@@ -84,7 +98,9 @@ self.addEventListener("fetch", function (e) {
     var fallback = u.pathname.startsWith("/en/") ? "/en/test/" : "/prueba/";
     e.respondWith(
       fetch(fallback).then(function (res) { return save(new Request(fallback), res); })
-        .catch(function () { return caches.match(fallback); })
+        .catch(function () {
+          return caches.match(fallback).then(function (m) { return m || unavailableResponse(); });
+        })
     );
     return;
   }
@@ -93,7 +109,13 @@ self.addEventListener("fetch", function (e) {
   if (r.mode === "navigate" || u.pathname.endsWith("config.js")) {
     e.respondWith(
       fetch(r).then(function (res) { return save(r, res); })
-        .catch(function () { return caches.match(r).then(function (m) { return m || caches.match(u.pathname.startsWith("/en/") ? "/en/" : "/"); }); })
+        .catch(function () {
+          return caches.match(r).then(function (m) {
+            if (m) return m;
+            return caches.match(u.pathname.startsWith("/en/") ? "/en/" : "/")
+              .then(function (home) { return home || unavailableResponse(); });
+          });
+        })
     );
     return;
   }
@@ -101,7 +123,7 @@ self.addEventListener("fetch", function (e) {
   /* Images and everything else: cache first, update in background */
   e.respondWith(
     caches.match(r).then(function (m) {
-      var net = fetch(r).then(function (res) { return save(r, res); }).catch(function () { return m; });
+      var net = fetch(r).then(function (res) { return save(r, res); }).catch(function () { return m || unavailableResponse(); });
       return m || net;
     })
   );
