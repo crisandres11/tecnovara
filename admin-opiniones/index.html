@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Moderación de opiniones | TECNOVARA</title>
+  <link rel="stylesheet" href="/admin-opiniones/admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="TECNOVARA, inicio">TECNOVARA</a>
+      <span class="private-label">Panel privado</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">LA OPINIÓN · MODERACIÓN</p>
+      <h1>Revisión de opiniones</h1>
+      <p>Lee cada envío y decide si cumple las normas antes de publicarlo.</p>
+    </section>
+
+    <section class="login-card" id="login-card">
+      <label for="admin-token">Clave de administración</label>
+      <div class="token-row">
+        <input id="admin-token" type="password" autocomplete="off" spellcheck="false" placeholder="Introduce tu clave privada">
+        <button id="connect-button" type="button">Entrar</button>
+      </div>
+      <p class="hint">La clave solo se mantiene en esta pestaña mientras el panel está abierto. No la compartas.</p>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <div class="dashboard-head">
+        <div>
+          <h2>Opiniones pendientes</h2>
+          <p id="pending-count">Cargando…</p>
+        </div>
+        <div class="head-actions">
+          <button class="secondary-button" id="refresh-button" type="button">Actualizar</button>
+          <button class="text-button" id="logout-button" type="button">Cerrar sesión</button>
+        </div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="opinion-list" id="pending-list"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span aria-hidden="true">✓</span>
+        <h3>No hay opiniones pendientes</h3>
+        <p>Cuando alguien envíe una opinión, aparecerá aquí para su revisión.</p>
+      </div>
+    </section>
+
+    <footer>TECNOVARA · Las opiniones solo se publican después de una aprobación manual.</footer>
+  </main>
+  <script src="/admin-opiniones/admin.js" defer></script>
+</body>
+</html>
