@@ -21,6 +21,7 @@
   heading.append(headingCopy, allLink);
 
   const summary = el("div", "course-opinions-summary");
+  summary.hidden = true;
   const average = el("strong", "course-opinions-average", "—");
   const summaryText = el("div", "course-opinions-summary-text");
   const stars = el("span", "course-opinions-stars", "☆☆☆☆☆");
