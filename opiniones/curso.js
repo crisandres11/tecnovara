@@ -9,7 +9,7 @@
   const copy = english ? {
     eyebrow:"REAL EXPERIENCES", heading:"Course reviews", all:"See all reviews",
     noReviews:"No reviews have been published for this course yet. If you have taken it, share your experience.",
-    share:"Share your experience", intro:"Your review will be checked before it appears publicly. An alias is optional.",
+    share:"Share your experience", intro:"Your rating is saved immediately. If you add a comment, it will be reviewed before publication. An alias is optional.",
     alias:"Name or alias (optional)", anonymous:"You can post anonymously", rating:"Your rating",
     chooseRating:"Choose from 1 to 5 stars.", comment:"Write your review (optional)",
     commentPlaceholder:"What did you learn? What did you think of the course? What could be improved?",
@@ -24,7 +24,7 @@
   } : {
     eyebrow:"EXPERIENCIAS REALES", heading:"Opiniones del curso", all:"Ver todas las opiniones",
     noReviews:"Todavía no hay opiniones publicadas para este curso. Si ya lo has realizado, puedes compartir tu experiencia.",
-    share:"Comparte tu experiencia", intro:"Tu opinión será revisada antes de aparecer públicamente. El alias es opcional.",
+    share:"Comparte tu experiencia", intro:"Tu puntuación se guarda inmediatamente. Si añades un comentario, será revisado antes de publicarse. El alias es opcional.",
     alias:"Nombre o alias (opcional)", anonymous:"Puedes participar como anónimo", rating:"Tu puntuación",
     chooseRating:"Selecciona de 1 a 5 estrellas.", comment:"Escribe tu opinión (opcional)",
     commentPlaceholder:"¿Qué aprendiste? ¿Qué te pareció el curso? ¿Qué mejorarías?",
