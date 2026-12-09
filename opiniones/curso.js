@@ -138,7 +138,7 @@
         } else {
           data.aggregateRating = {
             "@type":"AggregateRating",
-            ratingValue:Number(summary.promedio).toFixed(1),
+            ratingValue:Number(ratingSummary.promedio).toFixed(1),
             ratingCount:summary.total,
             bestRating:5,
             worstRating:1
@@ -149,8 +149,8 @@
     });
   }
 
-  function render(items, summary) {
-    const total = summary && Number(summary.total) ? Number(summary.total) : 0;
+  function render(items, ratingSummary) {
+    const total = ratingSummary && Number(ratingSummary.total) ? Number(ratingSummary.total) : 0;
     list.replaceChildren();
     summary.hidden = total === 0;
     if (!total) {
@@ -178,7 +178,7 @@
       card.append(top, rating, el("p", "course-opinion-comment", String(item.comentario || "")));
       list.append(card);
     });
-    updateCourseSchema(summary);
+    updateCourseSchema(ratingSummary);
   }
 
   async function load() {
