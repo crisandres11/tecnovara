@@ -97,8 +97,8 @@
     summaryAverage.textContent = average.toFixed(1).replace(".", ",");
     summaryStars.textContent = "★".repeat(Math.round(average)) + "☆".repeat(5 - Math.round(average));
     summaryStars.setAttribute("aria-label", "Promedio de " + average.toFixed(1) + " de 5 estrellas");
-    summaryTotal.textContent = total + (total === 1 ? " opinión publicada" : " opiniones publicadas");
-    summaryCaption.textContent = "Promedio de " + average.toFixed(1).replace(".", ",") + " sobre 5";
+    summaryTotal.textContent = total + (total === 1 ? " valoración registrada" : " valoraciones registradas");
+    summaryCaption.textContent = "Promedio general de " + average.toFixed(1).replace(".", ",") + " sobre 5";
 
     summaryBars.replaceChildren();
     for (let score = 5; score >= 1; score -= 1) {
