@@ -1,0 +1,39 @@
+.course-opinions{max-width:1100px;margin:0 auto 42px;padding:0 20px;color:var(--ink,#14213d)}
+.course-opinions-inner{background:var(--surf,#fff);border:1px solid var(--line,#d9dfec);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 12px 35px rgba(20,33,61,.06)}
+.course-opinions-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.course-opinions-eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--acc,#2f5bff);margin:0 0 5px}
+.course-opinions-heading h2{font-size:clamp(1.45rem,3vw,2rem);margin:0}
+.course-opinions-all{font-size:14px;font-weight:700;color:var(--acc,#2f5bff);text-decoration:none}
+.course-opinions-all:hover{text-decoration:underline}
+.course-opinions-summary{display:flex;align-items:center;gap:14px;background:var(--bg,#f4f6fb);border:1px solid var(--line,#d9dfec);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.course-opinions-summary[hidden]{display:none}
+.course-opinions-average{font-size:2.2rem;line-height:1;font-weight:800}
+.course-opinions-summary-text{display:grid;gap:2px}
+.course-opinions-stars{color:#e6a323;letter-spacing:.08em;font-size:19px}
+.course-opinions-count{font-size:14px;color:var(--mut,#4d5a78)}
+.course-opinions-list{display:grid;gap:12px}
+.course-opinion-card{border:1px solid var(--line,#d9dfec);border-radius:12px;padding:14px 16px;background:var(--surf,#fff)}
+.course-opinion-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.course-opinion-card-top strong{font-size:15px}
+.course-opinion-card-top time{font-size:13px;color:var(--mut,#4d5a78)}
+.course-opinion-card-stars{margin-top:5px}
+.course-opinion-comment{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.course-opinions-empty{margin:0 0 18px;padding:14px 16px;border:1px dashed var(--line,#d9dfec);border-radius:12px;color:var(--mut,#4d5a78)}
+.course-opinions-form-card{margin-top:22px;padding-top:20px;border-top:1px solid var(--line,#d9dfec)}
+.course-opinions-form-card h3{font-size:1.25rem;margin:0 0 4px}
+.course-opinions-intro{font-size:14px;color:var(--mut,#4d5a78);margin:0 0 16px}
+.course-opinions-form{display:grid;gap:13px;max-width:680px}
+.course-opinions-label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.course-opinions-label input,.course-opinions-label textarea{width:100%;border:1px solid var(--line,#d9dfec);border-radius:9px;padding:10px 12px;background:var(--bg,#f4f6fb);color:var(--ink,#14213d);font:inherit}
+.course-opinions-label textarea{resize:vertical;min-height:110px}
+.course-opinions-meta{font-size:12px;color:var(--mut,#4d5a78);font-weight:400;text-align:right}
+.course-opinions-rating{border:0;padding:0;margin:0}
+.course-opinions-rating legend{margin-bottom:5px}
+.course-opinions-rating-buttons{display:flex;gap:4px}
+.course-opinions-star{border:0;background:transparent;color:#aab2c3;font-size:30px;line-height:1;padding:2px;cursor:pointer}
+.course-opinions-star.is-active{color:#e6a323}
+.course-opinions-hint,.course-opinions-status{font-size:13px;color:var(--mut,#4d5a78);margin:5px 0 0}
+.course-opinions-submit{justify-self:start;border:0;border-radius:10px;padding:11px 20px;background:var(--acc,#2f5bff);color:white;font-weight:700;cursor:pointer}
+.course-opinions-submit:disabled{opacity:.6;cursor:wait}
+.course-opinions-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:600px){.course-opinions{padding:0 14px}.course-opinions-inner{padding:17px}.course-opinions-summary{align-items:flex-start}.course-opinions-average{font-size:1.9rem}}
