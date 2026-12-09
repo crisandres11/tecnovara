@@ -112,6 +112,11 @@ async function applyRateLimit(db, req) {
 }
 
 module.exports = async function handler(req, res) {
+  const requestId = randomUUID();
+  let stage = "validar solicitud";
+
+  console.info("[TECNOVARA opiniones]", JSON.stringify({ requestId, method: req.method, stage }));
+
   if (!allowedOrigin(req, res)) {
     return send(res, 403, { error: "Origen no autorizado." });
   }
@@ -129,12 +134,16 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    stage = "inicializar Firebase Admin";
     const app = getApp();
+    stage = "conectar con Firebase Realtime Database";
     const db = admin.database(app);
     const opinionsRef = db.ref("opiniones");
 
     if (req.method === "GET") {
+      stage = "leer opiniones/publicadas";
       const snapshot = await opinionsRef.child("publicadas").get();
+      stage = "procesar opiniones/publicadas";
       const raw = snapshot.val() || {};
       const opinions = Object.entries(raw)
         .map(([id, item]) => ({
@@ -156,9 +165,11 @@ module.exports = async function handler(req, res) {
         .sort((a, b) => Date.parse(b.fecha_publicacion) - Date.parse(a.fecha_publicacion))
         .slice(0, 100);
 
+      stage = "responder GET";
       return send(res, 200, { opiniones });
     }
 
+    stage = "validar envío POST";
     const contentType = String(req.headers["content-type"] || "");
     if (!contentType.toLowerCase().includes("application/json")) {
       return send(res, 415, { error: "Se requiere contenido JSON." });
@@ -201,6 +212,7 @@ module.exports = async function handler(req, res) {
       return send(res, 400, { error: "La puntuación debe ser de 1 a 5 estrellas." });
     }
 
+    stage = "comprobar límite de envíos";
     let rateLimited;
     try {
       rateLimited = await applyRateLimit(db, req);
@@ -214,6 +226,7 @@ module.exports = async function handler(req, res) {
       });
     }
 
+    stage = "preparar opinión pendiente";
     const id = randomUUID();
     const record = {
       curso,
@@ -223,14 +236,24 @@ module.exports = async function handler(req, res) {
       fecha_envio: new Date().toISOString()
     };
 
+    stage = "guardar en opiniones/pendientes";
     await opinionsRef.child("pendientes").child(id).set(record);
+    stage = "responder POST";
     return send(res, 201, {
       ok: true,
       mensaje: "Opinión recibida. Se revisará antes de publicarse."
     });
   } catch (error) {
-    // Keep internal configuration and Firebase errors out of public responses.
-    console.error("[TECNOVARA opiniones API]", error && error.stack ? error.stack : error);
+    // Registrar el punto exacto del fallo sin exponer detalles internos al visitante.
+    const details = {
+      requestId,
+      method: req.method,
+      stage,
+      name: error && error.name ? error.name : "UnknownError",
+      message: error && error.message ? error.message : String(error),
+      stack: error && error.stack ? error.stack : null
+    };
+    console.error("[TECNOVARA opiniones API ERROR] " + JSON.stringify(details));
     return send(res, 500, { error: "No se pudo procesar la solicitud." });
   }
 };
