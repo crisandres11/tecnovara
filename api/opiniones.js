@@ -45,7 +45,7 @@ function allowedOrigin(req, res) {
 }
 
 function cleanText(value) {
-  return typeof value === "string" ? value.trim().replace(/\\s+/g, " ") : "";
+  return typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
 }
 
 function getClientIp(req) {
@@ -207,7 +207,7 @@ module.exports = async function handler(req, res) {
     if (!/^[a-z0-9]{8,32}$/i.test(uid)) return send(res, 400, { error: "No se pudo identificar esta valoración. Recarga la página e inténtalo de nuevo." });
     if (alias.length > 25 || /[<>]/.test(alias)) return send(res, 400, { error: "El alias no es válido." });
     if (!validRating(estrellas)) return send(res, 400, { error: "La puntuación debe ser de 1 a 5 estrellas." });
-    if (comentario.length > 500 || /[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/.test(comentario)) {
+    if (comentario.length > 500 || /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(comentario)) {
       return send(res, 400, { error: "El comentario no puede superar los 500 caracteres ni contener caracteres no válidos." });
     }
 
