@@ -118,6 +118,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 .canva img{max-height:460px;object-fit:contain}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Curso de Gmail", "description": "Curso gratuito de Gmail básico: aprende a enviar un correo electrónico paso a paso. Con certificado gratis de TECNOVARA.", "url": "https://tecnovara.pages.dev/cursodegmail/", "inLanguage": "es", "isAccessibleForFree": true, "educationalLevel": "Principiante", "provider": {"@type": "Organization", "name": "TECNOVARA", "url": "https://tecnovara.pages.dev/"}, "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "CLP"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
+  <link rel="stylesheet" href="/opiniones/curso.css">
 </head>
 <body>
 <div class="topbar"><div class="in"><a class="brand" href="/">TECNO<b>VARA</b></a><a href="/cursos/">← Todos los cursos</a></div></div>
@@ -141,6 +142,8 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
     <div class="valora" data-rating="gmail"></div>
   </aside>
 </header>
+
+<section class="course-opinions" data-course-opinions="gmail" data-course-title="Curso de Gmail" aria-label="Opiniones de Curso de Gmail"></section>
 
 <section class="band" aria-labelledby="que-es">
   <div class="wrap one">
@@ -275,5 +278,6 @@ if(st.done.length&&$("start"))$("start").textContent="Continuar el curso";
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 <script src="/valoraciones.js" defer></script>
+  <script src="/opiniones/curso.js" defer></script>
 </body>
 </html>

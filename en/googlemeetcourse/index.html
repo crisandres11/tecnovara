@@ -118,6 +118,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 .canva img{max-height:460px;object-fit:contain}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Google Meet Course", "description": "Free Google Meet course: learn how to create an online meeting and invite other people, step by step. With a free completion certificate from TECNOVARA.", "url": "https://tecnovara.vercel.app/en/googlemeetcourse/", "inLanguage": "en", "isAccessibleForFree": true, "educationalLevel": "Beginner", "provider": {"@type": "Organization", "name": "TECNOVARA", "url": "https://tecnovara.vercel.app/en/"}, "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "USD"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
+  <link rel="stylesheet" href="/opiniones/curso.css">
 </head>
 <body>
 <div class="topbar"><div class="in"><a class="brand" href="/en/">TECNO<b>VARA</b></a><a href="/en/courses/">← All courses</a></div></div>
@@ -138,9 +139,11 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
       <dt>Certificate</dt><dd>Free, issued by TECNOVARA</dd>
     </dl>
     <div style="margin-top:14px;font-size:15px;color:var(--mut)">What do you think of this course?</div>
-    <div class="valora" data-rating="google-meet" data-schema="1"></div>
+    <div class="valora" data-rating="google-meet" ></div>
   </aside>
 </header>
+
+<section class="course-opinions" data-course-opinions="google-meet" data-course-title="Google Meet Course" aria-label="Google Meet Course reviews"></section>
 
 <section class="band" aria-labelledby="what-is">
   <div class="wrap one">
@@ -264,5 +267,6 @@ if(st.done.length&&$("start"))$("start").textContent="Continue the course";
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 <script src="/en/ratings.js" defer></script>
 <script src="/lang-float.js" defer></script>
+  <script src="/opiniones/curso.js" defer></script>
 </body>
 </html>
