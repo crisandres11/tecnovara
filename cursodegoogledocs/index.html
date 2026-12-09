@@ -118,6 +118,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 .canva img{max-height:460px;object-fit:contain}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Curso de Google Docs", "description": "Curso gratuito de Google Docs: aprende a crear, escribir y descargar un documento paso a paso. Con certificado gratis de TECNOVARA.", "url": "https://tecnovara.pages.dev/cursodegoogledocs/", "inLanguage": "es", "isAccessibleForFree": true, "educationalLevel": "Principiante", "provider": {"@type": "Organization", "name": "TECNOVARA", "url": "https://tecnovara.pages.dev/"}, "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "CLP"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
+  <link rel="stylesheet" href="/opiniones/curso.css">
 </head>
 <body>
 <div class="topbar"><div class="in"><a class="brand" href="/">TECNO<b>VARA</b></a><a href="/cursos/">← Todos los cursos</a></div></div>
@@ -138,9 +139,11 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
       <dt>Certificado</dt><dd>Gratuito, emitido por TECNOVARA</dd>
     </dl>
     <div style="margin-top:14px;font-size:15px;color:var(--mut)">¿Qué te parece este curso?</div>
-    <div class="valora" data-rating="google-docs" data-schema="1"></div>
+    <div class="valora" data-rating="google-docs" ></div>
   </aside>
 </header>
+
+<section class="course-opinions" data-course-opinions="google-docs" data-course-title="Curso de Google Docs" aria-label="Opiniones de Curso de Google Docs"></section>
 
 <section class="band" aria-labelledby="que-es">
   <div class="wrap one">
@@ -263,5 +266,6 @@ if(st.done.length&&$("start"))$("start").textContent="Continuar el curso";
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 <script src="/valoraciones.js" defer></script>
+  <script src="/opiniones/curso.js" defer></script>
 </body>
 </html>
