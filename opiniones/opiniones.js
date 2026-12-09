@@ -230,6 +230,7 @@
       selectRating(0);
       charCount.textContent = "0 / 500";
       formStatus.textContent = data.mensaje || "Opinión recibida. Se revisará antes de publicarse.";
+      await loadPublished();
     } catch (error) {
       formStatus.textContent = error.message || "No pudimos enviar tu opinión. Inténtalo más tarde.";
     } finally {
