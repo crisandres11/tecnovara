@@ -166,7 +166,7 @@ module.exports = async function handler(req, res) {
         .slice(0, 100);
 
       stage = "responder GET";
-      return send(res, 200, { opiniones });
+      return send(res, 200, { opiniones: opinions });
     }
 
     stage = "validar envío POST";
