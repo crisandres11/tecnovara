@@ -11,7 +11,7 @@
     noReviews:"No reviews have been published for this course yet. If you have taken it, share your experience.",
     share:"Share your experience", intro:"Your review will be checked before it appears publicly. An alias is optional.",
     alias:"Name or alias (optional)", anonymous:"You can post anonymously", rating:"Your rating",
-    chooseRating:"Choose from 1 to 5 stars.", comment:"Write your review",
+    chooseRating:"Choose from 1 to 5 stars.", comment:"Write your review (optional)",
     commentPlaceholder:"What did you learn? What did you think of the course? What could be improved?",
     privacy:"Do not share personal or contact information.", submit:"Submit review",
     loading:"Sending your review for moderation…", success:"Thanks! Your review has been submitted for moderation.",
@@ -26,7 +26,7 @@
     noReviews:"Todavía no hay opiniones publicadas para este curso. Si ya lo has realizado, puedes compartir tu experiencia.",
     share:"Comparte tu experiencia", intro:"Tu opinión será revisada antes de aparecer públicamente. El alias es opcional.",
     alias:"Nombre o alias (opcional)", anonymous:"Puedes participar como anónimo", rating:"Tu puntuación",
-    chooseRating:"Selecciona de 1 a 5 estrellas.", comment:"Escribe tu opinión",
+    chooseRating:"Selecciona de 1 a 5 estrellas.", comment:"Escribe tu opinión (opcional)",
     commentPlaceholder:"¿Qué aprendiste? ¿Qué te pareció el curso? ¿Qué mejorarías?",
     privacy:"No compartas datos personales ni información de contacto.", submit:"Enviar opinión",
     loading:"Enviando tu opinión para revisión…", success:"¡Gracias! Tu opinión quedó pendiente de revisión.",
@@ -103,7 +103,7 @@
 
   const commentLabel = el("label", "course-opinions-label", copy.comment);
   const comment = el("textarea");
-  comment.name = "comentario"; comment.required = true; comment.maxLength = 500; comment.rows = 4;
+  comment.name = "comentario"; comment.required = false; comment.maxLength = 500; comment.rows = 4;
   comment.placeholder = copy.commentPlaceholder;
   const commentMeta = el("span", "course-opinions-meta", "0 / 500");
   comment.addEventListener("input", () => commentMeta.textContent = comment.value.length + " / 500");
@@ -128,20 +128,18 @@
     return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString(english ? "en-US" : "es-CL", {day:"numeric", month:"long", year:"numeric"});
   };
 
-  function updateCourseSchema(items) {
+  function updateCourseSchema(summary) {
     document.querySelectorAll('script[type="application/ld+json"]').forEach(node => {
       try {
         const data = JSON.parse(node.textContent);
         if (!data || data["@type"] !== "Course") return;
-        if (!items.length) {
+        if (!summary || !summary.total) {
           delete data.aggregateRating;
         } else {
-          const total = items.reduce((sum, item) => sum + Number(item.estrellas), 0);
           data.aggregateRating = {
             "@type":"AggregateRating",
-            ratingValue:(total / items.length).toFixed(1),
-            ratingCount:items.length,
-            reviewCount:items.length,
+            ratingValue:Number(summary.promedio).toFixed(1),
+            ratingCount:summary.total,
             bestRating:5,
             worstRating:1
           };
@@ -151,8 +149,8 @@
     });
   }
 
-  function render(items) {
-    const total = items.length;
+  function render(items, summary) {
+    const total = summary && Number(summary.total) ? Number(summary.total) : 0;
     list.replaceChildren();
     summary.hidden = total === 0;
     if (!total) {
@@ -160,16 +158,16 @@
       stars.textContent = "☆☆☆☆☆";
       count.textContent = copy.noPublished;
       empty.hidden = false;
-      updateCourseSchema([]);
+      updateCourseSchema(null);
       return;
     }
     empty.hidden = true;
-    const sum = items.reduce((value, item) => value + Number(item.estrellas), 0);
-    const avg = sum / total;
+    const avg = Number(summary.promedio) || 0;
     average.textContent = avg.toFixed(1).replace(".", english ? "." : ",");
     stars.textContent = "★".repeat(Math.round(avg)) + "☆".repeat(5 - Math.round(avg));
     stars.setAttribute("aria-label", copy.average + avg.toFixed(1) + copy.outOf);
-    count.textContent = total + (total === 1 ? copy.publishedOne : copy.publishedMany);
+    count.textContent = total + (total === 1 ? (english ? " rating" : " valoración") : (english ? " ratings" : " valoraciones"));
+    if (!items.length) empty.hidden = false;
     items.forEach(item => {
       const card = el("article", "course-opinion-card");
       const top = el("div", "course-opinion-card-top");
@@ -180,7 +178,7 @@
       card.append(top, rating, el("p", "course-opinion-comment", String(item.comentario || "")));
       list.append(card);
     });
-    updateCourseSchema(items);
+    updateCourseSchema(summary);
   }
 
   async function load() {
@@ -189,11 +187,27 @@
       if (!response.ok) throw new Error(copy.loadError);
       const data = await response.json();
       const items = Array.isArray(data.opiniones) ? data.opiniones.filter(item => item && item.curso === courseId) : [];
-      render(items);
+      render(items, data.resumenes && data.resumenes[courseId]);
     } catch (_) {
       summary.hidden = true;
       empty.hidden = false;
       empty.textContent = copy.loadError;
+    }
+  }
+
+  function getVisitorUid() {
+    const key = "tecnovara-uid";
+    try {
+      let value = localStorage.getItem(key);
+      if (!value || !/^[a-z0-9]{8,32}$/i.test(value)) {
+        const bytes = new Uint8Array(12);
+        crypto.getRandomValues(bytes);
+        value = Array.from(bytes, byte => "abcdefghijklmnopqrstuvwxyz0123456789"[byte % 36]).join("");
+        localStorage.setItem(key, value);
+      }
+      return value;
+    } catch (_) {
+      return "anon" + Math.random().toString(36).slice(2, 10);
     }
   }
 
@@ -214,8 +228,9 @@
         body:JSON.stringify({
           curso:courseId,
           alias:alias.value,
-          comentario:comment.value,
+          comentario:comment.value.trim(),
           estrellas:selectedRating,
+          uid:getVisitorUid(),
           website:trap.value
         })
       });
@@ -226,7 +241,7 @@
       buttons.forEach(button => { button.classList.remove("is-active"); button.setAttribute("aria-pressed", "false"); });
       ratingStatus.textContent = copy.chooseRating;
       commentMeta.textContent = "0 / 500";
-      status.textContent = copy.success;
+      status.textContent = data.mensaje || copy.success;
     } catch (error) {
       status.textContent = error.message || copy.sendError;
     } finally {
