@@ -138,7 +138,7 @@
         } else {
           data.aggregateRating = {
             "@type":"AggregateRating",
-            ratingValue:Number(ratingSummary.promedio).toFixed(1),
+            ratingValue:Number(summary.promedio).toFixed(1),
             ratingCount:summary.total,
             bestRating:5,
             worstRating:1
@@ -162,7 +162,7 @@
       return;
     }
     empty.hidden = true;
-    const avg = Number(summary.promedio) || 0;
+    const avg = Number(ratingSummary.promedio) || 0;
     average.textContent = avg.toFixed(1).replace(".", english ? "." : ",");
     stars.textContent = "★".repeat(Math.round(avg)) + "☆".repeat(5 - Math.round(avg));
     stars.setAttribute("aria-label", copy.average + avg.toFixed(1) + copy.outOf);
