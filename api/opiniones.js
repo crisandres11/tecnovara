@@ -230,7 +230,7 @@ module.exports = async function handler(req, res) {
     });
   } catch (error) {
     // Keep internal configuration and Firebase errors out of public responses.
-    console.error("[TECNOVARA opiniones API]", error && error.message ? error.message : "Unknown error");
+    console.error("[TECNOVARA opiniones API]", error && error.stack ? error.stack : error);
     return send(res, 500, { error: "No se pudo procesar la solicitud." });
   }
 };
