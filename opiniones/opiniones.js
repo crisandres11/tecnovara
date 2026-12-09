@@ -212,7 +212,8 @@
       curso: document.getElementById("course").value,
       alias: document.getElementById("alias").value,
       estrellas,
-      comentario: comment.value,
+      comentario: comment.value.trim(),
+      uid: getVisitorUid(),
       website: form.elements.website.value
     };
 
