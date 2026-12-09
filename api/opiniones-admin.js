@@ -9,7 +9,7 @@ const ADMIN_TOKEN = process.env.OPINIONES_ADMIN_TOKEN;
 const APP_ORIGIN = "https://tecnovara.vercel.app";
 const ALLOWED_COURSES = new Set([
   "canva", "canva-parte-2", "gmail", "gmail-parte-2", "gmail-parte-3",
-  "google-forms", "google-docs", "google-meet", "classroom", "google-drive"
+  "google-forms", "google-docs", "google-meet", "classroom", "google-drive", "gemini-notebook", "google-docs-parte-2"
 ]);
 
 function send(res, status, payload) {
@@ -152,14 +152,20 @@ module.exports = async function handler(req, res) {
       alias: typeof item.alias === "string" ? item.alias.slice(0, 25) : "",
       comentario: item.comentario.trim(),
       estrellas: item.estrellas,
+      ...(typeof item.uid === "string" && /^[a-z0-9]{8,32}$/i.test(item.uid) ? { uid: item.uid } : {}),
       fecha_publicacion: new Date().toISOString()
     };
 
-    // Atomic update: create public record and remove pending record together.
-    await db.ref().update({
+    // The approved comment replaces this visitor's star-only vote for the same course.
+    const updates = {
       ["opiniones/publicadas/" + id]: published,
       ["opiniones/pendientes/" + id]: null
-    });
+    };
+    if (published.uid) {
+      updates["valoraciones/" + item.curso + "/" + published.uid] = item.estrellas;
+    }
+    // Atomic update: publish the comment, sync its rating, and remove the pending record.
+    await db.ref().update(updates);
 
     return send(res, 200, { ok: true, action: "approve" });
   } catch (error) {
