@@ -15,6 +15,21 @@
   const submitButton = form.querySelector(".submit-button");
   const formStatus = document.getElementById("form-status");
 
+  const courseNames = {
+    "canva": "Canva",
+    "canva-parte-2": "Canva · Parte 2",
+    "gmail": "Gmail",
+    "gmail-parte-2": "Gmail · Parte 2",
+    "gmail-parte-3": "Gmail · Parte 3",
+    "google-forms": "Google Forms",
+    "google-docs": "Google Docs",
+    "google-docs-parte-2": "Google Docs · Parte 2",
+    "google-meet": "Google Meet",
+    "classroom": "Google Classroom",
+    "google-drive": "Google Drive",
+    "gemini-notebook": "Gemini Notebook"
+  };
+
   const ratingLabels = {
     1: "No me gustó",
     2: "Podría mejorar",
@@ -128,12 +143,15 @@
       const author = document.createElement("span");
       author.className = "opinion-author";
       author.textContent = item.alias ? String(item.alias) : "Anónimo";
+      const course = document.createElement("span");
+      course.className = "opinion-course";
+      course.textContent = courseNames[item.curso] || "Curso TECNOVARA";
       const date = document.createElement("time");
       date.className = "opinion-date";
       date.textContent = item.fecha_publicacion
         ? new Date(item.fecha_publicacion).toLocaleDateString("es-CL", {day:"numeric",month:"long",year:"numeric"})
         : "";
-      head.append(author, date);
+      head.append(author, course, date);
 
       const stars = document.createElement("div");
       stars.className = "opinion-stars";
