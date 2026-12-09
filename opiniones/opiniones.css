@@ -86,3 +86,23 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
 @media(max-width:900px){.hero{margin:14px 16px 35px;padding:42px 34px}.content-grid{grid-template-columns:1fr;max-width:720px}.form-card{grid-row:1}.hero-art{transform:scale(.88);transform-origin:right center}}
 @media(max-width:560px){.topbar{height:62px;padding:0 17px}.topbar nav{gap:0}.topbar nav a{font-size:13px;padding:8px 10px}.hero{padding:34px 25px 26px;min-height:0;grid-template-columns:1fr;border-radius:19px}.hero h1{font-size:3rem}.hero-lead{font-size:16px}.hero-art{height:145px;transform:scale(.75);transform-origin:center top;margin-top:5px}.content-grid{padding:0 16px;margin-bottom:45px;gap:27px}.section-heading{align-items:start;flex-direction:column;gap:10px}.filter-row{align-items:start;flex-direction:column;gap:6px}.filter-row select{max-width:none}.form-card{padding:21px 18px}.site-footer{padding:22px 18px}.site-footer p{flex-basis:100%;order:3}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Resumen automático de opiniones publicadas */
+.summary-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 22px;box-shadow:var(--shadow)}
+.summary-card[hidden]{display:none}
+.summary-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.summary-top .eyebrow{margin:0 0 5px}
+.summary-top h3{font-size:21px;margin:0}
+.summary-total{font-size:12px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:6px 10px;border-radius:99px}
+.summary-main{display:flex;align-items:center;gap:16px;margin:20px 0 17px}
+.summary-average{font:800 48px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-2px}
+.summary-score p{font-size:13px;color:var(--muted);margin:3px 0 0}
+.summary-stars{color:var(--gold);font-size:20px;letter-spacing:2px}
+.summary-bars{display:grid;gap:8px}
+.summary-bar-row{display:grid;grid-template-columns:38px minmax(0,1fr) 22px;align-items:center;gap:9px}
+.summary-bar-label,.summary-bar-value{font-size:12px;color:var(--muted)}
+.summary-bar-track{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.summary-bar-fill{display:block;height:100%;background:var(--gold);border-radius:99px}
+.summary-bar-value{text-align:right}
+.summary-note{font-size:11px;color:var(--muted);margin:15px 0 0}
+@media(max-width:560px){.summary-card{padding:18px}.summary-average{font-size:42px}.summary-top{align-items:flex-start;flex-direction:column}}
