@@ -12,6 +12,8 @@
   const emptyState = document.getElementById("empty-state");
   const opinionList = document.getElementById("opinion-list");
   const opinionCount = document.getElementById("opinion-count");
+  const submitButton = form.querySelector(".submit-button");
+  const formStatus = document.getElementById("form-status");
 
   const ratingLabels = {
     1: "No me gustó",
@@ -22,7 +24,7 @@
   };
 
   function selectRating(value) {
-    ratingInput.value = String(value);
+    ratingInput.value = value ? String(value) : "";
     starButtons.forEach((button) => {
       const active = Number(button.dataset.value) <= value;
       button.classList.toggle("is-active", active);
@@ -47,8 +49,7 @@
     charCount.textContent = comment.value.length + " / 500";
   });
 
-  filter.addEventListener("change", () => {
-    // El filtrado se conectará a las opiniones aprobadas cuando el backend esté listo.
+  function applyFilter() {
     const selected = filter.value;
     const cards = [...opinionList.querySelectorAll("[data-course]")];
     let visible = 0;
@@ -59,45 +60,105 @@
     });
     emptyState.hidden = visible > 0;
     opinionCount.textContent = visible + (visible === 1 ? " publicada" : " publicadas");
-  });
+  }
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    // No se envía nada hasta que exista el endpoint seguro de moderación.
-    document.getElementById("form-status").textContent =
-      "El envío todavía no está habilitado. Tus datos no se han enviado ni guardado.";
-  });
+  filter.addEventListener("change", applyFilter);
 
-  // Punto de integración futuro: renderizar únicamente registros aprobados
-  // obtenidos desde el endpoint público; nunca insertar HTML recibido sin escapar.
-  window.TECNOVARA_OPINIONES = {
-    renderPublished(items) {
-      opinionList.replaceChildren();
-      const safeItems = Array.isArray(items) ? items : [];
-      safeItems.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = "opinion-card";
-        card.dataset.course = String(item.curso || "");
-        const head = document.createElement("div");
-        head.className = "opinion-card-head";
-        const author = document.createElement("span");
-        author.className = "opinion-author";
-        author.textContent = item.alias ? String(item.alias) : "Anónimo";
-        const date = document.createElement("time");
-        date.className = "opinion-date";
-        date.textContent = item.fecha_publicacion ? new Date(item.fecha_publicacion).toLocaleDateString("es-CL", {day:"numeric",month:"long",year:"numeric"}) : "";
-        head.append(author, date);
-        const stars = document.createElement("div");
-        stars.className = "opinion-stars";
-        stars.setAttribute("aria-label", String(item.estrellas || 0) + " de 5 estrellas");
-        stars.textContent = "★".repeat(Math.max(0, Math.min(5, Number(item.estrellas) || 0))) + "☆".repeat(5 - Math.max(0, Math.min(5, Number(item.estrellas) || 0)));
-        const body = document.createElement("p");
-        body.className = "opinion-text";
-        body.textContent = String(item.comentario || "");
-        card.append(head, stars, body);
-        opinionList.append(card);
+  function renderPublished(items) {
+    opinionList.replaceChildren();
+    const safeItems = Array.isArray(items) ? items : [];
+    safeItems.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "opinion-card";
+      card.dataset.course = String(item.curso || "");
+      const head = document.createElement("div");
+      head.className = "opinion-card-head";
+      const author = document.createElement("span");
+      author.className = "opinion-author";
+      author.textContent = item.alias ? String(item.alias) : "Anónimo";
+      const date = document.createElement("time");
+      date.className = "opinion-date";
+      date.textContent = item.fecha_publicacion
+        ? new Date(item.fecha_publicacion).toLocaleDateString("es-CL", {day:"numeric",month:"long",year:"numeric"})
+        : "";
+      head.append(author, date);
+
+      const stars = document.createElement("div");
+      stars.className = "opinion-stars";
+      const score = Math.max(0, Math.min(5, Number(item.estrellas) || 0));
+      stars.setAttribute("aria-label", score + " de 5 estrellas");
+      stars.textContent = "★".repeat(score) + "☆".repeat(5 - score);
+
+      const body = document.createElement("p");
+      body.className = "opinion-text";
+      body.textContent = String(item.comentario || "");
+      card.append(head, stars, body);
+      opinionList.append(card);
+    });
+    applyFilter();
+  }
+
+  async function loadPublished() {
+    try {
+      const response = await fetch("/api/opiniones", {
+        method: "GET",
+        headers: { "Accept": "application/json" },
+        cache: "no-store"
       });
-      filter.dispatchEvent(new Event("change"));
+      if (!response.ok) throw new Error("No se pudieron cargar las opiniones.");
+      const data = await response.json();
+      renderPublished(data.opiniones);
+    } catch {
+      emptyState.hidden = false;
+      emptyState.querySelector("h3").textContent = "No pudimos cargar las opiniones";
+      emptyState.querySelector("p").textContent = "Inténtalo nuevamente más tarde.";
+      opinionCount.textContent = "No disponible";
     }
-  };
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+    const estrellas = Number(ratingInput.value);
+    if (!Number.isInteger(estrellas) || estrellas < 1 || estrellas > 5) {
+      formStatus.textContent = "Selecciona una puntuación de 1 a 5 estrellas.";
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Enviando…";
+    formStatus.textContent = "Estamos enviando tu opinión de forma segura.";
+
+    const payload = {
+      curso: document.getElementById("course").value,
+      alias: document.getElementById("alias").value,
+      estrellas,
+      comentario: comment.value,
+      website: form.elements.website.value
+    };
+
+    try {
+      const response = await fetch("/api/opiniones", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "No pudimos recibir tu opinión.");
+
+      form.reset();
+      selectRating(0);
+      charCount.textContent = "0 / 500";
+      formStatus.textContent = data.mensaje || "Opinión recibida. Se revisará antes de publicarse.";
+    } catch (error) {
+      formStatus.textContent = error.message || "No pudimos enviar tu opinión. Inténtalo más tarde.";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'Enviar opinión <span aria-hidden="true">→</span>';
+    }
+  });
+
+  window.TECNOVARA_OPINIONES = { renderPublished };
+  loadPublished();
 })();
