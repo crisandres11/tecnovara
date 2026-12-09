@@ -18,7 +18,9 @@ const ALLOWED_COURSES = new Set([
   "google-docs",
   "google-meet",
   "classroom",
-  "google-drive"
+  "google-drive",
+  "gemini-notebook",
+  "google-docs-parte-2"
 ]);
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const MAX_SUBMISSIONS_PER_WINDOW = 3;
