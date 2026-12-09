@@ -64,9 +64,61 @@
 
   filter.addEventListener("change", applyFilter);
 
+  const summaryCard = document.getElementById("opinion-summary");
+  const summaryAverage = document.getElementById("summary-average");
+  const summaryStars = document.getElementById("summary-stars");
+  const summaryTotal = document.getElementById("summary-total");
+  const summaryCaption = document.getElementById("summary-caption");
+  const summaryBars = document.getElementById("summary-bars");
+
+  function renderSummary(items) {
+    const total = items.length;
+    if (!summaryCard) return;
+    summaryCard.hidden = total === 0;
+    if (!total) return;
+
+    const counts = [0, 0, 0, 0, 0];
+    let sum = 0;
+    items.forEach((item) => {
+      const score = Math.max(1, Math.min(5, Number(item.estrellas) || 0));
+      if (!Number.isInteger(score)) return;
+      counts[score - 1] += 1;
+      sum += score;
+    });
+
+    const average = sum / total;
+    summaryAverage.textContent = average.toFixed(1).replace(".", ",");
+    summaryStars.textContent = "★".repeat(Math.round(average)) + "☆".repeat(5 - Math.round(average));
+    summaryStars.setAttribute("aria-label", "Promedio de " + average.toFixed(1) + " de 5 estrellas");
+    summaryTotal.textContent = total + (total === 1 ? " opinión publicada" : " opiniones publicadas");
+    summaryCaption.textContent = "Promedio de " + average.toFixed(1).replace(".", ",") + " sobre 5";
+
+    summaryBars.replaceChildren();
+    for (let score = 5; score >= 1; score -= 1) {
+      const count = counts[score - 1];
+      const row = document.createElement("div");
+      row.className = "summary-bar-row";
+      const label = document.createElement("span");
+      label.className = "summary-bar-label";
+      label.textContent = score + " ★";
+      const track = document.createElement("div");
+      track.className = "summary-bar-track";
+      const fill = document.createElement("span");
+      fill.className = "summary-bar-fill";
+      fill.style.width = (count / total * 100) + "%";
+      track.append(fill);
+      const value = document.createElement("span");
+      value.className = "summary-bar-value";
+      value.textContent = String(count);
+      row.append(label, track, value);
+      summaryBars.append(row);
+    }
+  }
+
   function renderPublished(items) {
     opinionList.replaceChildren();
     const safeItems = Array.isArray(items) ? items : [];
+    renderSummary(safeItems);
     safeItems.forEach((item) => {
       const card = document.createElement("article");
       card.className = "opinion-card";
