@@ -242,6 +242,7 @@
       ratingStatus.textContent = copy.chooseRating;
       commentMeta.textContent = "0 / 500";
       status.textContent = data.mensaje || copy.success;
+      await load();
     } catch (error) {
       status.textContent = error.message || copy.sendError;
     } finally {
