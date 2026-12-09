@@ -84,6 +84,11 @@
         </div>
 
         <form id="opinion-form">
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="website">Deja este campo vacío</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
           <label class="field-label" for="course">Curso <span class="required">*</span></label>
           <select id="course" name="course" required>
             <option value="">Selecciona un curso</option>
@@ -125,8 +130,8 @@
             <p><strong>Publicación responsable</strong><br>Las opiniones se revisarán antes de aparecer públicamente. Tu alias es opcional y no pedimos correo ni teléfono.</p>
           </div>
 
-          <button class="submit-button" type="submit" disabled>Envío próximamente <span aria-hidden="true">→</span></button>
-          <p class="form-status" id="form-status" role="status">Estamos preparando el envío seguro de opiniones. Este formulario todavía no recibe comentarios.</p>
+          <button class="submit-button" type="submit">Enviar opinión <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="form-status" role="status">Tu opinión se guardará como pendiente y será revisada antes de publicarse.</p>
         </form>
       </aside>
     </section>
