@@ -6,6 +6,13 @@
   <title>Configuración · TECNOVARA</title>
   <meta name="description" content="Configura tus preferencias y recordatorios de estudio en TECNOVARA.">
   <link rel="canonical" href="https://tecnovara.vercel.app/configuracion/">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("tecnovara-tema");
+      if (savedTheme === "dark" || savedTheme === "light") document.documentElement.setAttribute("data-theme", savedTheme);
+    } catch (e) {}
+  </script>
+  <script src="/lang-float.js" defer></script>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#2f5bff">
