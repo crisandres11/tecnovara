@@ -31,6 +31,7 @@ function getLocalParts(zone, now) {
 function isDue(record, local) {
   if (!record || record.enabled !== true || typeof record.hora !== "string") return false;
   if (record.lastProcessedLocalDate === local.date) return false;
+  if (record.processingLocalDate === local.date && Number(record.processingUntil) > Date.now()) return false;
   const match = /^(\d{2}):(\d{2})$/.exec(record.hora);
   if (!match) return false;
   return local.minutes >= Number(match[1]) * 60 + Number(match[2]);
