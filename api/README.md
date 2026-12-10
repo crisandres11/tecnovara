@@ -51,3 +51,22 @@ El control de frecuencia se almacena por separado en `opiniones_control/limites`
 4. Al rechazarla, el comentario no debe publicarse.
 5. Los votos históricos deben seguir apareciendo en los resúmenes.
 6. `/salas/` y sus reglas no deben modificarse.
+
+## Notificaciones diarias
+
+- `GET /api/notificaciones-config`: entrega únicamente la clave pública VAPID.
+- `POST /api/notificaciones`: registra, actualiza, consulta, informa actividad de cursos o elimina la suscripción del dispositivo. La autorización se realiza con un identificador aleatorio del dispositivo y un token secreto cuyo hash se guarda en Firebase.
+- `POST /api/notificaciones-enviar`: ruta interna para el programador de Vercel. Exige `Authorization: Bearer <CRON_SECRET>`.
+- Las suscripciones se guardan en `notificaciones/suscripciones/{id}` mediante Firebase Admin SDK. No se modifican las reglas de Firebase ni la ruta `/salas/`.
+- Los cursos completados se registran desde sus páginas de finalización. Si el interruptor «Aunque haya hecho algún curso» está apagado, el recordatorio se omite en la fecha local de esa actividad.
+- El horario se guarda con una zona horaria IANA del dispositivo. El selector usa intervalos de 15 minutos para ajustarse al programador de Vercel Hobby.
+- El Service Worker recibe los mensajes Web Push y abre el catálogo de cursos al tocar la notificación.
+
+Variables adicionales en Vercel (Production):
+
+- `VAPID_PUBLIC_KEY`: clave pública Web Push; se puede exponer solo a través de la ruta de configuración.
+- `VAPID_PRIVATE_KEY`: clave privada VAPID. Guardar como Secret y nunca incluirla en GitHub ni compartirla.
+- `CRON_SECRET`: secreto aleatorio para autenticar el envío programado.
+- `VAPID_SUBJECT`: opcional; identificador de contacto VAPID. Si se omite, se usa la URL pública de TECNOVARA.
+
+Vercel Schedules ejecuta la ruta cada 15 minutos. En Hobby, la documentación indica un máximo de 5.000 ejecuciones mensuales y una ventana de entrega de 1 a 15 minutos; por eso el recordatorio puede llegar unos minutos después de la hora elegida. El uso mensual previsto para una ejecución cada 15 minutos es de aproximadamente 2.880 ejecuciones.

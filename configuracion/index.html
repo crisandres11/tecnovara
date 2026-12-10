@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuración · TECNOVARA</title>
+  <meta name="description" content="Configura tus preferencias y recordatorios de estudio en TECNOVARA.">
+  <link rel="canonical" href="https://tecnovara.vercel.app/configuracion/">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("tecnovara-tema");
+      if (savedTheme === "dark" || savedTheme === "light") document.documentElement.setAttribute("data-theme", savedTheme);
+    } catch (e) {}
+  </script>
+  <script src="/lang-float.js" defer></script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2f5bff">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/configuracion/configuracion.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/">TECNO<b>VARA</b></a>
+    <nav><a href="/">Inicio</a><a href="/cursos/">Cursos</a></nav>
+  </header>
+  <main>
+    <div class="heading">
+      <img src="/assets/Engranaje.png" alt="" width="58" height="58">
+      <div><p class="eyebrow">TECNOVARA</p><h1>Configuración</h1></div>
+    </div>
+    <p class="lead">Administra tus preferencias y decide cuándo quieres recibir recordatorios para estudiar.</p>
+
+    <section class="panel" aria-labelledby="reminder-title">
+      <div class="panel-title">
+        <div><p class="eyebrow">RECORDATORIOS</p><h2 id="reminder-title">Notificaciones de estudio</h2></div>
+        <span class="daily">A diario</span>
+      </div>
+      <p>Recibe un aviso para volver a aprender con TECNOVARA, incluso si no tienes la página abierta.</p>
+
+      <div class="field">
+        <label for="reminder-time">Horario del recordatorio</label>
+        <input id="reminder-time" type="time" value="18:00" step="900">
+        <small>El horario se adapta a la zona horaria de tu dispositivo. La entrega puede demorarse unos minutos.</small>
+      </div>
+
+      <label class="switch-row" for="after-course">
+        <span><strong>Aunque haya hecho algún curso</strong><small>Si está activado, recibirás el aviso todos los días. Si está desactivado, no recibirás el aviso los días en que completes un curso.</small></span>
+        <input id="after-course" type="checkbox">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <div class="message-preview">
+        <span class="preview-label">MENSAJE</span>
+        <strong>TECNOVARA</strong>
+        <p>¡A estudiar! Disfruta y aprovecha nuestros cursos</p>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="activate" type="button">Activar notificaciones</button>
+        <button class="secondary" id="save" type="button" hidden>Guardar cambios</button>
+        <button class="danger" id="disable" type="button" hidden>Desactivar notificaciones</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Las notificaciones están desactivadas.</p>
+      <p class="privacy">Las preferencias se guardan en este dispositivo. TECNOVARA necesita permiso del navegador para mostrar notificaciones. Puedes desactivarlas aquí o desde los ajustes de tu navegador.</p>
+    </section>
+
+    <p class="back"><a href="/cursos/">← Volver a los cursos</a></p>
+  </main>
+  <script src="/configuracion/configuracion.js" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
