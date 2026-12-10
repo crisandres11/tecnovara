@@ -1,4 +1,4 @@
-const V = "tecnovara-v17";
+const V = "tecnovara-v18";
 const PRE = [
   /* ---------- Spanish ---------- */
   "/", "/cursos/", "/contacto/", "/noticias/", "/noticias/tecnovara1", "/clase/", "/prueba/",
@@ -30,7 +30,7 @@ const PRE = [
   "/en/googledrivecourse/section2/part1/", "/en/googledrivecourse/section2/part1/logrado/",
 
   /* ---------- shared assets ---------- */
-  "/favicon.ico", "/valoraciones.js", "/ratings.js",
+  "/favicon.ico", "/valoraciones.js", "/ratings.js", "/configuracion/", "/configuracion/configuracion.css", "/configuracion/configuracion.js", "/notificaciones/actividad.js", "/assets/Engranaje.png",
   "/assets/Star.png", "/assets/StarNoColor.png", "/assets/icon-192.png", "/assets/icon-512.png",
   "/assets/Canva.png", "/assets/Canva1.png", "/assets/Canva2.png",
   "/assets/CanvaPanel.png", "/assets/CanvaTama%C3%B1o.png", "/assets/CanvaColor.png", "/assets/CanvaCreado.png",
@@ -83,6 +83,41 @@ function save(req, res) {
   return res;
 }
 
+
+/* Display server-sent Web Push notifications, even when TECNOVARA is closed. */
+self.addEventListener("push", function (event) {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (error) {
+    payload = { body: event.data ? event.data.text() : "" };
+  }
+  const title = typeof payload.title === "string" ? payload.title : "TECNOVARA";
+  const options = {
+    body: typeof payload.body === "string" ? payload.body : "¡A estudiar! Disfruta y aprovecha nuestros cursos",
+    icon: "/assets/icon-192.png",
+    badge: "/assets/icon-192.png",
+    data: { url: typeof payload.url === "string" && payload.url.startsWith("/") ? payload.url : "/cursos/" }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  const target = new URL(event.notification.data && event.notification.data.url || "/cursos/", self.location.origin).href;
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (windows) {
+      for (const client of windows) {
+        if (client.url.startsWith(self.location.origin) && "focus" in client) {
+          if ("navigate" in client) client.navigate(target);
+          return client.focus();
+        }
+      }
+      return clients.openWindow(target);
+    })
+  );
+});
+
 self.addEventListener("fetch", function (e) {
   var r = e.request;
   if (r.method !== "GET" || r.headers.has("range")) return;
@@ -94,6 +129,9 @@ self.addEventListener("fetch", function (e) {
 
   /* Opinion pages and assets must always use the latest deployed version. */
   if (u.pathname === "/opiniones" || u.pathname.startsWith("/opiniones/")) return;
+
+  /* Settings and notification activity must always use current deployed code. */
+  if (u.pathname === "/configuracion" || u.pathname.startsWith("/configuracion/") || u.pathname.startsWith("/notificaciones/")) return;
 
   /* /prueba/curso/ID is not a file: serve /prueba/ which reads the address
      (same behaviour for /en/test/course/ID) */
