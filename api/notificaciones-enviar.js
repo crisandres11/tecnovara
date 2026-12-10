@@ -112,11 +112,13 @@ module.exports = async function handler(req, res) {
 
     const entries = Object.entries(all).filter(([, record]) => record && record.enabled === true && record.subscription);
     let processed = 0, sent = 0, skipped = 0, errors = 0;
-    const now = new Date();
+    const scheduledHeader = req.headers["ce-vssscheduledat"];
+    const scheduledDate = typeof scheduledHeader === "string" ? new Date(scheduledHeader) : new Date();
+    const scheduleTime = Number.isNaN(scheduledDate.getTime()) ? new Date() : scheduledDate;
     for (let i = 0; i < entries.length; i += 20) {
       const batch = entries.slice(i, i + 20);
       const results = await Promise.all(batch.map(([id, record]) =>
-        processOne(db.ref("notificaciones/suscripciones").child(id), record, now, client)
+        processOne(db.ref("notificaciones/suscripciones").child(id), record, scheduleTime, client)
           .catch(error => {
             console.error("[TECNOVARA recordatorio] proceso fallido", error && error.message ? error.message : "Unknown error");
             return { processed: false, sent: false, error: true };
