@@ -108,7 +108,7 @@
   async function load() {
     try {
       var stored = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
-      if (stored && /^([01]\d|2[0-3]):(00|15|30|45)$/.test(stored.hora)) timeInput.value = stored.hora;
+      if (stored && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(stored.hora)) timeInput.value = stored.hora;
       if (stored) afterCourse.checked = stored.aunqueHayaHecho === true;
     } catch (e) {}
     try {

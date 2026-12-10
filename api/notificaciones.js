@@ -51,7 +51,7 @@ function readBody(req) {
   return {};
 }
 function validSettings(body) {
-  return typeof body.hora === "string" && /^(?:[01]\d|2[0-3]):(?:00|15|30|45)$/.test(body.hora) &&
+  return typeof body.hora === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(body.hora) &&
     validTimezone(body.zonaHoraria) && typeof body.aunqueHayaHecho === "boolean";
 }
 function validSubscription(value) {
