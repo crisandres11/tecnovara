@@ -1,8 +1,0 @@
-{
-  "schedules": {
-    "notificaciones-diarias": {
-      "schedule": "*/15 * * * *",
-      "path": "/api/notificaciones-enviar"
-    }
-  }
-}
