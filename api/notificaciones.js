@@ -51,7 +51,7 @@ function readBody(req) {
   return {};
 }
 function getSettingsError(body) {
-  if (typeof body.hora !== "string" || !/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(body.hora)) {
+  if (typeof body.hora !== "string" || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(body.hora)) {
     return "La hora recibida no es válida. Usa el formato HH:MM.";
   }
   if (!validTimezone(body.zonaHoraria)) {
