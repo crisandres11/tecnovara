@@ -31,10 +31,13 @@
 
   try {
     var key = "tecnovara-curso-completado-" + course;
-    if (!localStorage.getItem(key)) {
-      var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Santiago";
-      localStorage.setItem(key, currentDate(zone));
+    var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Santiago";
+    var today = currentDate(zone);
+    var completedDate = localStorage.getItem(key);
+    if (!completedDate) {
+      completedDate = today;
+      localStorage.setItem(key, completedDate);
     }
-    sendActivity();
+    if (completedDate === today) sendActivity();
   } catch (e) {}
 })();
