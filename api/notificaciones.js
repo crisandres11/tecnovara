@@ -55,8 +55,17 @@ function validSettings(body) {
     validTimezone(body.zonaHoraria) && typeof body.aunqueHayaHecho === "boolean";
 }
 function validSubscription(value) {
-  return value && typeof value === "object" &&
-    typeof value.endpoint === "string" && value.endpoint.startsWith("https://") && value.endpoint.length <= 2048 &&
+  if (!value || typeof value !== "object" || typeof value.endpoint !== "string" || value.endpoint.length > 2048) return false;
+  let endpoint;
+  try { endpoint = new URL(value.endpoint); } catch (e) { return false; }
+  const host = endpoint.hostname.toLowerCase();
+  const allowedHost = host === "fcm.googleapis.com" ||
+    host === "updates.push.services.mozilla.com" ||
+    host.endsWith(".push.services.mozilla.com") ||
+    host === "web.push.apple.com" ||
+    host.endsWith(".notify.windows.com");
+  return endpoint.protocol === "https:" && !endpoint.username && !endpoint.password &&
+    (!endpoint.port || endpoint.port === "443") && allowedHost &&
     value.keys && typeof value.keys.p256dh === "string" && value.keys.p256dh.length >= 20 &&
     typeof value.keys.auth === "string" && value.keys.auth.length >= 8;
 }
