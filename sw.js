@@ -104,7 +104,10 @@ self.addEventListener("push", function (event) {
 
 self.addEventListener("notificationclick", function (event) {
   event.notification.close();
-  const target = new URL(event.notification.data && event.notification.data.url || "/cursos/", self.location.origin).href;
+  const requested = event.notification.data && event.notification.data.url;
+  const safePath = typeof requested === "string" && requested.startsWith("/") && !requested.startsWith("//")
+    ? requested : "/cursos/";
+  const target = new URL(safePath, self.location.origin).href;
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (windows) {
       for (const client of windows) {
