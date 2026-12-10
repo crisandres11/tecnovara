@@ -50,6 +50,18 @@ function readBody(req) {
   }
   return {};
 }
+function getSettingsError(body) {
+  if (typeof body.hora !== "string" || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(body.hora)) {
+    return "La hora recibida no es válida. Usa el formato HH:MM.";
+  }
+  if (!validTimezone(body.zonaHoraria)) {
+    return "La zona horaria recibida no es válida.";
+  }
+  if (typeof body.aunqueHayaHecho !== "boolean") {
+    return "La preferencia «aunque haya hecho algún curso» debe ser verdadera o falsa.";
+  }
+  return null;
+}
 function validSettings(body) {
   return typeof body.hora === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(body.hora) &&
     validTimezone(body.zonaHoraria) && typeof body.aunqueHayaHecho === "boolean";
@@ -148,7 +160,8 @@ module.exports = async function handler(req, res) {
     }
 
     if (action === "update") {
-      if (!validSettings(body)) return reply(res, 400, { error: "El horario o la zona horaria no son válidos." });
+      const settingsError = getSettingsError(body);
+      if (settingsError) return reply(res, 400, { error: settingsError });
       await auth.ref.update({
         hora: body.hora,
         zonaHoraria: body.zonaHoraria,
