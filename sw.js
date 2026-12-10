@@ -92,6 +92,9 @@ self.addEventListener("fetch", function (e) {
   /* API requests must always go directly to the network, never Cache Storage. */
   if (u.pathname === "/api" || u.pathname.startsWith("/api/")) return;
 
+  /* Opinion pages and assets must always use the latest deployed version. */
+  if (u.pathname === "/opiniones" || u.pathname.startsWith("/opiniones/")) return;
+
   /* /prueba/curso/ID is not a file: serve /prueba/ which reads the address
      (same behaviour for /en/test/course/ID) */
   if (r.mode === "navigate" && (/^\/prueba\/[^\/]+\/[^\/]+\/?$/.test(u.pathname) || /^\/en\/test\/[^\/]+\/[^\/]+\/?$/.test(u.pathname))) {
