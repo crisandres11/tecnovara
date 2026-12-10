@@ -86,27 +86,19 @@
   const summaryCaption = document.getElementById("summary-caption");
   const summaryBars = document.getElementById("summary-bars");
 
-  function renderSummary(items) {
-    const total = items.length;
+  function renderSummary(summary) {
+    const total = summary && Number(summary.total) ? Number(summary.total) : 0;
     if (!summaryCard) return;
     summaryCard.hidden = total === 0;
     if (!total) return;
 
-    const counts = [0, 0, 0, 0, 0];
-    let sum = 0;
-    items.forEach((item) => {
-      const score = Math.max(1, Math.min(5, Number(item.estrellas) || 0));
-      if (!Number.isInteger(score)) return;
-      counts[score - 1] += 1;
-      sum += score;
-    });
-
-    const average = sum / total;
+    const counts = [1, 2, 3, 4, 5].map(score => Number(summary.distribucion && summary.distribucion[score]) || 0);
+    const average = Number(summary.promedio) || 0;
     summaryAverage.textContent = average.toFixed(1).replace(".", ",");
     summaryStars.textContent = "★".repeat(Math.round(average)) + "☆".repeat(5 - Math.round(average));
     summaryStars.setAttribute("aria-label", "Promedio de " + average.toFixed(1) + " de 5 estrellas");
-    summaryTotal.textContent = total + (total === 1 ? " opinión publicada" : " opiniones publicadas");
-    summaryCaption.textContent = "Promedio de " + average.toFixed(1).replace(".", ",") + " sobre 5";
+    summaryTotal.textContent = total + (total === 1 ? " valoración registrada" : " valoraciones registradas");
+    summaryCaption.textContent = "Promedio general de " + average.toFixed(1).replace(".", ",") + " sobre 5";
 
     summaryBars.replaceChildren();
     for (let score = 5; score >= 1; score -= 1) {
@@ -130,10 +122,10 @@
     }
   }
 
-  function renderPublished(items) {
+  function renderPublished(items, summary) {
     opinionList.replaceChildren();
     const safeItems = Array.isArray(items) ? items : [];
-    renderSummary(safeItems);
+    renderSummary(summary);
     safeItems.forEach((item) => {
       const card = document.createElement("article");
       card.className = "opinion-card";
@@ -177,12 +169,28 @@
       });
       if (!response.ok) throw new Error("No se pudieron cargar las opiniones.");
       const data = await response.json();
-      renderPublished(data.opiniones);
+      renderPublished(data.opiniones, data.resumen_general);
     } catch {
       emptyState.hidden = false;
       emptyState.querySelector("h3").textContent = "No pudimos cargar las opiniones";
       emptyState.querySelector("p").textContent = "Inténtalo nuevamente más tarde.";
       opinionCount.textContent = "No disponible";
+    }
+  }
+
+  function getVisitorUid() {
+    const key = "tecnovara-uid";
+    try {
+      let value = localStorage.getItem(key);
+      if (!value || !/^[a-z0-9]{8,32}$/i.test(value)) {
+        const bytes = new Uint8Array(12);
+        crypto.getRandomValues(bytes);
+        value = Array.from(bytes, byte => "abcdefghijklmnopqrstuvwxyz0123456789"[byte % 36]).join("");
+        localStorage.setItem(key, value);
+      }
+      return value;
+    } catch (_) {
+      return "anon" + Math.random().toString(36).slice(2, 10);
     }
   }
 
@@ -204,7 +212,8 @@
       curso: document.getElementById("course").value,
       alias: document.getElementById("alias").value,
       estrellas,
-      comentario: comment.value,
+      comentario: comment.value.trim(),
+      uid: getVisitorUid(),
       website: form.elements.website.value
     };
 
@@ -221,6 +230,7 @@
       selectRating(0);
       charCount.textContent = "0 / 500";
       formStatus.textContent = data.mensaje || "Opinión recibida. Se revisará antes de publicarse.";
+      await loadPublished();
     } catch (error) {
       formStatus.textContent = error.message || "No pudimos enviar tu opinión. Inténtalo más tarde.";
     } finally {
