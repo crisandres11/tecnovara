@@ -1,0 +1,90 @@
+(function(){
+"use strict";
+var KEY="tecnovara-tecnotin-preferences";
+var platforms=[
+ {id:"canva",name:"Canva"},
+ {id:"gmail",name:"Gmail"},
+ {id:"google-forms",name:"Google Forms"},
+ {id:"google-docs",name:"Google Docs"},
+ {id:"google-meet",name:"Google Meet"},
+ {id:"classroom",name:"Google Classroom"},
+ {id:"google-drive",name:"Google Drive"}
+];
+var courses=[
+ {platform:"canva",title:"Curso de Canva (Parte 1): Crea tus diseños",description:"Aprende a crear diseños para distintos proyectos.",url:"/cursodecanva/"},
+ {platform:"canva",title:"Curso de Canva (Parte 2): Comparte tus proyectos",description:"Aprende a colaborar y compartir tus diseños.",url:"/cursodecanva/parte2/"},
+ {platform:"gmail",title:"Curso de Gmail: Cómo enviar un correo",description:"Aprende a enviar correos electrónicos paso a paso.",url:"/cursodegmail/"},
+ {platform:"gmail",title:"Curso de Gmail: Cómo ingresar con tu correo",description:"Aprende a acceder a tu cuenta de Gmail.",url:"/cursodegmail/parte2/"},
+ {platform:"gmail",title:"Curso de Gmail: Cómo crear una firma",description:"Personaliza el cierre de tus correos.",url:"/cursodegmail/parte3/"},
+ {platform:"google-forms",title:"Curso de Google Forms: Cómo hacer un formulario",description:"Crea formularios y compártelos.",url:"/cursodegoogleforms/"},
+ {platform:"google-docs",title:"Curso de Google Docs",description:"Crea, edita y descarga documentos.",url:"/cursodegoogledocs/"},
+ {platform:"google-docs",title:"Google Docs: Cómo imprimir un documento",description:"Aprende a preparar e imprimir documentos.",url:"/cursodegoogledocs/seccion2/parte2/"},
+ {platform:"google-meet",title:"Curso de Google Meet: Cómo crear una reunión",description:"Organiza reuniones en línea e invita a otras personas.",url:"/cursodegooglemeet/"},
+ {platform:"classroom",title:"Curso de Google Classroom: Cómo crear una clase",description:"Crea una clase e invita a tus alumnos.",url:"/cursodeclassroom/"},
+ {platform:"google-drive",title:"Curso de Google Drive: Cómo crear una carpeta",description:"Organiza tus archivos en carpetas.",url:"/cursodegoogledrive/seccion2/parte1/"}
+];
+function read(){try{var v=JSON.parse(localStorage.getItem(KEY)||"null");return v&&v.completed===true?v:null;}catch(e){return null;}}
+function save(value){try{localStorage.setItem(KEY,JSON.stringify(value));return true;}catch(e){return false;}}
+function addFavorites(){
+ var main=document.querySelector("main");
+ if(!main||!location.pathname.replace(/\/$/,"").endsWith("/cursos"))return;
+ var old=document.getElementById("tecnotin-favorites");if(old)old.remove();
+ var pref=read();if(!pref)return;
+ var selected=courses.filter(function(c){return pref.platforms.indexOf(c.platform)!==-1;});
+ if(!selected.length)return;
+ var section=document.createElement("section");section.id="tecnotin-favorites";section.className="tecnotin-favorites";
+ var heading=document.createElement("h2");heading.textContent="Cursos preferidos";
+ var intro=document.createElement("p");intro.textContent="Hola, "+pref.name+". Estos cursos coinciden con las plataformas que elegiste.";
+ var grid=document.createElement("div");grid.className="tecnotin-favorite-grid";
+ selected.forEach(function(c){
+  var a=document.createElement("a");a.className="tecnotin-favorite-card";a.href=c.url;
+  var strong=document.createElement("strong");strong.textContent=c.title;
+  var span=document.createElement("span");span.textContent=c.description;
+  a.appendChild(strong);a.appendChild(span);grid.appendChild(a);
+ });
+ section.appendChild(heading);section.appendChild(intro);section.appendChild(grid);
+ var lead=main.querySelector(".lead");if(lead&&lead.nextSibling)main.insertBefore(section,lead.nextSibling);else main.insertBefore(section,main.firstChild);
+}
+function showWelcome(){
+ if(read())return;
+ var overlay=document.createElement("div");overlay.className="tecnotin-overlay";
+ overlay.innerHTML='<section class="tecnotin-dialog" role="dialog" aria-modal="true" aria-labelledby="tecnotin-title"><div class="tecnotin-head"><img class="tecnotin-avatar" src="/assets/Tecnotin.png" alt="Tecnotín" onerror="this.hidden=true"><div><p class="tecnotin-eyebrow">Asistente de TECNOVARA</p><h2 id="tecnotin-title">¡Bienvenido a Tecnovara! Te habla Tecnotín.</h2></div></div><div id="tecnotin-content"></div><p class="tecnotin-error" id="tecnotin-error" role="status" aria-live="polite"></p><div class="tecnotin-actions" id="tecnotin-actions"></div></section>';
+ document.body.appendChild(overlay);
+ var content=overlay.querySelector("#tecnotin-content"),actions=overlay.querySelector("#tecnotin-actions"),error=overlay.querySelector("#tecnotin-error"),step=0,chosen=[],name="",skill="";
+ function button(label,handler,secondary){var b=document.createElement("button");b.type="button";b.className="tecnotin-btn"+(secondary?" secondary":"");b.textContent=label;b.addEventListener("click",handler);return b;}
+ function render(){
+  error.textContent="";actions.innerHTML="";
+  if(step===0){
+   content.innerHTML="<p>¿Qué plataformas te gustan? Puedes elegir todas las que quieras.</p>";
+   var list=document.createElement("div");list.className="tecnotin-options";
+   platforms.forEach(function(p){var label=document.createElement("label");label.className="tecnotin-option";var input=document.createElement("input");input.type="checkbox";input.value=p.id;input.checked=chosen.indexOf(p.id)!==-1;input.addEventListener("change",function(){if(input.checked){if(chosen.indexOf(p.id)===-1)chosen.push(p.id);}else chosen=chosen.filter(function(x){return x!==p.id;});});label.appendChild(input);label.appendChild(document.createTextNode(p.name));list.appendChild(label);});
+   content.appendChild(list);
+   actions.appendChild(button("Continuar",function(){if(!chosen.length){error.textContent="Selecciona al menos una plataforma para continuar.";return;}step=1;render();}));
+  }else if(step===1){
+   content.innerHTML="<p>¿Cómo te gusta que te llamen? Escribe tu nombre corto.</p>";
+   var input=document.createElement("input");input.className="tecnotin-field";input.type="text";input.maxLength=24;input.autocomplete="given-name";input.placeholder="Ejemplo: Cristóbal";input.value=name;input.setAttribute("aria-label","Nombre corto");content.appendChild(input);
+   actions.appendChild(button("Atrás",function(){name=input.value.trim();step=0;render();},true));
+   actions.appendChild(button("Continuar",function(){name=input.value.trim();if(name.length<1){error.textContent="Escribe el nombre que quieres que use Tecnotín.";return;}step=2;render();}));
+   input.focus();
+  }else if(step===2){
+   content.innerHTML="<p>¡Un gusto, "+escapeText(name)+"! Pues muy buenos gustos tienes.</p><p>¿Te destacas en algo principal?</p>";
+   var opts=[["archivos","Edición de archivos y nivel intermedio"],["plataforma","Uso correcto de plataforma"],["otro","Otro"]];
+   var list=document.createElement("div");list.className="tecnotin-radio-list";
+   opts.forEach(function(o){var label=document.createElement("label");var input=document.createElement("input");input.type="radio";input.name="tecnotin-skill";input.value=o[0];input.checked=skill===o[0];input.addEventListener("change",function(){skill=o[0];});label.appendChild(input);label.appendChild(document.createTextNode(o[1]));list.appendChild(label);});
+   content.appendChild(list);
+   actions.appendChild(button("Atrás",function(){step=1;render();},true));
+   actions.appendChild(button("Continuar",function(){if(!skill){error.textContent="Elige una opción para continuar.";return;}step=3;render();}));
+  }else{
+   content.innerHTML='<div class="tecnotin-success"><h2>¡Vamos a aprender!</h2><p>Tecnotín ya conoce tus preferencias. Encontrarás tus cursos preferidos en la sección de cursos.</p></div>';
+   actions.appendChild(button("¡Empezar!",function(){
+    var data={version:1,completed:true,platforms:chosen.slice(),name:name,skill:skill,updatedAt:new Date().toISOString()};
+    if(!save(data)){error.textContent="No pudimos guardar tus preferencias. Revisa que el navegador permita guardar datos.";return;}
+    overlay.remove();addFavorites();
+   }));
+  }
+ }
+ function escapeText(value){return value.replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch];});}
+ render();
+}
+document.addEventListener("DOMContentLoaded",function(){addFavorites();showWelcome();});
+})();
