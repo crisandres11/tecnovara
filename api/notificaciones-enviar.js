@@ -47,12 +47,20 @@ async function processOne(ref, record, now, webpushClient) {
 
   const claim = await ref.transaction(current => {
     if (!isDue(current, local)) return;
-    return Object.assign({}, current, { lastProcessedLocalDate: local.date });
+    return Object.assign({}, current, {
+      processingLocalDate: local.date,
+      processingUntil: Date.now() + 10 * 60 * 1000
+    });
   });
   if (!claim.committed) return { processed: false, sent: false, error: false };
   const current = claim.snapshot.val();
 
   if (current.aunqueHayaHecho !== true && current.completedLocalDate === local.date) {
+    await ref.update({
+      lastProcessedLocalDate: local.date,
+      processingLocalDate: null,
+      processingUntil: null
+    });
     return { processed: true, sent: false, error: false };
   }
 
@@ -62,10 +70,19 @@ async function processOne(ref, record, now, webpushClient) {
       body: "¡A estudiar! Disfruta y aprovecha nuestros cursos",
       url: "/cursos/"
     }), { TTL: 86400 });
+    await ref.update({
+      lastProcessedLocalDate: local.date,
+      processingLocalDate: null,
+      processingUntil: null
+    });
     return { processed: true, sent: true, error: false };
   } catch (error) {
     const code = error && (error.statusCode || error.status);
-    if (code === 404 || code === 410) await ref.remove();
+    if (code === 404 || code === 410) {
+      await ref.remove();
+    } else {
+      await ref.update({ processingLocalDate: null, processingUntil: null, lastAttemptAt: Date.now() });
+    }
     console.error("[TECNOVARA recordatorio] envío fallido", code || "sin código HTTP");
     return { processed: true, sent: false, error: true };
   }
