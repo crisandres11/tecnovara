@@ -1,4 +1,4 @@
-const V = "tecnovara-v18";
+const V = "tecnovara-v19";
 const PRE = [
   /* ---------- Spanish ---------- */
   "/", "/cursos/", "/contacto/", "/noticias/", "/noticias/tecnovara1", "/clase/", "/prueba/",
@@ -30,7 +30,7 @@ const PRE = [
   "/en/googledrivecourse/section2/part1/", "/en/googledrivecourse/section2/part1/logrado/",
 
   /* ---------- shared assets ---------- */
-  "/favicon.ico", "/valoraciones.js", "/ratings.js", "/configuracion/", "/configuracion/configuracion.css", "/configuracion/configuracion.js", "/notificaciones/actividad.js", "/assets/Engranaje.png",
+  "/favicon.ico", "/valoraciones.js", "/ratings.js", "/configuracion/", "/configuracion/configuracion.css", "/configuracion/configuracion.js", "/notificaciones/actividad.js", "/assets/Engranaje.png", "/tecnotin.css", "/tecnotin.js", "/assets/Tecnotin.png",
   "/assets/Star.png", "/assets/StarNoColor.png", "/assets/icon-192.png", "/assets/icon-512.png",
   "/assets/Canva.png", "/assets/Canva1.png", "/assets/Canva2.png",
   "/assets/CanvaPanel.png", "/assets/CanvaTama%C3%B1o.png", "/assets/CanvaColor.png", "/assets/CanvaCreado.png",
