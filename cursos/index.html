@@ -55,6 +55,14 @@ button.go{border:0;font:inherit;font-weight:600;cursor:pointer}
 footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:var(--mut);font-size:14px}
 .prog{margin-top:12px;font-size:15px;color:var(--mut)}.prog .bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;max-width:320px;margin-bottom:4px}.prog .bar i{display:block;height:100%;background:#0f8a5f}
 @media(max-width:640px){.curso{grid-template-columns:1fr}.go{justify-self:start}}
+
+.filtros{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(210px,1fr);gap:14px;margin:0 0 24px;padding:18px;background:var(--surf);border:1px solid var(--line);border-radius:14px}
+.filtros label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.filtros input,.filtros select{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.filtros input:focus,.filtros select:focus{outline:3px solid var(--acc2);outline-offset:2px}
+.resultados-filtro{grid-column:1/-1;margin:0;color:var(--mut);font-size:15px}
+.curso[hidden]{display:none!important}
+@media(max-width:640px){.filtros{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="/tecnotin.css">
 </head>
@@ -70,9 +78,22 @@ footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
   <h1>Cursos</h1>
   <p class="lead">Todos los cursos de TECNOVARA son gratuitos, autodidactas y tienen certificado de finalización sin costo.</p>
 
+
+  <section class="filtros" aria-label="Filtros de búsqueda de cursos">
+    <label for="buscar-curso">Buscar curso
+      <input id="buscar-curso" type="search" placeholder="Ej.: crear un formulario" autocomplete="off">
+    </label>
+    <label for="filtro-plataforma">Plataforma
+      <select id="filtro-plataforma">
+        <option value="">Todas las plataformas</option>
+      </select>
+    </label>
+    <p class="resultados-filtro" id="resultado-filtro" aria-live="polite"></p>
+  </section>
+
   <ul class="lista">
     <li>
-      <a class="curso" href="/cursodecanva/" data-key="tecnovara-canva" data-total="10">
+      <a class="curso" href="/cursodecanva/" data-platform="Canva" data-key="tecnovara-canva" data-total="10">
         <div>
           <h2>Curso de Canva (Parte 1): Crea tus diseños</h2>
           <p>Aprende a utilizar Canva desde cero y descubre cómo crear diseños atractivos para presentaciones, publicaciones, documentos y otros proyectos.</p>
@@ -84,7 +105,7 @@ footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
       </a>
     </li>
     <li>
-      <a class="curso" href="/cursodecanva/parte2/" data-key="tecnovara-canva2" data-total="6">
+      <a class="curso" href="/cursodecanva/parte2/" data-platform="Canva" data-key="tecnovara-canva2" data-total="6">
         <div>
           <h2>Curso de Canva (Parte 2): Cómo invitar a alguien a mi proyecto</h2>
           <p>Aprende a compartir tu diseño de Canva con otras personas para trabajar juntos, paso a paso.</p>
@@ -96,7 +117,7 @@ footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
       </a>
     </li>
     <li>
-      <a class="curso" href="/cursodegmail/" data-key="tecnovara-gmail" data-total="7">
+      <a class="curso" href="/cursodegmail/" data-platform="Gmail" data-key="tecnovara-gmail" data-total="7">
         <div>
           <h2>Curso de Gmail (Parte 1): Cómo enviar un correo</h2>
           <p>Gmail básico: aprende a enviar un correo electrónico paso a paso, desde abrir Gmail hasta presionar “Enviar”.</p>
@@ -108,7 +129,7 @@ footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
       </a>
     </li>
     <li>
-      <a class="curso" href="/cursodegmail/parte2/" data-key="tecnovara-gmail2" data-total="6">
+      <a class="curso" href="/cursodegmail/parte2/" data-platform="Gmail" data-key="tecnovara-gmail2" data-total="6">
         <div>
           <h2>Curso de Gmail (Parte 2): Cómo ingresar con tu correo</h2>
           <p>Aprende a entrar a tu cuenta de Gmail paso a paso, usando tu correo electrónico y tu contraseña de forma segura.</p>
@@ -120,7 +141,7 @@ footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
       </a>
     </li>
     <li>
-      <a class="curso" href="/cursodegmail/parte3/" data-key="tecnovara-gmail3" data-total="6">
+      <a class="curso" href="/cursodegmail/parte3/" data-platform="Gmail" data-key="tecnovara-gmail3" data-total="6">
         <div>
           <h2>Curso de Gmail (Parte 3): Cómo crear una firma</h2>
           <p>Aprende a crear una firma para que tus correos terminen siempre con tu nombre y tu despedida.</p>
@@ -132,7 +153,7 @@ footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
       </a>
     </li>
     <li>
-      <a class="curso" href="/cursodegoogleforms/" data-key="tecnovara-forms" data-total="8">
+      <a class="curso" href="/cursodegoogleforms/" data-platform="Google Forms" data-key="tecnovara-forms" data-total="8">
         <div>
           <h2>Curso de Google Forms: Cómo hacer un formulario</h2>
           <p>Aprende a crear un formulario paso a paso y a compartir el enlace para que otras personas lo respondan.</p>
@@ -144,7 +165,7 @@ footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
       </a>
     </li>
     <li>
-      <a class="curso" href="/cursodegoogledocs/" data-key="tecnovara-docs" data-total="6">
+      <a class="curso" href="/cursodegoogledocs/" data-platform="Google Docs" data-key="tecnovara-docs" data-total="6">
         <div>
           <h2>Curso de Google Docs</h2>
           <p>Aprende a crear un documento, escribir en él y descargarlo, paso a paso, con Documentos de Google.</p>
@@ -156,7 +177,7 @@ footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
       </a>
     </li>
     <li>
-      <a class="curso" href="/cursodegooglemeet/" data-key="tecnovara-meet" data-total="5">
+      <a class="curso" href="/cursodegooglemeet/" data-platform="Google Meet" data-key="tecnovara-meet" data-total="5">
         <div>
           <h2>Curso de Google Meet: Cómo crear una reunión</h2>
           <p>Aprende a crear una reunión en línea con Google Meet e invitar a otras personas, paso a paso.</p>
@@ -216,5 +237,36 @@ document.querySelectorAll("a.curso[data-key]").forEach(function(a){
 })();
 </script>
   <script src="/tecnotin.js" defer></script>
+
+<script>
+(function(){
+  var lista=document.querySelector(".lista");
+  var buscar=document.getElementById("buscar-curso");
+  var plataforma=document.getElementById("filtro-plataforma");
+  var estado=document.getElementById("resultado-filtro");
+  if(!lista||!buscar||!plataforma||!estado)return;
+  var cursos=Array.prototype.slice.call(lista.querySelectorAll("a.curso[data-platform]"));
+  var plataformas=Array.from(new Set(cursos.map(function(curso){return curso.dataset.platform;}))).sort(function(a,b){return a.localeCompare(b,"es");});
+  plataformas.forEach(function(nombre){var opcion=document.createElement("option");opcion.value=nombre;opcion.textContent=nombre;plataforma.appendChild(opcion);});
+  function filtrar(){
+    var termino=buscar.value.trim().toLocaleLowerCase("es");
+    var seleccion=plataforma.value;
+    var visibles=0;
+    cursos.forEach(function(curso){
+      var texto=(curso.querySelector("h2")?.textContent+" "+curso.querySelector("p")?.textContent).toLocaleLowerCase("es");
+      var coincideTexto=!termino||texto.indexOf(termino)!==-1;
+      var coincidePlataforma=!seleccion||curso.dataset.platform===seleccion;
+      var mostrar=coincideTexto&&coincidePlataforma;
+      curso.closest("li").hidden=!mostrar;
+      if(mostrar)visibles++;
+    });
+    estado.textContent=visibles===1?"1 curso encontrado":visibles+" cursos encontrados";
+  }
+  buscar.addEventListener("input",filtrar);
+  plataforma.addEventListener("change",filtrar);
+  filtrar();
+})();
+</script>
+
 </body>
 </html>
