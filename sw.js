@@ -1,9 +1,10 @@
-const V = "tecnovara-v21";
+const V = "tecnovara-v22";
 const PRE = [
   /* ---------- Spanish ---------- */
   "/", "/cursos/", "/contacto/", "/noticias/", "/noticias/tecnovara1",
   "/clase/", "/prueba/", "/pase/", "/historia/",
 
+  "/cursodepaginaweb/",
   "/cursodecanva/", "/cursodecanva/logrado/",
   "/cursodecanva/parte2/", "/cursodecanva/parte2/logrado/",
   "/cursodegmail/", "/cursodegmail/logrado/",
