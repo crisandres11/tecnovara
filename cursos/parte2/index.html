@@ -70,13 +70,6 @@ a.curso:hover{border-color:var(--acc)}
     <label for="filtro-plataforma">Plataforma
       <select id="filtro-plataforma">
         <option value="">Todas las plataformas</option>
-        <option value="Canva">Canva</option>
-        <option value="Gmail">Gmail</option>
-        <option value="Google Drive">Google Drive</option>
-        <option value="Google Docs">Google Docs</option>
-        <option value="Google Forms">Google Forms</option>
-        <option value="Google Meet">Google Meet</option>
-        <option value="Google Classroom">Google Classroom</option>
       </select>
     </label>
     <p class="resultados-filtro" id="resultado-filtro" aria-live="polite"></p>
@@ -150,6 +143,8 @@ document.querySelectorAll("a.curso[data-key]").forEach(function(a){
   var estado=document.getElementById("resultado-filtro");
   if(!lista||!buscar||!plataforma||!estado)return;
   var cursos=Array.prototype.slice.call(lista.querySelectorAll("a.curso[data-platform]"));
+  var plataformas=Array.from(new Set(cursos.map(function(curso){return curso.dataset.platform;}))).sort(function(a,b){return a.localeCompare(b,"es");});
+  plataformas.forEach(function(nombre){var opcion=document.createElement("option");opcion.value=nombre;opcion.textContent=nombre;plataforma.appendChild(opcion);});
   function filtrar(){
     var termino=buscar.value.trim().toLocaleLowerCase("es");
     var seleccion=plataforma.value;
