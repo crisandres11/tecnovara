@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
@@ -12,6 +11,7 @@
     <lastmod>2026-12-05</lastmod>
   </url>
 
+  <!-- ================= Spanish ================= -->
   <url><loc>https://tecnovara.vercel.app/cursos/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/cursodecanva/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/cursodecanva/parte2/</loc><lastmod>2026-11-11</lastmod></url>
@@ -20,15 +20,17 @@
   <url><loc>https://tecnovara.vercel.app/cursodegmail/parte3/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/cursodegoogleforms/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/cursodegoogledocs/</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://tecnovara.vercel.app/cursodegoogledocs/seccion2/parte2/</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/cursodegooglemeet/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/cursodeclassroom/</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/cursodegemininotebook/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://tecnovara.vercel.app/cursodegoogledocs/seccion2/parte2/</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/cursodegoogledrive/seccion2/parte1/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/contacto/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/noticias/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://tecnovara.vercel.app/noticias/tecnovara1.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://tecnovara.vercel.app/noticias/tecnovara1</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://tecnovara.vercel.app/historia/</loc><lastmod>2026-12-05</lastmod></url>
 
+  <!-- ================= English ================= -->
   <url><loc>https://tecnovara.vercel.app/en/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/en/courses/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/en/courses/part2/</loc><lastmod>2026-12-01</lastmod></url>
@@ -47,7 +49,6 @@
   <url><loc>https://tecnovara.vercel.app/en/contact/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/en/news/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/en/news/tecnovara1</loc><lastmod>2026-12-01</lastmod></url>
-
-  <url><loc>https://tecnovara.vercel.app/historia/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://tecnovara.vercel.app/en/history/</loc><lastmod>2026-12-05</lastmod></url>
+
 </urlset>
