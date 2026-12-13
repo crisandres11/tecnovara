@@ -1,10 +1,11 @@
-const V = "tecnovara-v22";
+const V = "tecnovara-v23";
 const PRE = [
   /* ---------- Spanish ---------- */
   "/", "/cursos/", "/contacto/", "/noticias/", "/noticias/tecnovara1",
   "/clase/", "/prueba/", "/pase/", "/historia/",
 
   "/cursodepaginaweb/",
+  "/cursodeclassroom/seccion2/",
   "/cursodecanva/", "/cursodecanva/logrado/",
   "/cursodecanva/parte2/", "/cursodecanva/parte2/logrado/",
   "/cursodegmail/", "/cursodegmail/logrado/",
@@ -37,6 +38,7 @@ const PRE = [
 
   /* ---------- shared assets ---------- */
   "/favicon.ico", "/valoraciones.js", "/ratings.js",
+  "/assets/compartir-curso.css", "/assets/compartir-curso.js",
   "/configuracion/", "/configuracion/configuracion.css", "/configuracion/configuracion.js",
   "/notificaciones/actividad.js",
   "/assets/Engranaje.png",
