@@ -1,0 +1,52 @@
+/* TECNOVARA — botón para compartir cursos */
+.tv-share-course {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #2f5bff;
+  color: #fff;
+  font: 600 15px/1.2 system-ui, sans-serif;
+  box-shadow: 0 5px 18px rgba(20, 33, 61, .22);
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.tv-share-course:hover {
+  background: #2449d8;
+  box-shadow: 0 7px 22px rgba(20, 33, 61, .28);
+  transform: translateY(-2px);
+}
+.tv-share-course:focus-visible {
+  outline: 3px solid #ffc93c;
+  outline-offset: 3px;
+}
+.tv-share-course svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+}
+.tv-share-toast {
+  position: fixed;
+  right: 18px;
+  bottom: max(78px, calc(env(safe-area-inset-bottom) + 78px));
+  z-index: 9999;
+  max-width: min( calc(100vw - 36px), 340px );
+  padding: 11px 15px;
+  border-radius: 10px;
+  background: #14213d;
+  color: #fff;
+  font: 500 14px/1.4 system-ui, sans-serif;
+  box-shadow: 0 4px 16px rgba(0,0,0,.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-share-course { transition: none; }
+  .tv-share-course:hover { transform: none; }
+}
