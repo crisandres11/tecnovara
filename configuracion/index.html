@@ -65,9 +65,23 @@
       <p class="privacy">Las preferencias se guardan en este dispositivo. TECNOVARA necesita permiso del navegador para mostrar notificaciones. Puedes desactivarlas aquí o desde los ajustes de tu navegador.</p>
     </section>
 
+    <section class="panel backup-panel" aria-labelledby="backup-title">
+      <p class="eyebrow">TUS DATOS</p>
+      <h2 id="backup-title">Copia de seguridad y transferencia</h2>
+      <p>Guarda tus preferencias de Tecnotín y tus cursos completados en un archivo, o recupéralos en otro navegador.</p>
+      <div class="backup-actions">
+        <button class="primary" id="backup-export" type="button">Descargar copia JSON</button>
+        <button class="secondary" id="backup-import-trigger" type="button">Importar copia JSON</button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p id="backup-status" class="status" role="status" aria-live="polite">La copia incluye plataformas, nombre, habilidades y cursos completados.</p>
+      <p class="privacy">El archivo se genera en tu dispositivo. No lo compartas públicamente: puede contener tu nombre y tus preferencias. Al importar, se reemplazarán esos datos y el progreso de cursos por los del archivo; el resto de la configuración no se modificará.</p>
+    </section>
+
     <p class="back"><a href="/cursos/">← Volver a los cursos</a></p>
   </main>
   <script src="/configuracion/configuracion.js" defer></script>
+  <script src="/configuracion/respaldo.js" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
