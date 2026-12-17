@@ -40,3 +40,5 @@ button:disabled{opacity:.55;cursor:wait}
 .status.error{color:#b42318!important}.privacy{font-size:13px;line-height:1.5;margin:12px 0 0!important}
 .back{margin-top:24px;font-weight:600}
 @media(max-width:520px){.top{padding-inline:16px}.top nav{gap:12px}.switch-row{align-items:flex-start}.panel-title{align-items:flex-start}}
+
+.backup-panel{margin-top:24px}.backup-panel h2{margin:4px 0 12px}.backup-actions{display:flex;flex-wrap:wrap;gap:10px}.backup-panel .privacy{margin-top:14px!important}.backup-panel .status{margin-top:14px!important}
