@@ -75,7 +75,19 @@
       card.hidden = !show;
       if (show) visible++;
     });
+    const totalPublished = cards.length;
     emptyState.hidden = visible > 0;
+    if (visible === 0) {
+      const title = emptyState.querySelector("h3");
+      const description = emptyState.querySelector("p");
+      if (totalPublished > 0) {
+        title.textContent = "Aún no hay opiniones para este curso";
+        description.textContent = "Todavía no hay experiencias publicadas para este curso. Puedes seleccionar otro curso para ver sus opiniones.";
+      } else {
+        title.textContent = "Las primeras opiniones están por llegar";
+        description.textContent = "Aquí aparecerán las experiencias aprobadas de quienes aprenden con TECNOVARA. No mostramos comentarios inventados.";
+      }
+    }
     opinionCount.textContent = visible + (visible === 1 ? " publicada" : " publicadas");
   }
 
