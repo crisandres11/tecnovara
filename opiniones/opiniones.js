@@ -27,7 +27,8 @@
     "google-meet": "Google Meet",
     "classroom": "Google Classroom",
     "google-drive": "Google Drive",
-    "gemini-notebook": "Gemini Notebook"
+    "gemini-notebook": "Gemini Notebook",
+    "adultos-gmail": "Adultos mayores · Gmail"
   };
 
   const ratingLabels = {
