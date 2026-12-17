@@ -50,30 +50,36 @@ function showWelcome(){
  var overlay=document.createElement("div");overlay.className="tecnotin-overlay";
  overlay.innerHTML='<section class="tecnotin-dialog" role="dialog" aria-modal="true" aria-labelledby="tecnotin-title"><div class="tecnotin-head"><div><p class="tecnotin-eyebrow">Asistente de TECNOVARA</p><h2 id="tecnotin-title">BOT TECNOTÍN</h2></div></div><div class="tecnotin-chat-layout"><img class="tecnotin-avatar" src="/assets/Tecnotin.png" alt="Tecnotín"><div class="tecnotin-chat-column"><div class="tecnotin-chat-message" id="tecnotin-message" aria-live="polite"></div><div id="tecnotin-content"></div></div></div><p class="tecnotin-error" id="tecnotin-error" role="status" aria-live="polite"></p><div class="tecnotin-actions" id="tecnotin-actions"></div></section>';
  document.body.appendChild(overlay);
- var message=overlay.querySelector("#tecnotin-message"),content=overlay.querySelector("#tecnotin-content"),actions=overlay.querySelector("#tecnotin-actions"),error=overlay.querySelector("#tecnotin-error"),step=0,chosen=[],name="",skill="";
+ var message=overlay.querySelector("#tecnotin-message"),content=overlay.querySelector("#tecnotin-content"),actions=overlay.querySelector("#tecnotin-actions"),error=overlay.querySelector("#tecnotin-error"),step=0,chosen=[],name="",skill="",ageInput="";
  function button(label,handler,secondary){var b=document.createElement("button");b.type="button";b.className="tecnotin-btn"+(secondary?" secondary":"");b.textContent=label;b.addEventListener("click",handler);return b;}
  function render(){
   error.textContent="";actions.innerHTML="";
   if(step===0){
-   message.textContent="¡Bienvenido a Tecnovara! Te habla Tecnotín. ¿Qué plataformas te gustan? Puedes elegir todas las que quieras.";content.innerHTML="";
+   message.textContent="¡Bienvenido a Tecnovara! Te habla Tecnotín. Antes de comenzar, ¿cuántos años tienes? Si tienes 60 años o más, te llevaré a nuestra sección para adultos mayores. No guardaremos tu edad.";content.innerHTML="";
+   var ageField=document.createElement("input");ageField.className="tecnotin-field";ageField.type="number";ageField.min="1";ageField.max="120";ageField.step="1";ageField.inputMode="numeric";ageField.placeholder="Escribe tu edad";ageField.value=ageInput;ageField.setAttribute("aria-label","Edad");content.appendChild(ageField);
+   actions.appendChild(button("Continuar",function(){var age=Number(ageField.value);ageInput=ageField.value.trim();if(!ageInput||!Number.isInteger(age)||age<1||age>120){error.textContent="Escribe una edad válida para continuar.";return;}if(age>=60){window.location.href="/adultosmayores/";return;}step=1;render();}));
+   actions.appendChild(button("Prefiero no indicarlo",function(){ageInput="";step=1;render();},true));
+  }else if(step===1){
+   message.textContent="¿Qué plataformas te gustan? Puedes elegir todas las que quieras.";content.innerHTML="";
    var list=document.createElement("div");list.className="tecnotin-options";
    platforms.forEach(function(p){var label=document.createElement("label");label.className="tecnotin-option";var input=document.createElement("input");input.type="checkbox";input.value=p.id;input.checked=chosen.indexOf(p.id)!==-1;input.addEventListener("change",function(){if(input.checked){if(chosen.indexOf(p.id)===-1)chosen.push(p.id);}else chosen=chosen.filter(function(x){return x!==p.id;});});label.appendChild(input);if(p.image){var image=document.createElement("img");image.className="tecnotin-platform-image";image.src=p.image;image.alt="";image.loading="eager";label.appendChild(image);}var title=document.createElement("span");title.className="tecnotin-platform-name";title.textContent=p.name;label.appendChild(title);list.appendChild(label);});
    content.appendChild(list);
-   actions.appendChild(button("Continuar",function(){if(!chosen.length){error.textContent="Selecciona al menos una plataforma para continuar.";return;}step=1;render();}));
-  }else if(step===1){
+   actions.appendChild(button("Atrás",function(){step=0;render();},true));
+   actions.appendChild(button("Continuar",function(){if(!chosen.length){error.textContent="Selecciona al menos una plataforma para continuar.";return;}step=2;render();}));
+  }else if(step===2){
    message.textContent="¿Cómo te gusta que te llamen? Escribe tu nombre corto.";content.innerHTML="";
    var input=document.createElement("input");input.className="tecnotin-field";input.type="text";input.maxLength=24;input.autocomplete="given-name";input.placeholder="Ejemplo: Cristóbal";input.value=name;input.setAttribute("aria-label","Nombre corto");content.appendChild(input);
-   actions.appendChild(button("Atrás",function(){name=input.value.trim();step=0;render();},true));
-   actions.appendChild(button("Continuar",function(){name=input.value.trim();if(name.length<1){error.textContent="Escribe el nombre que quieres que use Tecnotín.";return;}step=2;render();}));
+   actions.appendChild(button("Atrás",function(){name=input.value.trim();step=1;render();},true));
+   actions.appendChild(button("Continuar",function(){name=input.value.trim();if(name.length<1){error.textContent="Escribe el nombre que quieres que use Tecnotín.";return;}step=3;render();}));
    input.focus();
-  }else if(step===2){
+  }else if(step===3){
    message.textContent="¡Un gusto, "+name+"! Pues muy buenos gustos tienes. ¿Te destacas en algo principal?";content.innerHTML="";
    var opts=[["archivos","Edición de archivos y nivel intermedio"],["plataforma","Uso correcto de plataforma"],["otro","Otro"]];
    var list=document.createElement("div");list.className="tecnotin-radio-list";
    opts.forEach(function(o){var label=document.createElement("label");var input=document.createElement("input");input.type="radio";input.name="tecnotin-skill";input.value=o[0];input.checked=skill===o[0];input.addEventListener("change",function(){skill=o[0];});label.appendChild(input);label.appendChild(document.createTextNode(o[1]));list.appendChild(label);});
    content.appendChild(list);
-   actions.appendChild(button("Atrás",function(){step=1;render();},true));
-   actions.appendChild(button("Continuar",function(){if(!skill){error.textContent="Elige una opción para continuar.";return;}step=3;render();}));
+   actions.appendChild(button("Atrás",function(){step=2;render();},true));
+   actions.appendChild(button("Continuar",function(){if(!skill){error.textContent="Elige una opción para continuar.";return;}step=4;render();}));
   }else{
    message.textContent="¡Vamos a aprender! Tecnotín ya conoce tus preferencias. Encontrarás tus cursos preferidos en la sección de cursos.";content.innerHTML="";
    actions.appendChild(button("¡Empezar!",function(){
