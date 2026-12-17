@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "identifier": "cl.tecnovara.desktop",
   "build": {
-    "beforeBuildCommand": "python ../scripts/build-desktop.py",
+    "beforeBuildCommand": "python scripts/build-desktop.py",
     "frontendDist": "../desktop-dist"
   },
   "app": {
