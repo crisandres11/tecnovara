@@ -50,11 +50,68 @@ function showWelcome(){
  var overlay=document.createElement("div");overlay.className="tecnotin-overlay";
  overlay.innerHTML='<section class="tecnotin-dialog" role="dialog" aria-modal="true" aria-labelledby="tecnotin-title"><div class="tecnotin-head"><div><p class="tecnotin-eyebrow">Asistente de TECNOVARA</p><h2 id="tecnotin-title">BOT TECNOTÍN</h2></div></div><div class="tecnotin-chat-layout"><img class="tecnotin-avatar" src="/assets/Tecnotin.png" alt="Tecnotín"><div class="tecnotin-chat-column"><div class="tecnotin-chat-message" id="tecnotin-message" aria-live="polite"></div><div id="tecnotin-content"></div></div></div><p class="tecnotin-error" id="tecnotin-error" role="status" aria-live="polite"></p><div class="tecnotin-actions" id="tecnotin-actions"></div></section>';
  document.body.appendChild(overlay);
- var message=overlay.querySelector("#tecnotin-message"),content=overlay.querySelector("#tecnotin-content"),actions=overlay.querySelector("#tecnotin-actions"),error=overlay.querySelector("#tecnotin-error"),step=0,chosen=[],name="",skill="",ageInput="";
+ var message=overlay.querySelector("#tecnotin-message"),content=overlay.querySelector("#tecnotin-content"),actions=overlay.querySelector("#tecnotin-actions"),error=overlay.querySelector("#tecnotin-error"),step=-1,chosen=[],name="",skill="",ageInput="";
  function button(label,handler,secondary){var b=document.createElement("button");b.type="button";b.className="tecnotin-btn"+(secondary?" secondary":"");b.textContent=label;b.addEventListener("click",handler);return b;}
+ function completedCourse(state,count){
+  if(!state||typeof state!=="object"||!Array.isArray(state.done)||!state.quiz||!state.quiz.fin||state.quiz.fin.pass!==true)return false;
+  for(var i=0;i<count;i++)if(state.done.indexOf(i)===-1)return false;
+  return true;
+ }
+ var backupCourses=[
+  ["tecnovara-canva",9],["tecnovara-canva2",5],["tecnovara-classroom",5],
+  ["tecnovara-gmail",6],["tecnovara-gmail2",5],["tecnovara-gmail3",5],
+  ["tecnovara-docs",5],["tecnovara-docs2",5],["tecnovara-drive",4],
+  ["tecnovara-forms",7],["tecnovara-meet",4]
+ ];
+ function validateBackup(value){
+  if(!value||value.app!=="TECNOVARA"||value.backupVersion!==1||!value.data||typeof value.data!=="object")throw Error("El archivo no es una copia compatible de TECNOVARA.");
+  var d=value.data,p=d.preferences;
+  if(p!==null&&(!p||typeof p!=="object"||!Array.isArray(p.platforms)||p.platforms.length===0||
+    !p.platforms.every(function(x){return ["canva","gmail","google-forms","google-docs","google-meet","classroom","google-drive"].indexOf(x)!==-1;})||
+    typeof p.name!=="string"||p.name.length<1||p.name.length>24||
+    ["archivos","plataforma","otro"].indexOf(p.skills)===-1))throw Error("Las preferencias del archivo no son válidas.");
+  if(typeof d.displayName!=="string"||d.displayName.length>60||!d.completedCourses||typeof d.completedCourses!=="object"||Array.isArray(d.completedCourses))throw Error("La estructura de la copia no es válida.");
+  var restored={};
+  Object.keys(d.completedCourses).forEach(function(key){
+   var def=backupCourses.find(function(c){return c[0]===key;});
+   if(!def||!completedCourse(d.completedCourses[key],def[1]))throw Error("El archivo contiene un registro de curso no válido.");
+   restored[key]=d.completedCourses[key];
+  });
+  return {preferences:p,displayName:d.displayName,completedCourses:restored};
+ }
+ function showImportPicker(){
+  content.innerHTML="";actions.innerHTML="";
+  message.textContent="Selecciona tu copia de seguridad JSON para recuperar tus preferencias y cursos completados.";
+  var picker=document.createElement("input");picker.type="file";picker.accept=".json,application/json";picker.className="tecnotin-field";picker.setAttribute("aria-label","Archivo de copia de seguridad JSON");content.appendChild(picker);
+  actions.appendChild(button("Atrás",function(){step=-1;render();},true));
+  picker.addEventListener("change",async function(){
+   var file=picker.files&&picker.files[0];if(!file)return;
+   try{
+    if(file.size>1048576)throw Error("El archivo supera el tamaño máximo permitido de 1 MB.");
+    var restored=validateBackup(JSON.parse(await file.text()));
+    var courseCount=Object.keys(restored.completedCourses).length;
+    if(!window.confirm("Se encontró una copia de TECNOVARA con "+(restored.preferences?"preferencias personales":"sin preferencias de Tecnotín")+" y "+courseCount+" curso(s) completado(s). ¿Quieres cargarla en este navegador?"))return;
+    if(restored.preferences){
+     if(!save({version:1,completed:true,platforms:restored.preferences.platforms,name:restored.preferences.name,skill:restored.preferences.skills,updatedAt:new Date().toISOString()}))throw Error("No pudimos guardar las preferencias en este navegador.");
+    }
+    backupCourses.forEach(function(c){
+     if(Object.prototype.hasOwnProperty.call(restored.completedCourses,c[0]))localStorage.setItem(c[0],JSON.stringify(restored.completedCourses[c[0]]));
+     else localStorage.removeItem(c[0]);
+    });
+    if(restored.displayName)localStorage.setItem("tecnovara-nombre",restored.displayName);
+    if(restored.preferences){message.textContent="¡Bienvenido de vuelta! Tus datos se han recuperado.";overlay.remove();addFavorites();}
+    else{message.textContent="Recuperamos tus cursos. Completemos tus preferencias.";step=0;render();}
+   }catch(e){error.textContent=e.message||"No se pudo cargar la copia."; }
+  });
+ }
  function render(){
   error.textContent="";actions.innerHTML="";
-  if(step===0){
+  if(step===-1){
+   message.textContent="¡Hola! Te habla Tecnotín. ¿Ya eres usuario de TECNOVARA?";
+   content.innerHTML="";
+   actions.appendChild(button("Sí, ya soy usuario",function(){showImportPicker();}));
+   actions.appendChild(button("No, soy nuevo",function(){step=0;render();},true));
+  }else if(step===0){
    message.textContent="¡Bienvenido a Tecnovara! Te habla Tecnotín. Antes de comenzar, ¿cuántos años tienes? Si tienes 60 años o más, te llevaré a nuestra sección para adultos mayores. No guardaremos tu edad.";content.innerHTML="";
    var ageField=document.createElement("input");ageField.className="tecnotin-field";ageField.type="number";ageField.min="1";ageField.max="120";ageField.step="1";ageField.inputMode="numeric";ageField.placeholder="Escribe tu edad";ageField.value=ageInput;ageField.setAttribute("aria-label","Edad");content.appendChild(ageField);
    actions.appendChild(button("Continuar",function(){var age=Number(ageField.value);ageInput=ageField.value.trim();if(!ageInput||!Number.isInteger(age)||age<1||age>120){error.textContent="Escribe una edad válida para continuar.";return;}if(age>=60){window.location.href="/adultosmayores/";return;}step=1;render();}));
