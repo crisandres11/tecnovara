@@ -1,4 +1,4 @@
-const V = "tecnovara-v24";
+const V = "tecnovara-v25";
 const PRE = [
   /* ---------- Spanish ---------- */
   "/adultosmayores/cursos/", "/adultosmayores/gmail/", "/adultosmayores/google-meet/",
@@ -19,6 +19,7 @@ const PRE = [
   "/cursodeclassroom/", "/cursodeclassroom/logrado/",
   "/cursodegemininotebook/", "/cursodegemininotebook/logrado/",
   "/cursodegoogledrive/seccion2/parte1/", "/cursodegoogledrive/seccion2/parte1/logrado/",
+  "/cursodezoom/seccion2/",
 
   /* ---------- English ---------- */
   "/en/", "/en/courses/", "/en/courses/part2/",

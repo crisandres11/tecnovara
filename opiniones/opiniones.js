@@ -29,7 +29,8 @@
     "google-drive": "Google Drive",
     "gemini-notebook": "Gemini Notebook",
     "adultos-gmail": "Adultos mayores · Gmail",
-    "adultos-meet": "Adultos mayores · Google Meet"
+    "adultos-meet": "Adultos mayores · Google Meet",
+    "zoom": "Zoom: Cómo entrar a una reunión"
   };
 
   const ratingLabels = {
