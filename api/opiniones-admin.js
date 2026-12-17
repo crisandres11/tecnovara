@@ -9,7 +9,7 @@ const ADMIN_TOKEN = process.env.OPINIONES_ADMIN_TOKEN;
 const APP_ORIGIN = "https://tecnovara.vercel.app";
 const ALLOWED_COURSES = new Set([
   "canva", "canva-parte-2", "gmail", "gmail-parte-2", "gmail-parte-3",
-  "google-forms", "google-docs", "google-meet", "classroom", "google-drive", "gemini-notebook", "google-docs-parte-2", "adultos-meet"
+  "google-forms", "google-docs", "google-meet", "classroom", "google-drive", "gemini-notebook", "google-docs-parte-2", "adultos-meet", "zoom"
 ]);
 
 function send(res, status, payload) {
