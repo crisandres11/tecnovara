@@ -28,7 +28,7 @@ function collect(){
  }};
 }
 function validPref(p){
- return p===null||(p&&typeof p==="object"&&p.completed===true&&Array.isArray(p.platforms)&&
+ return p===null||(p&&typeof p==="object"&&Array.isArray(p.platforms)&&
  p.platforms.every(function(x){return ["canva","gmail","google-forms","google-docs","google-meet","classroom","google-drive"].indexOf(x)!==-1;})&&
  typeof p.name==="string"&&p.name.length<=24&&["archivos","plataforma","otro"].indexOf(p.skill)!==-1);
 }
