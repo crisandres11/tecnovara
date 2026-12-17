@@ -11,7 +11,7 @@ const APP_ORIGINS = new Set(["https://tecnovara.vercel.app"]);
 const ALLOWED_COURSES = new Set([
   "canva", "canva-parte-2", "gmail", "gmail-parte-2", "gmail-parte-3",
   "google-forms", "google-docs", "google-meet", "classroom", "google-drive",
-  "gemini-notebook", "google-docs-parte-2", "crear-pagina-web", "adultos-gmail", "adultos-meet"
+  "gemini-notebook", "google-docs-parte-2", "crear-pagina-web", "adultos-gmail", "adultos-meet", "zoom"
 ]);
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const MAX_SUBMISSIONS_PER_WINDOW = 3;
