@@ -1,0 +1,48 @@
+name: TECNOVARA Desktop (Windows)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src-tauri/**"
+      - "scripts/build-desktop.py"
+      - ".github/workflows/desktop-windows.yml"
+      - "desktop/**"
+  push:
+    branches:
+      - main
+    paths:
+      - "src-tauri/**"
+      - "scripts/build-desktop.py"
+      - ".github/workflows/desktop-windows.yml"
+      - "desktop/**"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          targets: x86_64-pc-windows-msvc
+
+      - name: Instalar Tauri CLI
+        run: cargo install tauri-cli --version "^2" --locked
+
+      - name: Compilar instaladores
+        working-directory: src-tauri
+        run: cargo tauri build --bundles nsis,msi
+
+      - name: Publicar instaladores como artefactos
+        uses: actions/upload-artifact@v4
+        with:
+          name: tecnovara-desktop-windows
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: error
+          retention-days: 14
