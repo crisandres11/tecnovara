@@ -24,7 +24,8 @@
     "google-docs": "Google Docs",
     "google-meet": "Google Meet",
     "classroom": "Google Classroom",
-    "google-drive": "Google Drive"
+    "google-drive": "Google Drive",
+    "zoom": "Zoom: Cómo entrar a una reunión"
   };
 
   function setStatus(message, isError) {
