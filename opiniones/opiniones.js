@@ -28,7 +28,8 @@
     "classroom": "Google Classroom",
     "google-drive": "Google Drive",
     "gemini-notebook": "Gemini Notebook",
-    "adultos-gmail": "Adultos mayores · Gmail"
+    "adultos-gmail": "Adultos mayores · Gmail",
+    "adultos-meet": "Adultos mayores · Google Meet"
   };
 
   const ratingLabels = {
@@ -79,6 +80,12 @@
   }
 
   filter.addEventListener("change", applyFilter);
+
+  const requestedCourse = new URLSearchParams(window.location.search).get("curso");
+  if (requestedCourse && courseNames[requestedCourse]) {
+    filter.value = requestedCourse;
+    document.getElementById("course").value = requestedCourse;
+  }
 
   const summaryCard = document.getElementById("opinion-summary");
   const summaryAverage = document.getElementById("summary-average");
