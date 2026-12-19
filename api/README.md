@@ -18,6 +18,15 @@ No guardar credenciales, claves privadas ni archivos de cuenta de servicio en Gi
 - `POST /api/opiniones`: recibe una puntuación de 1 a 5. Si el comentario está vacío, guarda la puntuación directamente en `valoraciones/{curso}/{uid}`; si hay comentario, lo guarda en `opiniones/pendientes`.
 - `POST /api/opiniones-admin`: la moderación aprueba o rechaza comentarios. Al aprobar, sincroniza la puntuación del comentario con el registro histórico del mismo UID y curso.
 
+## Reportes y recomendaciones anónimos
+
+- `POST /api/reportes`: recibe reportes o recomendaciones anónimas y los guarda en `reportes/pendientes`.
+- `GET /api/reportes-admin`: lista los últimos mensajes y requiere `Authorization: Bearer <OPINIONES_ADMIN_TOKEN>`.
+- `POST /api/reportes-admin`: actualiza el estado a `pendiente`, `revision` o `resuelto` y requiere la misma clave privada.
+- El formulario no solicita nombre ni correo. El servidor aplica un máximo de 3 envíos por conexión cada 60 minutos con HMAC de `OPINION_RATE_LIMIT_SECRET`; no almacena la IP original.
+- La moderación reutiliza `OPINIONES_ADMIN_TOKEN`, ya utilizado por el panel privado de opiniones. No se deben poner secretos en el navegador ni en GitHub.
+- El límite de frecuencia se almacena en `reportes_control/limites` y los mensajes en `reportes/pendientes` mediante Firebase Admin SDK.
+
 ## Unificación de datos
 
 - Los votos históricos en `valoraciones/{curso}/{uid}` se conservan y forman parte del promedio.
