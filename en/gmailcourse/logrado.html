@@ -29,7 +29,7 @@ a{color:var(--acc)}
 main{max-width:900px;margin:auto;padding:50px 20px 60px}
 h1{font-size:clamp(2.4rem,7vw,4rem);letter-spacing:-.02em;margin-bottom:12px}
 .lead{color:var(--mut);max-width:56ch;margin:0 0 30px}
-.btn{display:inline-block;background:var(--acc);color:var(--onacc);text-decoration:none;font:600 17px "Source Sans 3",sans-serif;border:0;border-radius:10px;padding:12px 22px;courser:pointer}
+.btn{display:inline-block;background:var(--acc);color:var(--onacc);text-decoration:none;font:600 17px "Source Sans 3",sans-serif;border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .box{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:24px}
 .box h2{font-size:1.6rem;margin-bottom:8px}
@@ -50,12 +50,12 @@ footer{max-width:900px;margin:auto;padding:0 20px 40px;color:var(--mut);font-siz
 <main>
   <section id="ok" class="hide">
     <h1>You did it!</h1>
-    <p class="lead">Completeste el Gmail Course. Ya sabes Send un email address step a step. ¡Felicidades por tu esfuerzo!</p>
+    <p class="lead">Completaste el Gmail Course. Ya sabes enviar un email address step a step. ¡Felicidades por tu esfuerzo!</p>
 
     <div class="box">
       <h2>Your free certificate</h2>
       <p>Enter your name exactly as you want it to appear.</p>
-      <p><input type="text" id="nm" aria-label="Tu name completo" placeholder="Name y apellido" maxlength="60"><button class="btn" id="mk">Generate certificate</button></p>
+      <p><input type="text" id="nm" aria-label="Tu nombre completo" placeholder="Nombre y apellido" maxlength="60"><button class="btn" id="mk">Generate certificate</button></p>
       <div id="out"></div>
     </div>
 
@@ -75,7 +75,7 @@ footer{max-width:900px;margin:auto;padding:0 20px 40px;color:var(--mut);font-siz
 
   <section id="no" class="hide">
     <h1>Not finished yet</h1>
-    <p class="lead">Para ver esta página you must complete las lessons 1 a 6 del Gmail Course y aprobar la assessment final.</p>
+    <p class="lead">Para ver esta página debes completar las lessons 1 a 6 del Gmail Course y aprobar la assessment final.</p>
     <a class="btn" href="/en/gmailcourse/">Back to the course</a>
   </section>
 </main>
@@ -103,11 +103,11 @@ footer{max-width:900px;margin:auto;padding:0 20px 40px;color:var(--mut);font-siz
     var snd=document.getElementById("snd");
     if(snd)snd.addEventListener("click",function(){if(au){au.currentTime=0;play()}});
   }
-  try{var sv=localStorage.getItem("tecnovara-name");if(sv)document.getElementById("nm").value=sv}catch(e){}
+  try{var sv=localStorage.getItem("tecnovara-nombre");if(sv)document.getElementById("nm").value=sv}catch(e){}
   document.getElementById("mk").addEventListener("click",function(){
     var n=document.getElementById("nm").value.trim();
     if(!n){document.getElementById("nm").focus();return}
-    try{localStorage.setItem("tecnovara-name",n)}catch(e){}
+    try{localStorage.setItem("tecnovara-nombre",n)}catch(e){}
     var d=new Date().toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"});
     var out=document.getElementById("out");
     out.innerHTML='<div class="cert"><div class="brand">TECNO<b>VARA</b></div><h3>Certificate of Completion</h3><p>This certifies that</p><div class="nm"></div><p>completó el Gmail Course</p><p>Digital tools · Level principiante</p><p></p></div><div class="actions" style="margin-top:14px"><button class="btn alt" id="pr">Print or save as PDF</button></div>';
