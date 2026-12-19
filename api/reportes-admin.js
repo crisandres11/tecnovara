@@ -5,7 +5,7 @@ const admin = require("firebase-admin");
 
 const DATABASE_URL = process.env.FIREBASE_DATABASE_URL;
 const SERVICE_ACCOUNT_JSON = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
-const ADMIN_TOKEN = process.env.OPINIONES_ADMIN_TOKEN;
+const ADMIN_TOKEN = process.env.REPORTES_TOKEN;
 const APP_ORIGIN = "https://tecnovara.vercel.app";
 
 function send(res, status, payload) {
