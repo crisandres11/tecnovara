@@ -67,7 +67,7 @@ a.curso:hover{border-color:var(--acc)}
     <label for="buscar-curso">Search courses
       <input id="buscar-curso" type="search" placeholder="E.g. create a form" autocomplete="off">
     </label>
-    <label for="filtro-plataforma">Plataforma
+    <label for="filtro-plataforma">Platform
       <select id="filtro-plataforma">
         <option value="">All platforms</option>
       </select>
@@ -93,11 +93,11 @@ a.curso:hover{border-color:var(--acc)}
         <div>
           <h2>Google Docs Course: How to Print a Document | Part 2, Section 2</h2>
           <p>Learn how to print a Google Docs document, step by step: sign in, open the document, choose Print, and select a printer.</p>
-          <ul class="tags"><li>Herramientas digitales</li><li>Principiante</li><li>Autodidacta</li><li>6 lecciones</li><li class="free">100 % gratuito</li></ul>
+          <ul class="tags"><li>Digital tools</li><li>Beginner</li><li>Self-paced</li><li>6 lessons</li><li class="free">100% free</li></ul>
           <div class="prog" aria-live="polite"></div>
           <div class="valora" data-rating="google-docs-parte-2" data-readonly="1"></div>
         </div>
-        <span class="go">Empezar curso</span>
+        <span class="go">Start course</span>
       </a>
     </li>
     <li>
@@ -105,11 +105,11 @@ a.curso:hover{border-color:var(--acc)}
         <div>
           <h2>Google Drive Course: How to Create a Folder</h2>
           <p>Learn how to create a folder in Google Drive and upload your files into it, step by step.</p>
-          <ul class="tags"><li>Herramientas digitales</li><li>Principiante</li><li>Autodidacta</li><li>5 lecciones</li><li class="free">100 % gratuito</li></ul>
+          <ul class="tags"><li>Digital tools</li><li>Beginner</li><li>Self-paced</li><li>5 lessons</li><li class="free">100% free</li></ul>
           <div class="prog" aria-live="polite"></div>
           <div class="valora" data-rating="google-drive" data-readonly="1"></div>
         </div>
-        <span class="go">Empezar curso</span>
+        <span class="go">Start course</span>
       </a>
     </li>
     <li>
@@ -117,11 +117,11 @@ a.curso:hover{border-color:var(--acc)}
         <div>
           <h2>Zoom: How to Join a Meeting</h2>
           <p>Learn how to join a Zoom meeting using a link or meeting ID, check your microphone and camera, and wait for the host.</p>
-          <ul class="tags"><li>Herramientas digitales</li><li>Level 2</li><li>Autodidacta</li><li>6 lecciones</li><li class="free">100 % gratuito</li></ul>
+          <ul class="tags"><li>Digital tools</li><li>Level 2</li><li>Self-paced</li><li>6 lessons</li><li class="free">100% free</li></ul>
           <div class="prog" aria-live="polite"></div>
           <div class="valora" data-rating="zoom" data-readonly="1"></div>
         </div>
-        <span class="go">Empezar curso</span>
+        <span class="go">Start course</span>
       </a>
     </li>
     <li>
@@ -129,11 +129,11 @@ a.curso:hover{border-color:var(--acc)}
         <div>
           <h2>Course: How to Build a Website from Scratch</h2>
           <p>Learn HTML, create your first webpage, save your project on GitHub, and publish it for free with Vercel.</p>
-          <ul class="tags"><li>Desarrollo web</li><li>Principiante</li><li>Autodidacta</li><li>19 lecciones</li><li class="free">100 % gratuito</li></ul>
+          <ul class="tags"><li>Web development</li><li>Beginner</li><li>Self-paced</li><li>19 lessons</li><li class="free">100% free</li></ul>
           <div class="prog" aria-live="polite"></div>
           <div class="valora" data-rating="crear-pagina-web" data-readonly="1"></div>
         </div>
-        <span class="go">Empezar curso</span>
+        <span class="go">Start course</span>
       </a>
     </li>
   </ul>
@@ -175,10 +175,10 @@ document.querySelectorAll("a.curso[data-key]").forEach(function(a){
     var seleccion=plataforma.value;
     var visibles=0;
     cursos.forEach(function(curso){
-      var texto=(curso.querySelector("h2")?.textContent+" "+curso.querySelector("p")?.textContent).toLocaleLowerCase("es");
+      var texto=(curso.querySelector("h2")?.textContent+" "+curso.querySelector("p")?.textContent).toLocaleLowerCase("en");
       var coincideTexto=!termino||texto.indexOf(termino)!==-1;
-      var coincidePlataforma=!seleccion||curso.dataset.platform===seleccion;
-      var mostrar=coincideTexto&&coincidePlataforma;
+      var coincidePlatform=!seleccion||curso.dataset.platform===seleccion;
+      var mostrar=coincideTexto&&coincidePlatform;
       curso.closest("li").hidden=!mostrar;
       if(mostrar)visibles++;
     });
