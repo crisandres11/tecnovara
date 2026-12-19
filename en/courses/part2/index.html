@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses, Part 2 · TECNOVARA</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2f5bff">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#f4f6fb;--surf:#fff;--ink:#14213d;--mut:#4d5a78;--line:#d9dfec;--acc:#2f5bff;--acc2:#ffc93c;--onacc:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1730;--surf:#18223f;--ink:#eef1fa;--mut:#a9b4d0;--line:#2c3860;--acc:#7b97ff;--onacc:#0f1730}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{margin:0 0 10px;font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.02em}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.top{border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.in{max-width:1000px;margin:auto;padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:inline-flex;align-items:center;gap:10px;font:700 21px "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+.logo img{width:28px;height:28px;border-radius:6px}.logo b{color:var(--acc)}
+.in a.b{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+main{max-width:1000px;margin:auto;padding:48px 20px 60px}
+.lead{color:var(--mut);max-width:56ch;margin:0 0 34px}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.curso{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px;text-decoration:none;color:var(--ink)}
+a.curso:hover{border-color:var(--acc)}
+.curso h2{font-size:1.6rem}
+.curso p{margin:6px 0 10px;color:var(--mut);max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:15px;background:var(--bg)}
+.tags .free{background:var(--acc2);border-color:var(--acc2);color:#14213d;font-weight:600}
+.go{color:var(--onacc);background:var(--acc);border-radius:10px;padding:11px 20px;font-weight:600;white-space:nowrap}
+.prog{margin-top:12px;font-size:15px;color:var(--mut)}.prog .bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;max-width:320px;margin-bottom:4px}.prog .bar i{display:block;height:100%;background:#0f8a5f}
+.btn{display:inline-block;background:transparent;color:var(--ink);border:1px solid var(--line);font:600 17px "Source Sans 3",sans-serif;border-radius:10px;padding:12px 22px;text-decoration:none;margin-top:26px}
+@media(max-width:640px){.curso{grid-template-columns:1fr}.go{justify-self:start}}
+
+.filtros{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(210px,1fr);gap:14px;margin:0 0 24px;padding:18px;background:var(--surf);border:1px solid var(--line);border-radius:14px}
+.filtros label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.filtros input,.filtros select{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.filtros input:focus,.filtros select:focus{outline:3px solid var(--acc2);outline-offset:2px}
+.resultados-filtro{grid-column:1/-1;margin:0;color:var(--mut);font-size:15px}
+.curso[hidden]{display:none!important}
+@media(max-width:640px){.filtros{grid-template-columns:1fr}}
+</style>
+  <link rel="stylesheet" href="/tecnotin.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="/en/"><img src="/favicon.ico" alt=""><span>TECNO<b>VARA</b></span></a>
+  <a class="b" href="/en/courses/">← Courses</a>
+</div></header>
+<main>
+  <h1>Courses, Part 2</h1>
+  <p class="lead">Explore more advanced TECNOVARA courses. They are free, self-paced, and include a free certificate of completion. More courses are on the way.</p>
+
+
+  <section class="filtros" aria-label="Course search filters">
+    <label for="buscar-curso">Search courses
+      <input id="buscar-curso" type="search" placeholder="E.g. create a form" autocomplete="off">
+    </label>
+    <label for="filtro-plataforma">Plataforma
+      <select id="filtro-plataforma">
+        <option value="">All platforms</option>
+      </select>
+    </label>
+    <p class="resultados-filtro" id="resultado-filtro" aria-live="polite"></p>
+  </section>
+
+  <ul class="lista">
+    <li>
+      <a class="curso" href="/en/classroomcourse/" data-platform="Google Classroom" data-key="tecnovara-classroom" data-total="6">
+        <div>
+          <h2>Classroom Course – Section 2: How to Create a Class</h2>
+          <p>Learn how to create a Google Classroom class and invite students with a class code, step by step.</p>
+          <ul class="tags"><li>Digital tools</li><li>Beginner</li><li>Self-paced</li><li>6 lessons</li><li class="free">100% free</li></ul>
+          <div class="prog" aria-live="polite"></div>
+          <div class="valora" data-rating="classroom" data-readonly="1"></div>
+        </div>
+        <span class="go">Start course</span>
+      </a>
+    </li>
+    <li>
+      <a class="curso" href="/en/googledocscourse/section2/part2/" data-platform="Google Docs" data-key="tecnovara-docs2" data-total="6">
+        <div>
+          <h2>Google Docs Course: How to Print a Document | Part 2, Section 2</h2>
+          <p>Learn how to print a Google Docs document, step by step: sign in, open the document, choose Print, and select a printer.</p>
+          <ul class="tags"><li>Herramientas digitales</li><li>Principiante</li><li>Autodidacta</li><li>6 lecciones</li><li class="free">100 % gratuito</li></ul>
+          <div class="prog" aria-live="polite"></div>
+          <div class="valora" data-rating="google-docs-parte-2" data-readonly="1"></div>
+        </div>
+        <span class="go">Empezar curso</span>
+      </a>
+    </li>
+    <li>
+      <a class="curso" href="/en/googledrivecourse/section2/part1/" data-platform="Google Drive" data-key="tecnovara-drive" data-total="5">
+        <div>
+          <h2>Google Drive Course: How to Create a Folder</h2>
+          <p>Learn how to create a folder in Google Drive and upload your files into it, step by step.</p>
+          <ul class="tags"><li>Herramientas digitales</li><li>Principiante</li><li>Autodidacta</li><li>5 lecciones</li><li class="free">100 % gratuito</li></ul>
+          <div class="prog" aria-live="polite"></div>
+          <div class="valora" data-rating="google-drive" data-readonly="1"></div>
+        </div>
+        <span class="go">Empezar curso</span>
+      </a>
+    </li>
+    <li>
+      <a class="curso" href="/en/zoomcourse/section2/" data-platform="Zoom" data-key="tecnovara-zoom2" data-total="6">
+        <div>
+          <h2>Zoom: How to Join a Meeting</h2>
+          <p>Learn how to join a Zoom meeting using a link or meeting ID, check your microphone and camera, and wait for the host.</p>
+          <ul class="tags"><li>Herramientas digitales</li><li>Level 2</li><li>Autodidacta</li><li>6 lecciones</li><li class="free">100 % gratuito</li></ul>
+          <div class="prog" aria-live="polite"></div>
+          <div class="valora" data-rating="zoom" data-readonly="1"></div>
+        </div>
+        <span class="go">Empezar curso</span>
+      </a>
+    </li>
+    <li>
+      <a class="curso" href="/en/websitecourse/" data-platform="Web development" data-key="tecnovara-paginaweb" data-total="19">
+        <div>
+          <h2>Course: How to Build a Website from Scratch</h2>
+          <p>Learn HTML, create your first webpage, save your project on GitHub, and publish it for free with Vercel.</p>
+          <ul class="tags"><li>Desarrollo web</li><li>Principiante</li><li>Autodidacta</li><li>19 lecciones</li><li class="free">100 % gratuito</li></ul>
+          <div class="prog" aria-live="polite"></div>
+          <div class="valora" data-rating="crear-pagina-web" data-readonly="1"></div>
+        </div>
+        <span class="go">Empezar curso</span>
+      </a>
+    </li>
+  </ul>
+
+
+  <a class="btn" href="/cursos/">Back to courses</a>
+</main>
+<script>
+document.querySelectorAll("a.curso[data-key]").forEach(function(a){
+  try{
+    var st=JSON.parse(localStorage.getItem(a.dataset.key)||"null");
+    if(!st||!Array.isArray(st.done)||!st.done.length)return;
+    var total=+a.dataset.total,n=Math.min(st.done.length,total);
+    var ok=n>=total&&st.quiz&&st.quiz.fin&&st.quiz.fin.pass;
+    var p=a.querySelector(".prog"),bar=document.createElement("div"),i=document.createElement("i"),t=document.createElement("span");
+    bar.className="bar";i.style.width=Math.round(n/total*100)+"%";bar.appendChild(i);
+    t.textContent=n+" de "+total+" lecciones"+(ok?" · ✓ Completado":"");
+    p.appendChild(bar);p.appendChild(t);
+    a.querySelector(".go").textContent=ok?"Repasar curso":"Continuar curso";
+  }catch(e){}
+});
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+<script src="/opiniones/resumenes.js" defer></script>
+  <script src="/tecnotin.js" defer></script>
+
+<script>
+(function(){
+  var lista=document.querySelector(".lista");
+  var buscar=document.getElementById("buscar-curso");
+  var plataforma=document.getElementById("filtro-plataforma");
+  var estado=document.getElementById("resultado-filtro");
+  if(!lista||!buscar||!plataforma||!estado)return;
+  var cursos=Array.prototype.slice.call(lista.querySelectorAll("a.curso[data-platform]"));
+  var plataformas=Array.from(new Set(cursos.map(function(curso){return curso.dataset.platform;}))).sort(function(a,b){return a.localeCompare(b,"en");});
+  plataformas.forEach(function(nombre){var opcion=document.createElement("option");opcion.value=nombre;opcion.textContent=nombre;plataforma.appendChild(opcion);});
+  function filtrar(){
+    var termino=buscar.value.trim().toLocaleLowerCase("en");
+    var seleccion=plataforma.value;
+    var visibles=0;
+    cursos.forEach(function(curso){
+      var texto=(curso.querySelector("h2")?.textContent+" "+curso.querySelector("p")?.textContent).toLocaleLowerCase("es");
+      var coincideTexto=!termino||texto.indexOf(termino)!==-1;
+      var coincidePlataforma=!seleccion||curso.dataset.platform===seleccion;
+      var mostrar=coincideTexto&&coincidePlataforma;
+      curso.closest("li").hidden=!mostrar;
+      if(mostrar)visibles++;
+    });
+    estado.textContent=visibles===1?"1 course found":visibles+" courses found";
+  }
+  buscar.addEventListener("input",filtrar);
+  plataforma.addEventListener("change",filtrar);
+  filtrar();
+})();
+</script>
+
+</body>
+</html>
