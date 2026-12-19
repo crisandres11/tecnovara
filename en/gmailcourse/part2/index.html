@@ -39,11 +39,11 @@ header.hero{padding:48px 20px 36px;max-width:1100px;margin:auto}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .tags span{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:15px}
 .tags .free{background:var(--acc2);border-color:var(--acc2);color:#14213d;font-weight:600}
-button{font:inherit;courser:pointer}
+button{font:inherit;cursor:pointer}
 .btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:600}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0f1730}}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.45;courser:not-allowed}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .app{max-width:1100px;margin:20px auto 0;padding:0 20px 60px;display:grid;grid-template-columns:290px 1fr;gap:28px;align-items:start}
 nav.side{position:sticky;top:12px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px}
 nav.side h2{font-size:1.05rem;margin-bottom:6px}
@@ -72,7 +72,7 @@ figcaption{font-size:14px;color:var(--mut);margin-top:6px}
 .quiz{margin-top:30px;border-top:2px solid var(--line);padding-top:20px}
 .q{margin:16px 0}
 .q p{font-weight:600;margin:0 0 6px}
-.q label{display:block;padding:6px 10px;border-radius:8px;courser:pointer}
+.q label{display:block;padding:6px 10px;border-radius:8px;cursor:pointer}
 .q label:hover{background:var(--bg)}
 .fb{font-size:15px;margin-top:6px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
@@ -117,7 +117,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 .heroside{display:grid;gap:16px}.heroimg{width:100%;height:auto;max-height:260px;object-fit:contain;display:block;border-radius:14px}
 .canva img{max-height:460px;object-fit:contain}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Gmail Course (Parte 2)", "description": "Course gratuito de Gmail, Parte 2: aprende a sign in a your account con tu email address and password. Con certificado gratis de TECNOVARA.", "url": "https://tecnovara.vercel.app/coursedegmail/parte2/", "inLanguage": "es", "isAccessibleForFree": true, "educationalLevel": "Beginner", "provider": {"@type": "Organization", "name": "TECNOVARA", "url": "https://tecnovara.vercel.app/"}, "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "CLP"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Gmail Course (Parte 2)", "description": "Course gratuito de Gmail, Parte 2: aprende a sign in a tu account con tu correo y tu password. Con certificado gratis de TECNOVARA.", "url": "https://tecnovara.vercel.app/cursodegmail/parte2/", "inLanguage": "es", "isAccessibleForFree": true, "educationalLevel": "Beginner", "provider": {"@type": "Organization", "name": "TECNOVARA", "url": "https://tecnovara.vercel.app/"}, "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "CLP"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
   <link rel="stylesheet" href="/opiniones/course.css">
   <link rel="stylesheet" href="/assets/compartir-course.css">
 </head>
@@ -127,7 +127,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 <header class="hero2">
   <div>
     <h1>Gmail Course <small style="display:block;font-size:.45em;color:var(--mut);margin-top:6px">Part 2 · How to sign in with your email</small></h1>
-    <p>Aprende a entrar a your account de Gmail step a step, usando tu email address y tu password de forma segura.</p>
+    <p>Aprende a entrar a tu account de Gmail step a step, usando tu email address y tu password de forma segura.</p>
     <button class="btn" id="start">Start course</button>
   </div>
   <aside class="ficha" aria-label="Course details">
@@ -148,19 +148,19 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 <section class="band" aria-labelledby="que-es">
   <div class="wrap one">
     <h2 id="que-es">¿Qué significa sign in a Gmail?</h2>
-    <p>Para leer y Send emails you need “entrar” a your account. Esto se llama sign in, access o iniciar sesión. Se hace con dos datos: tu email address y tu password.</p>
-    <p>Tu email es como la dirección de tu casa y puedes compartirlo. Tu password es como la llave: es privada y nadie más debe conocerla.</p>
-    <p>¿Quieres aprender a Send un message? Mira la <a href="/en/gmailcourse/">Parte 1: Cómo Send un email</a>.</p>
-    <p>¿Quieres que tus emails terminen con tu name? Mira la <a href="/en/gmailcourse/part3/">Parte 3: Cómo crear una signature</a>.</p>
+    <p>Para leer y enviar correos necesitas “entrar” a tu account. Esto se llama sign in, acceder o iniciar sesión. Se hace con dos datos: tu email address y tu password.</p>
+    <p>Tu correo es como la dirección de tu casa y puedes compartirlo. Tu password es como la llave: es privada y nadie más debe conocerla.</p>
+    <p>¿Quieres aprender a enviar un message? Mira la <a href="/en/gmailcourse/">Parte 1: Cómo enviar un correo</a>.</p>
+    <p>¿Quieres que tus correos terminen con tu nombre? Mira la <a href="/en/gmailcourse/part3/">Parte 3: Cómo crear una signature</a>.</p>
   </div>
 </section>
 
 <section class="info wrap" aria-labelledby="como-se-aprende">
   <h2 id="como-se-aprende">How the course works</h2>
   <div class="cols">
-    <div class="col"><h3>Practical lessons</h3><p>Cuatro Steps sencillos, con images y examples, para entrar a your account de Gmail.</p></div>
+    <div class="col"><h3>Practical lessons</h3><p>Cuatro pasos sencillos, con imágenes y ejemplos, para entrar a tu account de Gmail.</p></div>
     <div class="col"><h3>Assessment</h3><ul><li>Cuestionarios en algunas lessons.</li><li>Activity practice.</li><li>Final project: sign in to your account.</li></ul></div>
-    <div class="col"><h3>Free certificate</h3><p>Complete todas las lessons y aprueba la assessment final para obtener tu certificado de finalización.</p></div>
+    <div class="col"><h3>Free certificate</h3><p>Completa todas las lessons y aprueba la assessment final para obtener tu certificado de finalización.</p></div>
   </div>
 </section>
 
@@ -179,7 +179,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 </div>
 
 <footer>
-  TECNOVARA es una plataforma educativa independiente y no tiene ninguna alianza oficial con Google ni con Gmail. Gmail es una marca de sus respectivos propietarios. Su interfaz cambia con el tiempo, por lo que los names de los botones pueden variar ligeramente.
+  TECNOVARA es una plataforma educativa independiente y no tiene ninguna alianza oficial con Google ni con Gmail. Gmail es una marca de sus respectivos propietarios. Su interfaz cambia con el tiempo, por lo que los nombres de los botones pueden variar ligeramente.
 </footer>
 
 <script>
@@ -188,36 +188,36 @@ const FIG={};
 const I=(src,alt)=>`<figure><img src="/assets/${src}" alt="${alt}" loading="lazy"></figure>`;
 const L=[
 {t:"What signing in to your account means",h:`<p>Signing in (also called logging in) means entering your account to view your emails and send messages.</p>
-<h3>What you need</h3><ul><li><b>Your email address:</b> por example, name@gmail.com. Es tu dirección y otras personas la usan para writete.</li><li><b>Your password:</b> una clave secreta que solo tú you must conocer.</li></ul>
-<div class="ex"><b>Example practical</b>Piensa en tu casa: la dirección la puede saber cualquiera (tu email), pero la llave solo la tienes tú (tu password).</div>
-<h3>Activity</h3><p>Ten a mano tu email address. Si your account es de una escuela, ten también el dato de a quién pedir ayuda con tu password.</p>`},
+<h3>What you need</h3><ul><li><b>Your email address:</b> por example, nombre@gmail.com. Es tu dirección y otras personas la usan para escribirte.</li><li><b>Your password:</b> una clave secreta que solo tú debes conocer.</li></ul>
+<div class="ex"><b>Example practical</b>Piensa en tu casa: la dirección la puede saber cualquiera (tu correo), pero la llave solo la tienes tú (tu password).</div>
+<h3>Activity</h3><p>Ten a mano tu email address. Si tu account es de una escuela, ten también el dato de a quién pedir ayuda con tu password.</p>`},
 {t:"Step 1: Find Gmail in your browser",h:`<p>El browser es el programa que usas para entrar a internet, como Chrome, Edge, Firefox o Safari.</p>
 <ol><li>Abre tu browser preferido.</li><li>En la barra de búsqueda enter <b>Gmail</b>.</li><li>Abre el resultado oficial de Google.</li></ol>
 ${I("Gmail1.png","Buscar Gmail en el browser")}
 <div class="note">Cuidado con las páginas falsas: la dirección oficial pertenece a google.com (por example, mail.google.com). Si algo te parece raro, no escribas tu password.</div>`},
-{t:"Step 2: Click “Access” e sign in tu email",h:`<p>Entra a la página web de Gmail y click el button <b>Access</b>. Después enter tu email address.</p>
-${I("GmailP2.png","Screen de Gmail para access e sign in el email")}
-<ol><li>Click “Access”.</li><li>Enter tu email completo, con el @ y todo lo que sigue. Example: ana.perez@gmail.com.</li><li>Click el button para continuar.</li></ol>
-<div class="ex"><b>Example practical</b>Si te equivocas en una letra, Google no encontrará your account. Revisa lo que escribiste y vuelve a intentarlo.</div>
-<div class="note">Los names y botones pueden cambiar un poco cuando Google actualiza la página.</div>`},
+{t:"Step 2: Click “Acceder” e sign in tu correo",h:`<p>Entra a la página web de Gmail y click el button <b>Acceder</b>. Después enter tu email address.</p>
+${I("GmailP2.png","Screen de Gmail para acceder e sign in el correo")}
+<ol><li>Click “Acceder”.</li><li>Enter tu correo completo, con el @ y todo lo que sigue. Example: ana.perez@gmail.com.</li><li>Click el button para continuar.</li></ol>
+<div class="ex"><b>Example practical</b>Si te equivocas en una letra, Google no encontrará tu account. Revisa lo que escribiste y vuelve a intentarlo.</div>
+<div class="note">Los nombres y botones pueden cambiar un poco cuando Google actualiza la página.</div>`},
 {t:"Step 3: Sign in tu password",q:"m4",h:`<p>Luego, la página te pedirá tu password. Tu password es privada: nadie puede saberla.</p>
-${I("GmailP3.png","Screen de Gmail para write la password")}
+${I("GmailP3.png","Screen de Gmail para escribir la password")}
 <h3>Cuida tu password</h3><ul><li>No se la digas ni se la envíes a nadie.</li><li>Escríbela cuando nadie te esté mirando.</li><li>Si el computer no es tuyo, no guardes la password y cierra tu sesión al terminar.</li></ul>
-<h3>Si eres de una escuela o similar</h3><p>Muchas veces la account la entrega la escuela. Si no sabes tu password, you must ponerte en contacto con la administración de tu escuela para que te ayuden.</p>
+<h3>Si eres de una escuela o similar</h3><p>Muchas veces la account la entrega la escuela. Si no sabes tu password, debes ponerte en contacto con la administración de tu escuela para que te ayuden.</p>
 <div class="note">Google puede pedirte un step extra de verificación. Sigue las instrucciones que aparecen en la screen.</div>`},
 {t:"Step 4: You're signed in!",h:`<p>Si apareces en la ventana de Gmail, ¡felicidades, lograste entrar!</p>
-<p>Verás tu inbox, que es donde llegan tus emails. Desde aquí puedes leer messages y click “Compose” para write uno nuevo (lo aprendes en la <a href="/en/gmailcourse/">Parte 1</a>).</p>
-<h3>If you can't sign in</h3><ul><li>Revisa que tu email esté bien escrito.</li><li>Revisa si tienes las mayúsculas activadas al write la password.</li><li>Si no la remembers, usa la opción de ayuda de la página o, si es una account de escuela, habla con la administración.</li></ul>
-<h3>When you're done</h3><p>Si usaste un computer que no es tuyo, cierra tu sesión. Suele estar en el menú de tu perfil, in the top-right corner.</p>`},
-{t:"Final project: sign in to your account",final:1,q:"fin",h:`<h3>Your challenge</h3><p>Sign in a your account de Gmail siguiendo los cuatro Steps.</p>
-<ol><li>Busca Gmail en tu browser.</li><li>Click Access e sign in tu email.</li><li>Enter tu password en privado.</li><li>Comprueba que aparece la ventana de Gmail.</li></ol>
+<p>Verás tu inbox, que es donde llegan tus correos. Desde aquí puedes leer messages y presionar “Compose” para escribir uno nuevo (lo aprendes en la <a href="/en/gmailcourse/">Parte 1</a>).</p>
+<h3>If you can't sign in</h3><ul><li>Revisa que tu correo esté bien escrito.</li><li>Revisa si tienes las mayúsculas activadas al escribir la password.</li><li>Si no la recuerdas, usa la opción de ayuda de la página o, si es una account de escuela, habla con la administración.</li></ul>
+<h3>When you're done</h3><p>Si usaste un computer que no es tuyo, cierra tu sesión. Suele estar en el menú de tu perfil, arriba a la derecha.</p>`},
+{t:"Final project: sign in to your account",final:1,q:"fin",h:`<h3>Your challenge</h3><p>Sign in a tu account de Gmail siguiendo los cuatro pasos.</p>
+<ol><li>Busca Gmail en tu browser.</li><li>Click Acceder e sign in tu correo.</li><li>Enter tu password en privado.</li><li>Comprueba que aparece la ventana de Gmail.</li></ol>
 <div class="note">Si eres menor de edad, pide a un adulto que te acompañe. Nunca compartas tu password.</div>
-<h3>Final assessment</h3><p>Responde este cuestionario. You need al menos 3 de 4 respuestas correctas. Al terminar, irás a tu logro y podrás generar tu certificado.</p>`}
+<h3>Final assessment</h3><p>Responde este cuestionario. Necesitas al menos 3 de 4 respuestas correctas. Al terminar, irás a tu logro y podrás generar tu certificado.</p>`}
 ];
 
 const Q={
-m4:[["¿Quién puede saber tu password?",["Solo tú","Tus amigos","Cualquier persona"],0],["Si eres de una escuela y no sabes tu password, you must…",["Contactar a la administración de tu escuela","Pedírsela a un desconocido","Crear una al azar"],0]],
-fin:[["¿Qué button clicks para entrar a your account?",["Access","Send","Compose"],0],["¿Qué enters primero?",["Tu email address","La password de otra persona","Nada"],0],["¿Cómo sabes que lograste entrar?",["Aparece la ventana de Gmail","La screen se apaga","No se puede saber"],0],["Si usaste un computer que no es tuyo, ¿qué haces al terminar?",["Cierro mi sesión","Dejo la account abierta","Comparto mi password"],0]]
+m4:[["¿Quién puede saber tu password?",["Solo tú","Tus amigos","Cualquier persona"],0],["Si eres de una escuela y no sabes tu password, debes…",["Contactar a la administración de tu escuela","Pedírsela a un desconocido","Crear una al azar"],0]],
+fin:[["¿Qué button presionas para entrar a tu account?",["Acceder","Enviar","Compose"],0],["¿Qué escribes primero?",["Tu email address","La password de otra persona","Nada"],0],["¿Cómo sabes que lograste entrar?",["Aparece la ventana de Gmail","La screen se apaga","No se puede saber"],0],["Si usaste un computer que no es tuyo, ¿qué haces al terminar?",["Cierro mi sesión","Dejo la account abierta","Comparto mi password"],0]]
 };
 
 /* ---------- Estado (almacenamiento opcional, con protección) ---------- */
@@ -231,7 +231,7 @@ function menu(){
   $("menu").innerHTML=L.map((l,i)=>`<li class="${st.done.includes(i)?"done":""}"><button data-i="${i}" ${i===st.cur?'aria-current="true"':""}><span class="n">${i+1}.</span><span>${l.t}</span></button></li>`).join("");
   const p=Math.round(st.done.length/L.length*100);
   $("pbar").firstElementChild.style.width=p+"%";$("pbar").setAttribute("aria-valuenow",p);
-  $("ptxt").textContent=st.done.length+" de "+L.length+" lessons completedas";
+  $("ptxt").textContent=st.done.length+" de "+L.length+" lessons completadas";
 }
 function render(){
   const l=L[st.cur];let body=l.h.replace("FIGURE",l.f?FIG[l.f]:"");
@@ -246,7 +246,7 @@ function render(){
 }
 function ready(){return L.slice(0,-1).every((_,i)=>st.done.includes(i))&&st.quiz.fin&&st.quiz.fin.pass}
 function certUI(){
-  $("certbox").innerHTML=ready()?`<div class="note" aria-live="polite">Cumples todos los requisitos. Pulsa «Complete lesson» para ir a tu logro y obtener tu certificado.</div>`:`<div class="note" aria-live="polite">Para terminar el course you must complete las lessons 1 a 9 y aprobar la assessment final.</div>`;
+  $("certbox").innerHTML=ready()?`<div class="note" aria-live="polite">Cumples todos los requisitos. Pulsa «Complete lesson» para ir a tu logro y obtener tu certificado.</div>`:`<div class="note" aria-live="polite">Para terminar el course debes completar las lessons 1 a 9 y aprobar la assessment final.</div>`;
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
@@ -254,7 +254,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.i){st.cur=+b.dataset.i;render();$("lesson").focus();return}
   if(b.id==="start"){$("course").scrollIntoView();return}
   if(b.id==="prev"){st.cur--;render();$("lesson").focus()}
-  if(b.id==="next"){if(!st.done.includes(st.cur))st.done.push(st.cur);save();if(st.cur===L.length-1){if(ready()){location.href="/en/gmailcourse/part2/logrado/";return}render();return}st.cur++;render();$("lesson").scrollIntoView();$("lesson").focus()}
+  if(b.id==="next"){if(!st.done.includes(st.cur))st.done.push(st.cur);save();if(st.cur===L.length-1){if(ready()){location.href="/en/gmailcourse/part2/logrado.html";return}render();return}st.cur++;render();$("lesson").scrollIntoView();$("lesson").focus()}
   if(b.id==="chk"){const k=L[st.cur].q,qs=Q[k];let n=0,miss=0;
     qs.forEach((x,i)=>{const s=document.querySelector(`input[name="${k}${i}"]:checked`);if(!s)miss++;else if(+s.value===x[2])n++});
     if(miss){$("fb").innerHTML='<span class="bad">Answer all the questions.</span>';return}
