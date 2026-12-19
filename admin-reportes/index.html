@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Administrar reportes · TECNOVARA</title><link rel="stylesheet" href="/admin-reportes/admin.css">
+</head>
+<body><main class="shell">
+<header class="top"><a class="brand" href="/">TECNOVARA</a><span>Panel privado</span></header>
+<section class="intro"><p class="eyebrow">GESTIÓN INTERNA</p><h1>Reportes y recomendaciones</h1><p>Revisa los mensajes anónimos y actualiza su estado. No se muestran datos de identidad de los remitentes.</p></section>
+<section class="login" id="login"><label for="token">Clave de administración</label><div class="login-row"><input id="token" type="password" autocomplete="off" placeholder="Introduce tu clave privada"><button id="connect" type="button">Entrar</button></div><p>La clave solo permanece en la memoria de esta pestaña mientras el panel está abierto.</p></section>
+<section id="dashboard" hidden><div class="heading"><div><h2>Bandeja de mensajes</h2><p id="count">Cargando…</p></div><div class="actions"><button class="secondary" id="refresh" type="button">Actualizar</button><button class="plain" id="logout" type="button">Cerrar sesión</button></div></div>
+<p class="status" id="status" role="status" aria-live="polite"></p><div id="list" class="list"></div><div id="empty" class="empty" hidden><h3>No hay mensajes</h3><p>Los reportes y recomendaciones aparecerán aquí cuando alguien los envíe.</p></div></section>
+<footer>TECNOVARA · Panel privado de administración</footer>
+</main><script src="/admin-reportes/admin.js" defer></script></body></html>

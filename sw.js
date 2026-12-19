@@ -1,8 +1,8 @@
-const V = "tecnovara-v25";
+const V = "tecnovara-v26";
 const PRE = [
   /* ---------- Spanish ---------- */
   "/adultosmayores/cursos/", "/adultosmayores/gmail/", "/adultosmayores/google-meet/",
-  "/", "/cursos/", "/contacto/", "/noticias/", "/noticias/tecnovara1",
+  "/", "/cursos/", "/contacto/", "/reportar/", "/noticias/", "/noticias/tecnovara1",
   "/clase/", "/prueba/", "/pase/", "/historia/",
 
   "/cursodepaginaweb/",
@@ -146,6 +146,9 @@ self.addEventListener("fetch", function (e) {
 
   /* Opinion pages and assets must always use the latest deployed version. */
   if (u.pathname === "/opiniones" || u.pathname.startsWith("/opiniones/")) return;
+
+  /* Private administration pages must not be stored in the offline cache. */
+  if (u.pathname === "/admin-reportes" || u.pathname.startsWith("/admin-reportes/")) return;
 
   /* Settings and notification activity must always use current deployed code. */
   if (u.pathname === "/configuracion" || u.pathname.startsWith("/configuracion/") || u.pathname.startsWith("/notificaciones/")) return;
