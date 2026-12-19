@@ -1,0 +1,105 @@
+"use strict";
+
+const { timingSafeEqual } = require("node:crypto");
+const admin = require("firebase-admin");
+
+const DATABASE_URL = process.env.FIREBASE_DATABASE_URL;
+const SERVICE_ACCOUNT_JSON = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+const ADMIN_TOKEN = process.env.OPINIONES_ADMIN_TOKEN;
+const APP_ORIGIN = "https://tecnovara.vercel.app";
+
+function send(res, status, payload) {
+  res.status(status);
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  return res.send(JSON.stringify(payload));
+}
+
+function database() {
+  if (!DATABASE_URL || !SERVICE_ACCOUNT_JSON) throw new Error("Firebase server environment is not configured");
+  let credentials;
+  try { credentials = JSON.parse(SERVICE_ACCOUNT_JSON); }
+  catch { throw new Error("Firebase service account JSON is invalid"); }
+  const app = admin.apps.length ? admin.app() : admin.initializeApp({
+    credential: admin.credential.cert(credentials),
+    databaseURL: DATABASE_URL
+  });
+  return admin.database(app);
+}
+
+function authorized(req) {
+  if (typeof ADMIN_TOKEN !== "string" || ADMIN_TOKEN.length < 32) return false;
+  const header = req.headers.authorization;
+  if (typeof header !== "string" || !header.startsWith("Bearer ")) return false;
+  const supplied = Buffer.from(header.slice(7), "utf8");
+  const expected = Buffer.from(ADMIN_TOKEN, "utf8");
+  return supplied.length === expected.length && timingSafeEqual(supplied, expected);
+}
+
+function validId(value) {
+  return typeof value === "string" &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+}
+
+module.exports = async function handler(req, res) {
+  const origin = req.headers.origin;
+  if ((origin && origin !== APP_ORIGIN) || (req.method !== "GET" && origin !== APP_ORIGIN)) {
+    return send(res, 403, { error: "Origen no autorizado." });
+  }
+  if (origin === APP_ORIGIN) {
+    res.setHeader("Access-Control-Allow-Origin", APP_ORIGIN);
+    res.setHeader("Vary", "Origin");
+  }
+  if (req.method === "OPTIONS") {
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    res.setHeader("Access-Control-Max-Age", "600");
+    return res.status(204).end();
+  }
+  if (req.method !== "GET" && req.method !== "POST") {
+    res.setHeader("Allow", "GET, POST, OPTIONS");
+    return send(res, 405, { error: "Método no permitido." });
+  }
+  if (!authorized(req)) return send(res, 401, { error: "Acceso no autorizado. Comprueba la clave de administración." });
+
+  try {
+    const db = database();
+    const ref = db.ref("reportes/pendientes");
+    if (req.method === "GET") {
+      const snapshot = await ref.get();
+      const items = Object.entries(snapshot.val() || {})
+        .filter(([id, item]) => validId(id) && item &&
+          ["reporte", "recomendacion"].includes(item.tipo) &&
+          typeof item.asunto === "string" && typeof item.descripcion === "string" &&
+          ["pendiente", "revision", "resuelto"].includes(item.estado || "pendiente"))
+        .map(([id, item]) => ({
+          id, tipo: item.tipo, asunto: item.asunto,
+          descripcion: item.descripcion,
+          pagina: typeof item.pagina === "string" ? item.pagina : "",
+          estado: item.estado || "pendiente",
+          fecha_envio: typeof item.fecha_envio === "string" ? item.fecha_envio : "",
+          fecha_actualizacion: typeof item.fecha_actualizacion === "string" ? item.fecha_actualizacion : ""
+        }))
+        .sort((a, b) => Date.parse(b.fecha_envio || 0) - Date.parse(a.fecha_envio || 0))
+        .slice(0, 200);
+      return send(res, 200, { reportes: items });
+    }
+
+    const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
+    const id = body.id;
+    const estado = body.estado;
+    if (!validId(id) || !["pendiente", "revision", "resuelto"].includes(estado)) {
+      return send(res, 400, { error: "La actualización no es válida." });
+    }
+    const itemRef = ref.child(id);
+    const snapshot = await itemRef.get();
+    if (!snapshot.exists()) return send(res, 404, { error: "El reporte ya no existe." });
+    await itemRef.update({ estado, fecha_actualizacion: new Date().toISOString() });
+    return send(res, 200, { ok: true, estado });
+  } catch (error) {
+    console.error("[TECNOVARA reportes admin]", error && error.message ? error.message : "Unknown error");
+    return send(res, 500, { error: "No se pudo completar la acción." });
+  }
+};
