@@ -39,11 +39,11 @@ header.hero{padding:48px 20px 36px;max-width:1100px;margin:auto}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .tags span{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:15px}
 .tags .free{background:var(--acc2);border-color:var(--acc2);color:#14213d;font-weight:600}
-button{font:inherit;courser:pointer}
+button{font:inherit;cursor:pointer}
 .btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:600}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0f1730}}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.45;courser:not-allowed}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .app{max-width:1100px;margin:20px auto 0;padding:0 20px 60px;display:grid;grid-template-columns:290px 1fr;gap:28px;align-items:start}
 nav.side{position:sticky;top:12px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px}
 nav.side h2{font-size:1.05rem;margin-bottom:6px}
@@ -72,7 +72,7 @@ figcaption{font-size:14px;color:var(--mut);margin-top:6px}
 .quiz{margin-top:30px;border-top:2px solid var(--line);padding-top:20px}
 .q{margin:16px 0}
 .q p{font-weight:600;margin:0 0 6px}
-.q label{display:block;padding:6px 10px;border-radius:8px;courser:pointer}
+.q label{display:block;padding:6px 10px;border-radius:8px;cursor:pointer}
 .q label:hover{background:var(--bg)}
 .fb{font-size:15px;margin-top:6px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
@@ -117,7 +117,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 .heroside{display:grid;gap:16px}.heroimg{width:100%;height:auto;max-height:260px;object-fit:contain;display:block;border-radius:14px}
 .canva img{max-height:460px;object-fit:contain}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Gmail Course (Parte 3)", "description": "Course gratuito de Gmail, Parte 3: aprende a crear una signature para tus emails. Con certificado gratis de TECNOVARA.", "url": "https://tecnovara.vercel.app/coursedegmail/parte3/", "inLanguage": "es", "isAccessibleForFree": true, "educationalLevel": "Beginner", "provider": {"@type": "Organization", "name": "TECNOVARA", "url": "https://tecnovara.vercel.app/"}, "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "CLP"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Gmail Course (Parte 3)", "description": "Course gratuito de Gmail, Parte 3: aprende a crear una signature para tus correos. Con certificado gratis de TECNOVARA.", "url": "https://tecnovara.vercel.app/cursodegmail/parte3/", "inLanguage": "es", "isAccessibleForFree": true, "educationalLevel": "Beginner", "provider": {"@type": "Organization", "name": "TECNOVARA", "url": "https://tecnovara.vercel.app/"}, "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "CLP"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
   <link rel="stylesheet" href="/opiniones/course.css">
   <link rel="stylesheet" href="/assets/compartir-course.css">
 </head>
@@ -127,7 +127,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 <header class="hero2">
   <div>
     <h1>Gmail Course <small style="display:block;font-size:.45em;color:var(--mut);margin-top:6px">Part 3 · How to create an email signature</small></h1>
-    <p>Aprende a crear una signature para que tus emails terminen siempre con tu name y tu sign-off, sin writela cada vez.</p>
+    <p>Aprende a crear una signature para que tus correos terminen siempre con tu nombre y tu sign-off, sin escribirla cada vez.</p>
     <button class="btn" id="start">Start course</button>
   </div>
   <aside class="ficha" aria-label="Course details">
@@ -150,16 +150,16 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
     <h2 id="que-es">What is a Gmail signature?</h2>
     <p>A signature is text that Gmail automatically adds to the end of your emails, such as your sign-off and name. That way, you don't have to type it every time.</p>
     <p>Es una forma sencilla de que tus messages se vean ordenados y se note quién los envía.</p>
-    <p>Antes de empezar, te recomendamos ver la <a href="/en/gmailcourse/part2/">Parte 2: Cómo sign in con tu email</a> y la <a href="/en/gmailcourse/">Parte 1: Cómo Send un email</a>.</p>
+    <p>Antes de empezar, te recomendamos ver la <a href="/en/gmailcourse/part2/">Parte 2: Cómo sign in con tu correo</a> y la <a href="/en/gmailcourse/">Parte 1: Cómo enviar un correo</a>.</p>
   </div>
 </section>
 
 <section class="info wrap" aria-labelledby="como-se-aprende">
   <h2 id="como-se-aprende">How the course works</h2>
   <div class="cols">
-    <div class="col"><h3>Practical lessons</h3><p>Cuatro Steps sencillos, con images y examples, para crear tu signature en Gmail.</p></div>
+    <div class="col"><h3>Practical lessons</h3><p>Cuatro pasos sencillos, con imágenes y ejemplos, para crear tu signature en Gmail.</p></div>
     <div class="col"><h3>Assessment</h3><ul><li>Cuestionarios en algunas lessons.</li><li>Activity practice.</li><li>Final project: create your signature.</li></ul></div>
-    <div class="col"><h3>Free certificate</h3><p>Complete todas las lessons y aprueba la assessment final para obtener tu certificado de finalización.</p></div>
+    <div class="col"><h3>Free certificate</h3><p>Completa todas las lessons y aprueba la assessment final para obtener tu certificado de finalización.</p></div>
   </div>
 </section>
 
@@ -178,7 +178,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 </div>
 
 <footer>
-  TECNOVARA es una plataforma educativa independiente y no tiene ninguna alianza oficial con Google ni con Gmail. Gmail es una marca de sus respectivos propietarios. Su interfaz cambia con el tiempo, por lo que los names de los botones pueden variar ligeramente.
+  TECNOVARA es una plataforma educativa independiente y no tiene ninguna alianza oficial con Google ni con Gmail. Gmail es una marca de sus respectivos propietarios. Su interfaz cambia con el tiempo, por lo que los nombres de los botones pueden variar ligeramente.
 </footer>
 
 <script>
@@ -186,40 +186,40 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 const FIG={};
 const I=(src,alt)=>`<figure><img src="/assets/${src}" alt="${alt}" loading="lazy"></figure>`;
 const L=[
-{t:"What a signature is",h:`<p>La signature de Gmail es un texto que se agrega solo al final de cada email que enters.</p>
-<h3>¿Para qué sirve?</h3><ul><li>Ahorra tiempo: no enters tu sign-off cada vez.</li><li>Hace que tus messages se vean ordenados.</li><li>Ayuda a que la otra persona sepa quién envió el email.</li></ul>
+{t:"What a signature is",h:`<p>La signature de Gmail es un texto que se agrega solo al final de cada correo que escribes.</p>
+<h3>¿Para qué sirve?</h3><ul><li>Ahorra tiempo: no escribes tu sign-off cada vez.</li><li>Hace que tus messages se vean ordenados.</li><li>Ayuda a que la otra persona sepa quién envió el correo.</li></ul>
 <div class="ex"><b>Example practical</b>Una signature sencilla puede ser:<br>Saludos,<br>Cristóbal</div>
-<h3>Protect your information</h3><p>Una signature no necesita ser larga. Con tu name y una sign-off basta. No incluyas tu dirección, tu teléfono u otros datos privados, sobre todo si eres menor de edad.</p>
-<h3>Activity</h3><p>Piensa cómo quieres que sea tu signature: una sign-off y tu name.</p>`},
-{t:"Step 1: Sign in to Gmail",h:`<ol><li>Abre tu browser preferido.</li><li>Busca <b>Gmail</b> y abre el sitio oficial de Google.</li><li>Si Gmail te lo pide, sign in con tu email address and password.</li></ol>
-<div class="note">¿No remembers cómo entrar? Mira la <a href="/en/gmailcourse/part2/">Parte 2: Cómo sign in con tu email</a>.</div>
+<h3>Protect your information</h3><p>Una signature no necesita ser larga. Con tu nombre y una sign-off basta. No incluyas tu dirección, tu teléfono u otros datos privados, sobre todo si eres menor de edad.</p>
+<h3>Activity</h3><p>Piensa cómo quieres que sea tu signature: una sign-off y tu nombre.</p>`},
+{t:"Step 1: Sign in to Gmail",h:`<ol><li>Abre tu browser preferido.</li><li>Busca <b>Gmail</b> y abre el sitio oficial de Google.</li><li>Si Gmail te lo pide, sign in con tu correo y tu password.</li></ol>
+<div class="note">¿No recuerdas cómo entrar? Mira la <a href="/en/gmailcourse/part2/">Parte 2: Cómo sign in con tu correo</a>.</div>
 <p>Cuando veas tu inbox, estás listo para el siguiente step.</p>`},
 {t:"Step 2: Open all settings",h:`<p>La signature se crea en los settings de Gmail.</p>
-<ol><li>Click el ícono de configuración. Suele verse como una rueda dentada, in the top-right corner.</li></ol>
+<ol><li>Click el ícono de configuración. Suele verse como una rueda dentada, arriba a la derecha.</li></ol>
 ${I("Gmail_3_1.png","Ícono de configuración en Gmail")}
 <ol start="2"><li>En el menú que se abre, click <b>Ver todos los settings</b>.</li></ol>
 ${I("Gmail_3_2.png","Opción Ver todos los settings en Gmail")}
-<div class="note">Gmail puede cambiar el aspecto o la ubicación de estos botones. Busca el que tenga ese ícono o ese name.</div>`},
+<div class="note">Gmail puede cambiar el aspecto o la ubicación de estos botones. Busca el que tenga ese ícono o ese nombre.</div>`},
 {t:"Step 3: Find the “Signature” section",h:`<p>Ya dentro de los settings, baja por la página hasta encontrar la section <b>Signature</b>. Suele estar en la pestaña General.</p>
 ${I("Gmail_3_3.png","Section Signature en los settings de Gmail")}
 <ol><li>Baja con el mouse o con el dedo hasta ver la palabra “Signature”.</li><li>Click el button <b>Crear</b>.</li></ol>
 <div class="ex"><b>Example practical</b>Si no la encuentras, sigue bajando: la section Signature está más abajo que otras opciones como el idioma.</div>`},
 {t:"Step 4: Name and use your signature",q:"m5",h:`<p>Ahora vas a darle forma a tu signature.</p>
-<ol><li>Enter un name para tu signature. Es solo para que tú la reconozcas, por example, “Mi signature”.</li></ol>
-${I("Gmail_3_4.png","Ponerle un name a la signature en Gmail")}
-<ol start="2"><li>Enter el texto de tu signature en el cuadro.</li><li>En <b>Emails nuevos</b>, selecciona tu signature. Así aparecerá automáticamente en los messages que redactes.</li></ol>
-${I("Gmail_3_5.png","Seleccionar la signature en Emails nuevos")}
-<div class="note">Al final de la página de settings, click <b>Save changes</b> para que Gmail conserve tu signature.</div>
-<div class="ex"><b>Example practical</b>Name de la signature: Mi signature<br>Texto: Saludos, Cristóbal<br>Emails nuevos: Mi signature</div>`},
+<ol><li>Enter un nombre para tu signature. Es solo para que tú la reconozcas, por example, “Mi signature”.</li></ol>
+${I("Gmail_3_4.png","Ponerle un nombre a la signature en Gmail")}
+<ol start="2"><li>Enter el texto de tu signature en el cuadro.</li><li>En <b>Correos nuevos</b>, selecciona tu signature. Así aparecerá automáticamente en los messages que redactes.</li></ol>
+${I("Gmail_3_5.png","Seleccionar la signature en Correos nuevos")}
+<div class="note">Al final de la página de settings, click <b>Guardar cambios</b> para que Gmail conserve tu signature.</div>
+<div class="ex"><b>Example practical</b>Nombre de la signature: Mi signature<br>Texto: Saludos, Cristóbal<br>Correos nuevos: Mi signature</div>`},
 {t:"Final project: create your signature",final:1,q:"fin",h:`<h3>Your challenge</h3><p>Crea tu propia signature y comprueba que funciona.</p>
-<ol><li>Sign in a Gmail.</li><li>Click el ícono de configuración y luego “Ver todos los settings”.</li><li>Baja hasta la section “Signature” y click “Crear”.</li><li>Ponle un name, enter tu texto y elígela en “Emails nuevos”.</li><li>Save los changes.</li><li>Click “Compose” y comprueba que tu signature aparece al final del message.</li></ol>
+<ol><li>Sign in a Gmail.</li><li>Click el ícono de configuración y luego “Ver todos los settings”.</li><li>Baja hasta la section “Signature” y click “Crear”.</li><li>Ponle un nombre, enter tu texto y elígela en “Correos nuevos”.</li><li>Guarda los cambios.</li><li>Click “Compose” y comprueba que tu signature aparece al final del message.</li></ol>
 <div class="note">Si eres menor de edad, pide a un adulto que te acompañe y no pongas datos privados en tu signature.</div>
-<h3>Final assessment</h3><p>Responde este cuestionario. You need al menos 3 de 4 respuestas correctas. Al terminar, irás a tu logro y podrás generar tu certificado.</p>`}
+<h3>Final assessment</h3><p>Responde este cuestionario. Necesitas al menos 3 de 4 respuestas correctas. Al terminar, irás a tu logro y podrás generar tu certificado.</p>`}
 ];
 
 const Q={
-m5:[["¿Qué le pones a tu signature al crearla?",["Un name","Una password","Un color"],0],["¿Qué datos es mejor no poner en tu signature?",["Tu name","Datos privados, como dirección o teléfono","Una sign-off"],1]],
-fin:[["¿Qué ícono clicks para llegar a los settings?",["El de configuración","El de Send","El de Compose"],0],["¿Qué section buscas al bajar por los settings?",["Signature","Password","Fotos"],0],["¿Qué button clicks dentro de esa section?",["Borrar","Crear","Salir"],1],["¿Dónde eliges tu signature para que aparezca sola en messages nuevos?",["En Emails nuevos","En Sent","En la barra del browser"],0]]
+m5:[["¿Qué le pones a tu signature al crearla?",["Un nombre","Una password","Un color"],0],["¿Qué datos es mejor no poner en tu signature?",["Tu nombre","Datos privados, como dirección o teléfono","Una sign-off"],1]],
+fin:[["¿Qué ícono presionas para llegar a los settings?",["El de configuración","El de Enviar","El de Compose"],0],["¿Qué section buscas al bajar por los settings?",["Signature","Password","Fotos"],0],["¿Qué button presionas dentro de esa section?",["Borrar","Crear","Salir"],1],["¿Dónde eliges tu signature para que aparezca sola en messages nuevos?",["En Correos nuevos","En Enviados","En la barra del browser"],0]]
 };
 
 /* ---------- Estado (almacenamiento opcional, con protección) ---------- */
@@ -233,7 +233,7 @@ function menu(){
   $("menu").innerHTML=L.map((l,i)=>`<li class="${st.done.includes(i)?"done":""}"><button data-i="${i}" ${i===st.cur?'aria-current="true"':""}><span class="n">${i+1}.</span><span>${l.t}</span></button></li>`).join("");
   const p=Math.round(st.done.length/L.length*100);
   $("pbar").firstElementChild.style.width=p+"%";$("pbar").setAttribute("aria-valuenow",p);
-  $("ptxt").textContent=st.done.length+" de "+L.length+" lessons completedas";
+  $("ptxt").textContent=st.done.length+" de "+L.length+" lessons completadas";
 }
 function render(){
   const l=L[st.cur];let body=l.h.replace("FIGURE",l.f?FIG[l.f]:"");
@@ -248,7 +248,7 @@ function render(){
 }
 function ready(){return L.slice(0,-1).every((_,i)=>st.done.includes(i))&&st.quiz.fin&&st.quiz.fin.pass}
 function certUI(){
-  $("certbox").innerHTML=ready()?`<div class="note" aria-live="polite">Cumples todos los requisitos. Pulsa «Complete lesson» para ir a tu logro y obtener tu certificado.</div>`:`<div class="note" aria-live="polite">Para terminar el course you must complete las lessons 1 a 9 y aprobar la assessment final.</div>`;
+  $("certbox").innerHTML=ready()?`<div class="note" aria-live="polite">Cumples todos los requisitos. Pulsa «Complete lesson» para ir a tu logro y obtener tu certificado.</div>`:`<div class="note" aria-live="polite">Para terminar el course debes completar las lessons 1 a 9 y aprobar la assessment final.</div>`;
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
@@ -256,7 +256,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.i){st.cur=+b.dataset.i;render();$("lesson").focus();return}
   if(b.id==="start"){$("course").scrollIntoView();return}
   if(b.id==="prev"){st.cur--;render();$("lesson").focus()}
-  if(b.id==="next"){if(!st.done.includes(st.cur))st.done.push(st.cur);save();if(st.cur===L.length-1){if(ready()){location.href="/en/gmailcourse/part3/logrado/";return}render();return}st.cur++;render();$("lesson").scrollIntoView();$("lesson").focus()}
+  if(b.id==="next"){if(!st.done.includes(st.cur))st.done.push(st.cur);save();if(st.cur===L.length-1){if(ready()){location.href="/en/gmailcourse/part3/logrado.html";return}render();return}st.cur++;render();$("lesson").scrollIntoView();$("lesson").focus()}
   if(b.id==="chk"){const k=L[st.cur].q,qs=Q[k];let n=0,miss=0;
     qs.forEach((x,i)=>{const s=document.querySelector(`input[name="${k}${i}"]:checked`);if(!s)miss++;else if(+s.value===x[2])n++});
     if(miss){$("fb").innerHTML='<span class="bad">Answer all the questions.</span>';return}
