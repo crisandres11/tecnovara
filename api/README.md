@@ -24,7 +24,7 @@ No guardar credenciales, claves privadas ni archivos de cuenta de servicio en Gi
 - `GET /api/reportes-admin`: lista los últimos mensajes y requiere `Authorization: Bearer <OPINIONES_ADMIN_TOKEN>`.
 - `POST /api/reportes-admin`: actualiza el estado a `pendiente`, `revision` o `resuelto` y requiere la misma clave privada.
 - El formulario no solicita nombre ni correo. El servidor aplica un máximo de 3 envíos por conexión cada 60 minutos con HMAC de `OPINION_RATE_LIMIT_SECRET`; no almacena la IP original.
-- La moderación reutiliza `OPINIONES_ADMIN_TOKEN`, ya utilizado por el panel privado de opiniones. No se deben poner secretos en el navegador ni en GitHub.
+- La administración de reportes utiliza la variable privada `REPORTES_TOKEN`, independiente de `OPINIONES_ADMIN_TOKEN` del panel de opiniones. Debe configurarse en el entorno de ejecución de Vercel para Production (y Preview si corresponde). No se debe poner en el navegador ni en el repositorio.
 - El límite de frecuencia se almacena en `reportes_control/limites` y los mensajes en `reportes/pendientes` mediante Firebase Admin SDK.
 
 ## Unificación de datos
