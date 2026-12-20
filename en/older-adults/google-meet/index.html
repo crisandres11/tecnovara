@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Meet: How to Make a Video Call · TECNOVARA</title>
+  <meta name="description" content="Aprende paso a paso a crear una videollamada con Google Meet e invitar a familiares o personas de confianza. Curso gratuito para adultos mayores.">
+  <link rel="canonical" href="https://tecnovara.vercel.app/adultosmayores/google-meet/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta name="theme-color" content="#2f5bff">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <style>
+    :root{--bg:#f4f6fb;--surface:#fff;--ink:#14213d;--muted:#4d5a78;--line:#d9dfec;--accent:#2f5bff;--soft:#e9eeff;--yellow:#ffc93c}
+    @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1730;--surface:#18223f;--ink:#eef1fa;--muted:#b7c1d9;--line:#354263;--accent:#91a6ff;--soft:#25345f}}
+    :root[data-theme=dark]{--bg:#0f1730;--surface:#18223f;--ink:#eef1fa;--muted:#b7c1d9;--line:#354263;--accent:#91a6ff;--soft:#25345f;color-scheme:dark}
+    :root[data-theme=light]{color-scheme:light}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.65 "Source Sans 3",system-ui,sans-serif}
+    h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+    a{color:var(--accent)}a:focus-visible{outline:4px solid var(--yellow);outline-offset:4px}
+    .wrap{width:min(900px,100% - 40px);margin:auto}
+    header{border-bottom:1px solid var(--line)}.nav{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+    .logo{font:700 22px "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--ink)}.logo b{color:var(--accent)}
+    .back{font-weight:700;text-decoration:none;font-size:17px}
+    main{padding:36px 0 64px}.eyebrow{font-size:16px;font-weight:700;color:var(--accent);margin:0 0 12px}
+    h1{font-size:clamp(2.3rem,6vw,3.7rem);letter-spacing:-.025em;max-width:20ch}
+    .lead{font-size:1.2rem;color:var(--muted);max-width:65ch;margin:16px 0 22px}
+    .meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}.meta span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:16px}
+    .lesson{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px)}
+    .lesson h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:12px}
+    .lesson-intro{color:var(--muted);margin:0 0 24px}
+    .step{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--line)}
+    .num{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--soft);color:var(--accent);font:700 24px "Bricolage Grotesque",sans-serif}
+    .step h3{font-size:1.35rem;margin:0 0 7px}.step p{margin:0 0 10px}.step .hint{color:var(--muted);font-size:18px}
+    figure{margin:16px 0 4px}figure img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+    figcaption{font-size:16px;color:var(--muted);margin-top:6px}
+    .address{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-weight:700}
+    .example{margin:16px 0 4px;padding:16px;border:1px dashed var(--accent);border-radius:12px;background:var(--bg)}
+    .example strong{display:block;margin-bottom:4px}
+    .notice{margin-top:22px;padding:18px 20px;border-left:5px solid var(--yellow);border-radius:0 12px 12px 0;background:var(--bg)}
+    .notice strong{display:block;margin-bottom:4px}.notice p{margin:0;color:var(--muted)}
+    .finish{margin-top:24px;padding:22px;border-radius:16px;background:var(--soft)}
+    .finish h2{font-size:1.5rem;margin-bottom:8px}.finish p{margin:0}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 20px;border-radius:11px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
+    .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+    footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:16px}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,900px)}.nav{min-height:60px}.back{font-size:15px}.step{grid-template-columns:42px 1fr;gap:12px}.num{width:40px;height:40px;border-radius:11px;font-size:21px}.actions{display:grid}.btn{width:100%}}
+  </style>
+  <script>try{const t=localStorage.getItem("tecnovara-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="/en/">TECNO<b>VARA</b></a><a class="back" href="/en/older-adults/courses/">← Back to courses</a></div></header>
+<main class="wrap">
+  <p class="eyebrow">COURSE · GOOGLE MEET</p>
+  <h1>How to Make a Video Call</h1>
+  <p class="lead">Learn how to start a video call with Google Meet and invite someone to talk from a distance. Take your time; you can reread each step whenever you need to.</p>
+  <div class="meta"><span>Gratis</span><span>Principiantes</span><span>Computador</span><span>6 pasos</span></div>
+  <article class="lesson">
+    <h2>Let's make a video call!</h2>
+    <p class="lesson-intro">Google Meet lets you talk over video from a computer. To get started, you'll need an internet connection and a Google account.</p>
+
+    <section class="step">
+      <div class="num">1</div>
+      <div><h3>Find Google Meet in your browser</h3>
+        <p>Open the browser you normally use, such as Google Chrome or Microsoft Edge. In the address bar, type:</p>
+        <p><a class="address" href="https://meet.google.com/">https://meet.google.com/</a></p>
+        <p class="hint">You can also select the link to open the official Google Meet website.</p>
+        <figure><img src="/assets/GoogleMeet1.png" alt="Ejemplo de búsqueda de Google Meet en el navegador" loading="lazy"><figcaption>Ejemplo de cómo encontrar Google Meet.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">2</div>
+      <div><h3>Sign in to your Google account</h3>
+        <p>If the page asks you to sign in, enter the email address and password for your own Google account.</p>
+        <p class="hint">If you're already signed in, this step may not appear.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">3</div>
+      <div><h3>Select “New meeting”</h3>
+        <p>On the Google Meet home page, find and select the “New meeting” button.</p>
+        <figure><img src="/assets/GoogleMeet2.png" alt="Opción Nueva reunión de Google Meet" loading="lazy"><figcaption>Busca el botón para crear una reunión.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">4</div>
+      <div><h3>Start an instant meeting</h3>
+        <p>In the menu that appears, select “Start an instant meeting.” The video call room will open.</p>
+        <figure><img src="/assets/GoogleMeet3.png" alt="Opción para iniciar una reunión instantánea" loading="lazy"><figcaption>Selecciona la opción para comenzar la reunión.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">5</div>
+      <div><h3>Check your camera and microphone</h3>
+        <p>Before you talk, check that your camera and microphone are on if you want the other person to see and hear you.</p>
+        <p>If your browser asks to use your camera or microphone, allow access only if you're on the official Google Meet website and want to use them.</p>
+        <p class="hint">The camera and microphone buttons let you turn them on or off during the call.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">6</div>
+      <div><h3>Invite the person you want to talk to</h3>
+        <p>In the meeting, find the option to add people or copy the joining information. You can copy the meeting link and send it to someone you trust.</p>
+        <figure><img src="/assets/GoogleMeet4.png" alt="Opción para agregar personas a una reunión de Google Meet" loading="lazy"><figcaption>Desde la reunión puedes invitar a otras personas.</figcaption></figure>
+        <div class="example"><strong>Ejemplo</strong>Quieres conversar con un familiar. Copias el enlace de la reunión y se lo envías por un medio que ambos utilicen. Cuando esa persona se una, podrán conversar.</div>
+      </div>
+    </section>
+
+    <aside class="notice"><strong>Protect your privacy</strong><p>Share the link only with people you want to invite. Don't post private meeting links or accept invitations from strangers if you don't know who sent them. Never share your password or verification codes.</p></aside>
+    <div class="finish"><h2>Congratulations!</h2><p>You now know the basic steps for starting a Google Meet video call. You can practice with a family member or someone you trust. If a button has a different name, Google Meet may have been updated.</p></div>
+  </article>
+  <div class="actions"><a class="btn" href="/en/older-adults/courses/">Volver a los cursos</a><a class="btn alt" href="https://meet.google.com/">Open Google Meet</a><a class="btn alt" href="/en/opinions/?course=adultos-meet#share">Rate this course</a></div>
+</main>
+<footer><div class="wrap">TECNOVARA · Aprende tecnología gratis, a tu ritmo. Google Meet es una marca de Google; TECNOVARA es un proyecto educativo independiente.</div></footer>
+</body>
+</html>
