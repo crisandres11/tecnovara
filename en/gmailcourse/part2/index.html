@@ -159,7 +159,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
   <h2 id="como-se-aprende">How the course works</h2>
   <div class="cols">
     <div class="col"><h3>Practical lessons</h3><p>Four simple steps, with images and examples, to sign in to your Gmail account.</p></div>
-    <div class="col"><h3>Evaluación</h3><ul><li>Quizzes in selected lessons.</li><li>Practical activity.</li><li>Final project: sign in to your account.</li></ul></div>
+    <div class="col"><h3>Assessment</h3><ul><li>Quizzes in selected lessons.</li><li>Practical activity.</li><li>Final project: sign in to your account.</li></ul></div>
     <div class="col"><h3>Free certificate</h3><p>Complete all lessons and pass the final assessment to receive your certificate of completion.</p></div>
   </div>
 </section>
@@ -263,7 +263,7 @@ document.addEventListener("click",e=>{
     st.quiz[k]={pass,msg,n,total:qs.length};try{var ac=JSON.parse(localStorage.getItem("tecnovara-aciertos")||"{}");ac["tecnovara-gmail2"]=ac["tecnovara-gmail2"]||{};ac["tecnovara-gmail2"][k]={n:n,t:qs.length};localStorage.setItem("tecnovara-aciertos",JSON.stringify(ac))}catch(err){}$("fb").innerHTML=msg;save();if(L[st.cur].final)certUI()}
 });
 render();
-if(st.done.length&&$("start"))$("start").textContent="Continuar el curso";
+if(st.done.length&&$("start"))$("start").textContent="Continue the course";
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
   <script src="/opiniones/curso.js" defer></script>
