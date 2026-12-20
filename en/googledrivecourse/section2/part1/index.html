@@ -248,7 +248,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.i){st.cur=+b.dataset.i;render();$("lesson").focus();return}
   if(b.id==="start"){$("course").scrollIntoView();return}
   if(b.id==="prev"){st.cur--;render();$("lesson").focus()}
-  if(b.id==="next"){if(!st.done.includes(st.cur))st.done.push(st.cur);save();if(st.cur===L.length-1){if(ready()){location.href="/cursodegoogledrive/seccion2/parte1/logrado/";return}render();return}st.cur++;render();$("lesson").scrollIntoView();$("lesson").focus()}
+  if(b.id==="next"){if(!st.done.includes(st.cur))st.done.push(st.cur);save();if(st.cur===L.length-1){if(ready()){location.href="/en/googledrivecourse/section2/part1/logrado/";return}render();return}st.cur++;render();$("lesson").scrollIntoView();$("lesson").focus()}
   if(b.id==="chk"){const k=L[st.cur].q,qs=Q[k];let n=0,miss=0;
     qs.forEach((x,i)=>{const s=document.querySelector(`input[name="${k}${i}"]:checked`);if(!s)miss++;else if(+s.value===x[2])n++});
     if(miss){$("fb").innerHTML='<span class="bad">Responde todas las preguntas.</span>';return}
