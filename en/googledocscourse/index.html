@@ -128,7 +128,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
   <div>
     <h1>Google Docs Course</h1>
     <p>Learn how to create a document, write in it, and download it step by step with Google Docs.</p>
-    <button class="btn" id="start">Empezar el course</button>
+    <button class="btn" id="start">Start the course</button>
   </div>
   <aside class="ficha" aria-label="Datos del course">
     <dl>
@@ -157,9 +157,9 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 <section class="info wrap" aria-labelledby="como-se-aprende">
   <h2 id="como-se-aprende">How the course works</h2>
   <div class="cols">
-    <div class="col"><h3>Lessons prácticas</h3><p>Four simple steps, with images and examples, to create and download your document.</p></div>
+    <div class="col"><h3>Practical lessons</h3><p>Four simple steps, with images and examples, to create and download your document.</p></div>
     <div class="col"><h3>Assessment</h3><ul><li>Cuestionarios en algunas lessons.</li><li>Activity práctica.</li><li>Proyecto final: crea tu documento.</li></ul></div>
-    <div class="col"><h3>Certificate gratis</h3><p>Complete all lessons and pass the final assessment to get your certificate of completion.</p></div>
+    <div class="col"><h3>Free certificate</h3><p>Complete all lessons and pass the final assessment to get your certificate of completion.</p></div>
   </div>
 </section>
 
@@ -186,14 +186,14 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 const FIG={};
 const I=(src,alt)=>`<figure><img src="/assets/${src}" alt="${alt}" loading="lazy"></figure>`;
 const L=[
-{t:"Qué es un documento en línea",h:`<p>Un documento es un archivo donde escribes texto: una carta, una tarea, un informe, una lista. Google Docs te permite crearlo gratis desde internet.</p>
+{t:"Qué es un documento en línea",h:`<p>A document is a file where you write text: a letter, an assignment, a report, or a list. Google Docs lets you create one online for free.</p>
 <h3>What is it for?</h3><ul><li>Escribir tareas e informes.</li><li>Redactar cartas o apuntes.</li><li>Preparar textos para imprimir o enviar.</li></ul>
 <div class="ex"><b>Ejemplo práctico</b>Tienes que escribir una carta para tu profesora. Abres un documento, escribes la carta y, al terminar, lo descargas para imprimirlo o enviarlo por email.</div>
-<h3>Activity</h3><p>Piensa en un texto corto que te gustaría escribir: una carta, una lista o un resumen. Lo usarás en el proyecto final.</p>`},
+<h3>Activity</h3><p>Think of a short text you'd like to write: a letter, a list, or a summary. You'll use it in the final project.</p>`},
 {t:"Paso 1: Busca Google Docs y entra",h:`<p>Puedes buscarlo como <b>Google Docs</b> o como <b>Documentos de Google</b>.</p>
 <ol><li>Abre tu navegador preferido.</li><li>En la barra de búsqueda escribe Google Docs o Documentos de Google.</li><li>Abre el resultado oficial de Google.</li><li>Si te lo pide, ingresa con tu cuenta de Google.</li></ol>
 <div class="note">Necesitas haber ingresado a tu cuenta. Si no sabes cómo, mira el <a href="/en/gmailcourse/part2/">Gmail Course (Part 2)</a>. Cuida las páginas falsas: la dirección oficial pertenece a google.com.</div>`},
-{t:"Paso 2: Inicia un documento o usa una plantilla",h:`<p>Al entrar, tienes dos opciones para empezar.</p>
+{t:"Paso 2: Inicia un documento o usa una plantilla",h:`<p>When you open it, you'll have two ways to get started.</p>
 ${I("GoogleDocs1.png","Iniciar un documento nuevo o elegir una plantilla en Google Docs")}
 <ul><li><b>Documento en blanco:</b> una hoja vacía para escribir lo que quieras.</li><li><b>Plantilla:</b> un documento ya diseñado, como una carta o un currículum, que solo tienes que completar.</li></ul>
 <div class="ex"><b>Ejemplo práctico</b>Si vas a escribir una carta, puedes usar una plantilla de carta y cambiar los datos. Si solo quieres tomar apuntes, choose un documento en blanco.</div>
@@ -208,10 +208,10 @@ ${I("GoogleDocs3.png","Descargar el documento desde el menú Archivo")}
 <ol><li>Select <b>Archivo</b>, en el menú de arriba.</li><li>Busca la opción <b>Descargar</b>.</li><li>Choose el formato que necesites.</li></ol>
 <h3>Which format should you choose?</h3><ul><li><b>PDF:</b> para imprimir o enviar sin que se desordene.</li><li><b>Microsoft Word (.docx):</b> para abrirlo y editarlo en Word.</li></ul>
 <div class="ex"><b>Ejemplo práctico</b>Una tarea que vas a imprimir conviene descargarla en PDF. Si tu profesor quiere editarla, descárgala en Word.</div>`},
-{t:"Proyecto final: crea tu documento",final:1,q:"fin",h:`<h3>The challenge</h3><p>Crea un documento corto y descárgalo.</p>
+{t:"Proyecto final: crea tu documento",final:1,q:"fin",h:`<h3>The challenge</h3><p>Create a short document and download it.</p>
 <ol><li>Busca Google Docs y entra.</li><li>Inicia un documento en blanco o choose una plantilla.</li><li>Escribe un texto corto con título, por ejemplo, una carta o un resumen.</li><li>Descárgalo desde Archivo → Descargar, en PDF.</li></ol>
 <div class="note">Si eres menor de edad, pide a un adulto que te acompañe y no escribas datos privados en tus documentos.</div>
-<h3>Assessment final</h3><p>Answer this quiz. You need at least 3 out of 4 correct answers. When you finish, you'll go to your achievement page and can generate your certificate.</p>`}
+<h3>Final assessment</h3><p>Answer this quiz. You need at least 3 out of 4 correct answers. When you finish, you'll go to your achievement page and can generate your certificate.</p>`}
 ];
 
 const Q={
@@ -237,7 +237,7 @@ function render(){
   if(l.f&&!l.h.includes("FIGURE"))body+=FIG[l.f];
   let q="";
   if(l.q){const qs=Q[l.q],r=st.quiz[l.q];
-    q=`<div class="quiz"><h3>${l.final?"Assessment final":"Module quiz"}</h3>`+qs.map((x,i)=>`<div class="q"><p>${i+1}. ${x[0]}</p>${x[1].map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>`<label><input type="radio" name="${l.q}${i}" value="${j}"> ${o}</label>`).join("")}</div>`).join("")+`<button class="btn" id="chk">Check answers</button><div class="fb" id="fb" aria-live="polite">${r?r.msg:""}</div></div>`}
+    q=`<div class="quiz"><h3>${l.final?"Final assessment":"Module quiz"}</h3>`+qs.map((x,i)=>`<div class="q"><p>${i+1}. ${x[0]}</p>${x[1].map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>`<label><input type="radio" name="${l.q}${i}" value="${j}"> ${o}</label>`).join("")}</div>`).join("")+`<button class="btn" id="chk">Check answers</button><div class="fb" id="fb" aria-live="polite">${r?r.msg:""}</div></div>`}
   const cert=l.final?`<div id="certbox"></div>`:"";
   $("lesson").innerHTML=`<h2>${st.cur+1}. ${l.t}</h2>${body}${q}${cert}<div class="nav2"><button class="btn alt" id="prev" ${st.cur?"":"disabled"}>Previous</button><button class="btn" id="next">${st.cur<L.length-1?"Complete and continue":"Complete lesson"}</button></div>`;
   if(l.final)certUI();
