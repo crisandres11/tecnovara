@@ -60,7 +60,7 @@ a.curso:hover{border-color:var(--acc)}
 </div></header>
 <main>
   <h1>Courses, Part 2</h1>
-  <p class="lead">Explore more advanced TECNOVARA courses. They are free, self-paced, and incluof a free certificate of completion. More courses are on the way.</p>
+  <p class="lead">Explore more advanced TECNOVARA courses. They are free, self-paced, and include a free certificate of completion. More courses are on the way.</p>
 
 
   <section class="filtros" aria-label="Course search filters">
@@ -151,7 +151,7 @@ document.querySelectorAll("a.curso[data-key]").forEach(function(a){
     var ok=n>=total&&st.quiz&&st.quiz.fin&&st.quiz.fin.pass;
     var p=a.querySelector(".prog"),bar=document.createElement("div"),i=document.createElement("i"),t=document.createElement("span");
     bar.className="bar";i.style.width=Math.round(n/total*100)+"%";bar.appendChild(i);
-    t.textContent=n+" of "+total+" lecciones"+(ok?" · ✓ Completado":"");
+    t.textContent=n+" de "+total+" lecciones"+(ok?" · ✓ Completado":"");
     p.appendChild(bar);p.appendChild(t);
     a.querySelector(".go").textContent=ok?"Repasar curso":"Continue course";
   }catch(e){}
