@@ -67,7 +67,7 @@ footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 
 <main>
   <h1>Courses</h1>
-  <p class="lead">All TECNOVARA courses are free, self-paced, and include a free certificate of completion.</p>
+  <p class="lead">All TECNOVARA courses are free, self-paced, and incluof a free certificate of completion.</p>
 
   <ul class="lista">
     <li>
@@ -203,7 +203,7 @@ document.querySelectorAll("a.curso[data-key]").forEach(function(a){
   /* "Go" button: if not all courses are completed, ask for confirmation before advancing */
   var b=document.getElementById("irp2");if(!b)return;
   function leer(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
-  function terminoTodos(){
+  function terminoAll(){
     var cs=document.querySelectorAll("a.curso[data-key]");
     return Array.prototype.every.call(cs,function(a){
       var st=leer(a.getAttribute("data-key")),t=+a.getAttribute("data-total");
@@ -211,7 +211,7 @@ document.querySelectorAll("a.curso[data-key]").forEach(function(a){
     });
   }
   b.addEventListener("click",function(){
-    if(!terminoTodos()&&!window.confirm("Are you sure you want to continue?"))return;
+    if(!terminoAll()&&!window.confirm("Are you sure you want to continue?"))return;
     window.location.href="/en/courses/part2/";
   });
 })();
