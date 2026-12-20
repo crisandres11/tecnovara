@@ -117,7 +117,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 .heroside{display:grid;gap:16px}.heroimg{width:100%;height:auto;max-height:260px;object-fit:contain;display:block;border-radius:14px}
 .canva img{max-height:460px;object-fit:contain}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Gmail Course", "description": "Curso gratuito de Gmail basics: learn how to send an email step by step. Free certificate from TECNOVARA.", "url": "https://tecnovara.vercel.app/en/gmailcourse/", "inLanguage":"en", "isAccessibleForFree": true, "educationalLevel": "Beginner", "provider": {"@type": "Organization", "name": "TECNOVARA", "url": "https://tecnovara.vercel.app/"}, "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "CLP"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Gmail Course", "description": "Curso gratuito out of Gmail basics: learn how to send an email step by step. Free certificate from TECNOVARA.", "url": "https://tecnovara.vercel.app/en/gmailcourse/", "inLanguage":"en", "isAccessibleForFree": true, "educationalLevel": "Beginner", "provider": {"@type": "Organization", "name": "TECNOVARA", "url": "https://tecnovara.vercel.app/"}, "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "CLP"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
   <link rel="stylesheet" href="/opiniones/curso.css">
   <link rel="stylesheet" href="/assets/compartir-curso.css">
 </head>
@@ -210,7 +210,7 @@ ${I("Gmail3.png","Entering the recipient and subject")}
 <div class="ex"><b>Practical example</b>Para: ana.perez@gmail.com<br>Subject: Party photos 2026</div>`},
 {t:"Step 4: Write your message",h:`<p>Below the subject is a large area where you can write your message. You can use an informal or formal tone, depending on who you are writing to.</p>
 ${I("Gmail4.png","Writing a message in Gmail")}
-<h3>Informal (friends and family)</h3><div class="ex">Hello Ana! Te mando las Photos de la fiesta. Estuvo genial! Un abrazo, Cris.</div>
+<h3>Informal (friends and family)</h3><div class="ex">Hello Ana! Te mando las Photos out of la fiesta. Estuvo genial! Un abrazo, Cris.</div>
 <h3>Formal (teachers, work)</h3><div class="ex">Dear Ms. Rojas, I am writing to ask about the assignment due date. Thank you very much. Best regards, Cristóbal.</div>
 <h3>A simple structure</h3><ol><li>Greeting.</li><li>A clear, concise message.</li><li>Sign-off.</li><li>Your name.</li></ol>
 <p>Before continuing, read your message and check the spelling.</p>`},
@@ -242,7 +242,7 @@ function menu(){
   $("menu").innerHTML=L.map((l,i)=>`<li class="${st.done.includes(i)?"done":""}"><button data-i="${i}" ${i===st.cur?'aria-current="true"':""}><span class="n">${i+1}.</span><span>${l.t}</span></button></li>`).join("");
   const p=Math.round(st.done.length/L.length*100);
   $("pbar").firstElementChild.style.width=p+"%";$("pbar").setAttribute("aria-valuenow",p);
-  $("ptxt").textContent=st.done.length+" de "+L.length+" lessons completed";
+  $("ptxt").textContent=st.done.length+" out of "+L.length+" lessons completed";
 }
 function render(){
   const l=L[st.cur];let body=l.h.replace("FIGURE",l.f?FIG[l.f]:"");
@@ -270,7 +270,7 @@ document.addEventListener("click",e=>{
     qs.forEach((x,i)=>{const s=document.querySelector(`input[name="${k}${i}"]:checked`);if(!s)miss++;else if(+s.value===x[2])n++});
     if(miss){$("fb").innerHTML='<span class="bad">Answer all the questions.</span>';return}
     const need=k==="fin"?3:qs.length-(qs.length>2?1:0),pass=n>=need;
-    const msg=`<span class="${pass?"ok":"bad"}">You got ${n} de ${qs.length}. ${pass?"Passed!":"Review the lesson and try again."}</span>`;
+    const msg=`<span class="${pass?"ok":"bad"}">You got ${n} out of ${qs.length}. ${pass?"Passed!":"Review the lesson and try again."}</span>`;
     st.quiz[k]={pass,msg,n,total:qs.length};try{var ac=JSON.parse(localStorage.getItem("tecnovara-aciertos")||"{}");ac["tecnovara-gmail"]=ac["tecnovara-gmail"]||{};ac["tecnovara-gmail"][k]={n:n,t:qs.length};localStorage.setItem("tecnovara-aciertos",JSON.stringify(ac))}catch(err){}$("fb").innerHTML=msg;save();if(L[st.cur].final)certUI()}
 });
 render();
