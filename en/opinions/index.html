@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f5bff">
+  <meta name="description" content="Read reviews of TECNOVARA’s free courses and share your experience.">
+  <link rel="canonical" href="https://tecnovara.vercel.app/en/opinions/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/opiniones/opiniones.css">
+  <title>Reviews · TECNOVARA</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/en/" aria-label="TECNOVARA, inicio">TECNO<span>VARA</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="/en/courses/">Courses</a>
+      <a class="nav-active" href="/en/opinions/" aria-current="page">Reviews</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> TECNOVARA COMMUNITY</p>
+        <h1>Reviews</h1>
+        <p class="hero-lead">Learning is also about sharing. Read other people's experiences and help them discover what they can learn.</p>
+        <a class="hero-link" href="#compartir">Share your experience <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card art-card-back"></div>
+        <div class="art-card art-card-front">
+          <div class="art-stars">★★★★★</div>
+          <div class="art-line art-line-long"></div>
+          <div class="art-line"></div>
+          <div class="art-line art-line-short"></div>
+          <div class="art-avatar"></div>
+        </div>
+        <div class="art-spark">✦</div>
+      </div>
+    </section>
+
+    <section class="content-grid" aria-label="Reviews y formulario">
+      <div class="opinions-column">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">REAL EXPERIENCES</p>
+            <h2>Community reviews</h2>
+          </div>
+          <span class="count-pill" id="opinion-count">0 publicadas</span>
+        </div>
+
+        <section class="summary-card" id="opinion-summary" aria-labelledby="summary-title" hidden>
+          <div class="summary-top">
+            <div>
+              <p class="eyebrow">COMMUNITY SUMMARY</p>
+              <h3 id="summary-title">Overall rating</h3>
+            </div>
+            <span class="summary-total" id="summary-total">0 opiniones</span>
+          </div>
+          <div class="summary-main">
+            <strong class="summary-average" id="summary-average">—</strong>
+            <div class="summary-score">
+              <div class="summary-stars" id="summary-stars" aria-label="Sin valoraciones">☆☆☆☆☆</div>
+              <p id="summary-caption">There aren't enough published reviews yet.</p>
+            </div>
+          </div>
+          <div class="summary-bars" id="summary-bars" aria-label="Distribución de puntuaciones"></div>
+          <p class="summary-note">This summary is calculated automatically from approved reviews visible on TECNOVARA.</p>
+        </section>
+
+        <div class="filter-row">
+          <label class="filter-label" for="course-filter">View reviews for</label>
+          <select id="course-filter">
+            <option value="todos">Todos los cursos</option>
+            <option value="canva">Canva</option>
+            <option value="canva-parte-2">Canva · Parte 2</option>
+            <option value="gmail">Gmail</option>
+            <option value="gmail-parte-2">Gmail · Parte 2</option>
+            <option value="gmail-parte-3">Gmail · Parte 3</option>
+            <option value="google-forms">Google Forms</option>
+            <option value="google-docs">Google Docs</option>
+            <option value="google-meet">Google Meet</option>
+            <option value="classroom">Google Classroom</option>
+            <option value="google-drive">Google Drive</option>
+            <option value="gemini-notebook">Gemini Notebook</option>
+            <option value="google-docs-parte-2">Google Docs · Parte 2</option>
+            <option value="adultos-gmail">Adultos mayores · Gmail</option>
+            <option value="adultos-meet">Adultos mayores · Google Meet</option>
+            <option value="adultos-meet">Adultos mayores · Google Meet</option>
+          </select>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">✎</div>
+          <h3>The first reviews are on their way</h3>
+          <p>Approved experiences from TECNOVARA learners will appear here. We never display made-up comments.</p>
+        </div>
+        <div class="opinion-list" id="opinion-list" aria-live="polite"></div>
+      </div>
+
+      <aside class="form-card" id="compartir">
+        <div class="form-card-head">
+          <span class="form-icon" aria-hidden="true">✦</span>
+          <p class="eyebrow">YOUR EXPERIENCE MATTERS</p>
+          <h2>Share your review</h2>
+          <p>Your experience may help someone else take their first step.</p>
+        </div>
+
+        <form id="opinion-form">
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="field-label" for="course">Curso <span class="required">*</span></label>
+          <select id="course" name="course" required>
+            <option value="">Select a course</option>
+            <option value="canva">Canva</option>
+            <option value="canva-parte-2">Canva · Parte 2</option>
+            <option value="gmail">Gmail</option>
+            <option value="gmail-parte-2">Gmail · Parte 2</option>
+            <option value="gmail-parte-3">Gmail · Parte 3</option>
+            <option value="google-forms">Google Forms</option>
+            <option value="google-docs">Google Docs</option>
+            <option value="google-meet">Google Meet</option>
+            <option value="classroom">Google Classroom</option>
+            <option value="google-drive">Google Drive</option>
+            <option value="gemini-notebook">Gemini Notebook</option>
+            <option value="google-docs-parte-2">Google Docs · Parte 2</option>
+            <option value="adultos-gmail">Adultos mayores · Gmail</option>
+            <option value="adultos-meet">Adultos mayores · Google Meet</option>
+          </select>
+
+          <label class="field-label" for="alias">Nombre o alias <span class="optional">· opcional</span></label>
+          <input id="alias" name="alias" type="text" maxlength="25" placeholder="You can participate anonymously" autocomplete="off">
+          <p class="field-hint">Don't include your full name or contact details.</p>
+
+          <fieldset class="rating-field">
+            <legend class="field-label">How would you rate the course? <span class="required">*</span></legend>
+            <div class="star-picker" role="group" aria-label="Puntuación de 1 a 5 estrellas">
+              <button type="button" class="star-button" data-value="1" aria-label="1 estrella" aria-pressed="false">★</button>
+              <button type="button" class="star-button" data-value="2" aria-label="2 estrellas" aria-pressed="false">★</button>
+              <button type="button" class="star-button" data-value="3" aria-label="3 estrellas" aria-pressed="false">★</button>
+              <button type="button" class="star-button" data-value="4" aria-label="4 estrellas" aria-pressed="false">★</button>
+              <button type="button" class="star-button" data-value="5" aria-label="5 estrellas" aria-pressed="false">★</button>
+            </div>
+            <input type="hidden" id="rating" name="rating" value="">
+            <p class="rating-hint" id="rating-hint" aria-live="polite">Choose a rating</p>
+          </fieldset>
+
+          <label class="field-label" for="comment">Write your review <span class="optional">(optional)</span></label>
+          <textarea id="comment" name="comment" rows="5" maxlength="500" placeholder="What did you learn? What did you think of the course? What would you improve?"></textarea>
+          <div class="textarea-meta"><span>Evita incluir datos personales.</span><span id="char-count">0 / 500</span></div>
+
+          <div class="privacy-note">
+            <span class="privacy-icon" aria-hidden="true">✓</span>
+            <p><strong>Responsible publishing</strong><br>Your rating is recorded immediately. If you write a comment, it will be reviewed before appearing publicly. An alias is optional; we don't ask for your email or phone number.</p>
+          </div>
+
+          <button class="submit-button" type="submit">Submit review <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="form-status" role="status">Your review will be saved as pending and reviewed before publication.</p>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="/en/">TECNO<span>VARA</span></a>
+    <p>Free and independent technology learning.</p>
+    <a href="/en/courses/">Explore courses</a>
+  </footer>
+
+  <script src="/opiniones/opiniones.js" defer></script>
+</body>
+</html>

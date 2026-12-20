@@ -1,4 +1,4 @@
-const V = "tecnovara-v27";
+const V = "tecnovara-v28";
 const PRE = [
   /* ---------- Spanish ---------- */
   "/adultosmayores/cursos/", "/adultosmayores/gmail/", "/adultosmayores/google-meet/",
@@ -37,6 +37,27 @@ const PRE = [
   "/en/classroomcourse/", "/en/classroomcourse/logrado/",
   "/en/gemininotebookcourse/", "/en/gemininotebookcourse/logrado/",
   "/en/googledrivecourse/section2/part1/", "/en/googledrivecourse/section2/part1/logrado/",
+
+  "/en/older-adults/",
+  "/en/older-adults/courses/",
+  "/en/older-adults/gmail/",
+  "/en/older-adults/google-meet/",
+  "/en/opinions/",
+  "/en/report/",
+  "/en/zoomcourse/section2/",
+  "/en/websitecourse/",
+  "/en/canvacourse/logrado/",
+  "/en/canvacourse/part2/logrado/",
+  "/en/gmailcourse/logrado/",
+  "/en/gmailcourse/part2/logrado/",
+  "/en/gmailcourse/part3/logrado/",
+  "/en/googleformscourse/logrado/",
+  "/en/googlemeetcourse/logrado/",
+  "/en/classroomcourse/logrado/",
+  "/en/gemininotebookcourse/logrado/",
+  "/en/googledocscourse/logrado/",
+  "/en/googledocscourse/section2/part2/logrado/",
+  "/en/googledrivecourse/section2/part1/logrado/",
 
   /* ---------- shared assets ---------- */
   "/favicon.ico", "/valoraciones.js", "/ratings.js",
