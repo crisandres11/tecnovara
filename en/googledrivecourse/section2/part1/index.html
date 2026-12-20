@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google Drive Course | How to Create a Folder · TECNOVARA</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="canonical" href="https://tecnovara.vercel.app/coursedegoogledrive/seccion2/parte1/">
+<link rel="canonical" href="https://tecnovara.vercel.app/en/googledrivecourse/section2/part1/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TECNOVARA">
 <meta property="og:locale" content="en_US">
@@ -244,7 +244,7 @@ function certUI(){
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.id==="reset"){if(confirm("¿Borrar tu progreso de este course? Esta acción no se puede deshacer.")){try{localStorage.removeItem("tecnovara-drive")}catch(err){}st={cur:0,done:[],quiz:{}};render();$("lesson").focus()}return}
+  if(b.id==="reset"){if(confirm("Reset your course progress? This action cannot be undone.")){try{localStorage.removeItem("tecnovara-drive")}catch(err){}st={cur:0,done:[],quiz:{}};render();$("lesson").focus()}return}
   if(b.dataset.i){st.cur=+b.dataset.i;render();$("lesson").focus();return}
   if(b.id==="start"){$("course").scrollIntoView();return}
   if(b.id==="prev"){st.cur--;render();$("lesson").focus()}
