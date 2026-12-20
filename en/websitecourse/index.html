@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Build a Website from Scratch · TECNOVARA</title>
-<meta name="description" content="Aprende a crear una página web con HTML, guardar tu proyecto en GitHub y publicarlo gratis con Vercel. Course free para principiantes.">
+<meta name="description" content="Learn how to crear una página web con HTML, guardar tu proyecto en GitHub y publicarlo gratis con Vercel. Course free para principiantes.">
 <link rel="canonical" href="https://tecnovara.vercel.app/coursedepaginaweb/">
 <meta name="theme-color" content="#2f5bff">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
-<link rel="stylesheet" href="/en/opinions/course.css">
+<link rel="stylesheet" href="/opiniones/curso.css">
 <style>
 :root{--bg:#f4f6fb;--surf:#fff;--ink:#14213d;--mut:#4d5a78;--line:#d9dfec;--acc:#2f5bff;--ok:#0f8a5f}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1730;--surf:#18223f;--ink:#eef1fa;--mut:#a9b4d0;--line:#2c3860;--acc:#8da4ff;--ok:#4cd1a0}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3",system-ui,sans-serif}h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}a{color:var(--acc)}button{font:inherit;courser:pointer}.top{border-bottom:1px solid var(--line)}.topin{max-width:1100px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}.brand{font:700 21px "Bricolage Grotesque";text-decoration:none;color:var(--ink)}.brand b{color:var(--acc)}.topin>a:last-child{font-weight:600}.hero,.layout,footer{max-width:1100px;margin:auto;padding:30px 20px}.hero h1{font-size:clamp(2.3rem,6vw,4rem);margin:12px 0}.hero p{max-width:70ch;color:var(--mut)}.pills{display:flex;gap:8px;flex-wrap:wrap}.pills span{background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}.layout{display:grid;grid-template-columns:290px 1fr;gap:22px;align-items:start}.side,.lesson{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px}.side{position:sticky;top:12px}.side h2{font-size:1.2rem;margin:0 0 10px}.progress{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--ok)}#progressText{font-size:14px;color:var(--mut);margin:8px 0 16px}.side ol{padding-left:22px;margin:0}.side li{margin:5px 0}.side button{border:0;background:none;color:var(--ink);text-align:left;padding:3px;border-radius:5px}.side button[aria-current=true]{color:var(--acc);font-weight:700}.side button.done:after{content:" ✓";color:var(--ok)}.lesson{min-height:470px}.lesson h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 16px}.lesson h3{margin:25px 0 8px}.lesson p,.lesson li{max-width:75ch}.lesson pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111827;color:#f9fafb;padding:16px;border-radius:10px;font:14px/1.6 ui-monospace,monospace}.lesson code{background:var(--bg);padding:2px 5px;border-radius:4px}.lesson pre code{background:none;padding:0}.callout{background:var(--bg);border-left:4px solid var(--acc);padding:12px 16px;border-radius:0 9px 9px 0;margin:18px 0}.task{border:1px dashed var(--line);padding:14px;border-radius:10px;margin-top:20px}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px}.btn{border:0;border-radius:9px;background:var(--acc);color:white;padding:10px 18px;font-weight:600}.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.4;courser:not-allowed}.quizq{border-top:1px solid var(--line);padding:14px 0}.quizq label{display:block;padding:5px}.feedback{font-weight:600}.certificate{border:4px double var(--acc);padding:26px;text-align:center;margin-top:20px}.certificate h3{font-size:2rem}.certificate input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;max-width:100%}.hidden{display:none!important}footer{color:var(--mut);font-size:14px}@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}.side ol{columns:2}}@media print{body *{visibility:hidden}.certificate,.certificate *{visibility:visible}.certificate{position:absolute;inset:0;background:white;color:#14213d}}
 </style>
-  <link rel="stylesheet" href="/assets/compartir-course.css">
+  <link rel="stylesheet" href="/assets/compartir-curso.css">
 </head>
 <body>
 <header class="top"><div class="topin"><a class="brand" href="/en/">TECNO<b>VARA</b></a><a href="/en/courses/">← All courses</a></div></header>
@@ -119,7 +119,7 @@ function showCertificate(){const area=document.getElementById("certificateArea")
 document.getElementById("reset").addEventListener("click",()=>{if(confirm("¿Quieres reiniciar el progreso de este course en este dispositivo?")){state={done:[],quiz:{fin:{pass:false}}};save();show(0);}});
 renderMenu();show(0);
 </script>
-<script src="/reviews/course.js" defer></script>
+<script src="/opiniones/curso.js" defer></script>
 <script src="/tecnotin.js" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
   <script src="/assets/compartir-course.js" defer></script>
