@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn technology at your own pace · TECNOVARA</title>
+  <meta name="description" content="Un espacio gratuito de TECNOVARA para que las personas mayores aprendan tecnología a su ritmo, por su cuenta o acompañadas.">
+  <link rel="canonical" href="https://tecnovara.vercel.app/adultosmayores/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta name="theme-color" content="#2f5bff">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <style>
+    :root{--bg:#f4f6fb;--surface:#fff;--ink:#14213d;--muted:#4d5a78;--line:#d9dfec;--accent:#2f5bff;--accent-soft:#e9eeff;--yellow:#ffc93c}
+    @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1730;--surface:#18223f;--ink:#eef1fa;--muted:#b7c1d9;--line:#354263;--accent:#91a6ff;--accent-soft:#25345f}}
+    :root[data-theme=dark]{--bg:#0f1730;--surface:#18223f;--ink:#eef1fa;--muted:#b7c1d9;--line:#354263;--accent:#91a6ff;--accent-soft:#25345f;color-scheme:dark}
+    :root[data-theme=light]{color-scheme:light}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.65 "Source Sans 3",system-ui,sans-serif}
+    h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.12;margin:0}
+    a{color:var(--accent)}
+    a:focus-visible,button:focus-visible{outline:4px solid var(--yellow);outline-offset:4px}
+    .wrap{width:min(1080px,100% - 40px);margin:auto}
+    header{border-bottom:1px solid var(--line);background:var(--bg)}
+    .nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{font:700 23px "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--ink)}
+    .logo b{color:var(--accent)}
+    .back{font-size:17px;font-weight:700;text-decoration:none}
+    main{padding:38px 0 64px}
+    .intro{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(26px,5vw,58px);overflow:hidden}
+    .eyebrow{display:inline-block;margin:0 0 16px;padding:6px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:16px;font-weight:700}
+    h1{font-size:clamp(2.5rem,6vw,4.6rem);letter-spacing:-.035em;max-width:13ch}
+    h1 span{color:var(--accent)}
+    .lead{font-size:1.22rem;color:var(--muted);max-width:52ch;margin:20px 0 26px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
+    .button{display:inline-flex;justify-content:center;align-items:center;min-height:56px;padding:12px 22px;border-radius:12px;background:var(--accent);color:white;text-decoration:none;font-weight:700;border:2px solid var(--accent)}
+    .button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+    .art{min-height:280px;display:grid;place-items:center;position:relative}
+    .art-card{width:min(100%,330px);aspect-ratio:1.05;border-radius:34px;background:var(--accent-soft);display:grid;place-items:center;position:relative}
+    .art-card:before,.art-card:after{content:"";position:absolute;border-radius:50%;background:var(--yellow)}
+    .art-card:before{width:72px;height:72px;top:22px;right:26px}
+    .art-card:after{width:34px;height:34px;bottom:28px;left:24px}
+    .book{width:190px;height:138px;border:8px solid var(--accent);border-radius:18px;background:var(--surface);position:relative;box-shadow:12px 12px 0 rgba(47,91,255,.13);display:grid;place-items:center}
+    .book:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;background:var(--accent);opacity:.35}
+    .book span{font:700 62px "Bricolage Grotesque",sans-serif;color:var(--accent)}
+    section{margin-top:52px}
+    .section-title{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:12px}
+    .section-lead{margin:0 0 22px;color:var(--muted);max-width:65ch}
+    .ways,.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+    .card .symbol{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:var(--accent-soft);font-size:27px;margin-bottom:14px}
+    .card h3{font-size:1.45rem;margin-bottom:8px}
+    .card p{margin:0;color:var(--muted)}
+    .topics{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .topic{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+    .topic strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem;margin-bottom:4px}
+    .topic span{color:var(--muted);font-size:17px}
+    .note{margin-top:28px;padding:20px 22px;border-left:5px solid var(--yellow);background:var(--surface);border-radius:0 14px 14px 0;color:var(--muted)}
+    footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:16px}
+    @media(max-width:760px){.intro{grid-template-columns:1fr}.art{min-height:210px}.art-card{width:220px}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){body{font-size:19px}.wrap{width:min(100% - 28px,1080px)}.nav{min-height:62px}.intro{padding:24px 20px;border-radius:20px}.actions{display:grid}.button{width:100%}.ways,.topics{grid-template-columns:1fr}.card{padding:20px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+  <script>
+    try{const t=localStorage.getItem("tecnovara-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="/en/">TECNO<b>VARA</b></a>
+      <a class="back" href="/en/">← Back to TECNOVARA</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">A place to learn at your own pace</p>
+        <h1>La tecnología también es <span>para ti.</span></h1>
+        <p class="lead">Learn to use digital tools step by step, with clear explanations and everyday examples. You can learn on your own or share the experience with someone you trust.</p>
+        <div class="actions">
+          <a class="button" href="#formas-de-aprender">Find out how to learn</a>
+          <a class="button secondary" href="#temas">Explore the topics</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="art-card"><div class="book"><span>+</span></div></div>
+      </div>
+    </div>
+
+    <section id="formas-de-aprender" aria-labelledby="formas-title">
+      <h2 class="section-title" id="formas-title">Learn your way</h2>
+      <p class="section-lead">There is no single way to learn. Choose the approach that feels most comfortable for you; both are welcome.</p>
+      <div class="ways">
+        <article class="card">
+          <div class="symbol" aria-hidden="true">💻</div>
+          <h3>Por mi cuenta</h3>
+          <p>Move at your own pace, reread the explanations, and practice each step as often as you need. You don't need to know anything about technology to get started.</p>
+        </article>
+        <article class="card">
+          <div class="symbol" aria-hidden="true">🤝</div>
+          <h3>Con alguien que me acompañe</h3>
+          <p>Learn with a family member, friend, or someone you trust. You can read the lessons, try the steps, and work through questions together.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cursos" aria-labelledby="cursos-title">
+      <h2 class="section-title" id="cursos-title">Start learning</h2>
+      <p class="section-lead">Find all available lessons in our catalog. Choose a course and move forward at your own pace.</p>
+      <article class="card">
+        <div class="symbol" aria-hidden="true">📚</div>
+        <h3>Explora nuestros cursos</h3>
+        <p>Browse available courses, search by platform, and read their reviews before you begin.</p>
+        <p style="margin-top:16px"><a class="button" href="/en/older-adults/courses/">View all courses</a></p>
+      </article>
+    </section>
+
+    <section id="temas" aria-labelledby="temas-title">
+      <h2 class="section-title" id="temas-title">What can you learn?</h2>
+      <p class="section-lead">We're preparing practical content to help you feel more confident in the digital world.</p>
+      <div class="topics">
+        <div class="topic"><strong>Primeros pasos</strong><span>Conocer el computador, el teclado y el ratón.</span></div>
+        <div class="topic"><strong>Comunicación</strong><span>Enviar correos y realizar videollamadas.</span></div>
+        <div class="topic"><strong>Internet</strong><span>Buscar información y navegar con confianza.</span></div>
+        <div class="topic"><strong>Documentos</strong><span>Crear y guardar textos digitales.</span></div>
+        <div class="topic"><strong>Seguridad digital</strong><span>Reconocer engaños y cuidar tus cuentas.</span></div>
+        <div class="topic"><strong>Fotos y recuerdos</strong><span>Organizar y compartir fotografías.</span></div>
+      </div>
+      <p class="note">This section is being prepared. These topics will gradually become free courses with clear, accessible instructions.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">TECNOVARA · Aprende tecnología gratis, a tu ritmo.</div></footer>
+</body>
+</html>
