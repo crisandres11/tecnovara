@@ -128,7 +128,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
   <div>
     <h1>Google Docs Course <small style="display:block;font-size:.45em;color:var(--mut);margin-top:6px">Cómo imprimir un documento | Part 2, Section 2</small></h1>
     <p>Learn how to print a Google Docs document step by step: sign in, open the document, choose Print, and select a printer.</p>
-    <button class="btn" id="start">Empezar el course</button>
+    <button class="btn" id="start">Start the course</button>
   </div>
   <aside class="ficha" aria-label="Datos del course">
     <dl>
@@ -157,9 +157,9 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 <section class="info wrap" aria-labelledby="como-se-aprende">
   <h2 id="como-se-aprende">How the course works</h2>
   <div class="cols">
-    <div class="col"><h3>Lessons prácticas</h3><p>Four simple steps, with images and examples, to print your document.</p></div>
+    <div class="col"><h3>Practical lessons</h3><p>Four simple steps, with images and examples, to print your document.</p></div>
     <div class="col"><h3>Assessment</h3><ul><li>Cuestionarios en algunas lessons.</li><li>Activity práctica.</li><li>Proyecto final: imprime un documento.</li></ul></div>
-    <div class="col"><h3>Certificate gratis</h3><p>Complete all lessons and pass the final assessment to get your certificate of completion.</p></div>
+    <div class="col"><h3>Free certificate</h3><p>Complete all lessons and pass the final assessment to get your certificate of completion.</p></div>
   </div>
 </section>
 
@@ -212,7 +212,7 @@ ${I("GoogleDocs_2_2_2.png","Menú Archivo con la opción Imprimir en Google Docs
 {t:"Proyecto final: imprime un documento",final:1,q:"fin",h:`<h3>The challenge</h3><p>Print one of your documents, with an adult's help if you need it.</p>
 <ol><li>Busca Google Docs y entra.</li><li>Abre el documento que quieres imprimir.</li><li>Select “Archivo” y luego “Imprimir”.</li><li>Select la impresora.</li><li>Select “Imprimir” y espera tus hojas.</li></ol>
 <div class="note">Revisa el documento antes de imprimir para no gastar papel. Si eres menor de edad, pide a un adulto que te acompañe.</div>
-<h3>Assessment final</h3><p>Answer this quiz. You need at least 3 out of 4 correct answers. When you finish, you'll go to your achievement page and can generate your certificate.</p>`}
+<h3>Final assessment</h3><p>Answer this quiz. You need at least 3 out of 4 correct answers. When you finish, you'll go to your achievement page and can generate your certificate.</p>`}
 ];
 
 const Q={
@@ -238,7 +238,7 @@ function render(){
   if(l.f&&!l.h.includes("FIGURE"))body+=FIG[l.f];
   let q="";
   if(l.q){const qs=Q[l.q],r=st.quiz[l.q];
-    q=`<div class="quiz"><h3>${l.final?"Assessment final":"Module quiz"}</h3>`+qs.map((x,i)=>`<div class="q"><p>${i+1}. ${x[0]}</p>${x[1].map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>`<label><input type="radio" name="${l.q}${i}" value="${j}"> ${o}</label>`).join("")}</div>`).join("")+`<button class="btn" id="chk">Check answers</button><div class="fb" id="fb" aria-live="polite">${r?r.msg:""}</div></div>`}
+    q=`<div class="quiz"><h3>${l.final?"Final assessment":"Module quiz"}</h3>`+qs.map((x,i)=>`<div class="q"><p>${i+1}. ${x[0]}</p>${x[1].map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>`<label><input type="radio" name="${l.q}${i}" value="${j}"> ${o}</label>`).join("")}</div>`).join("")+`<button class="btn" id="chk">Check answers</button><div class="fb" id="fb" aria-live="polite">${r?r.msg:""}</div></div>`}
   const cert=l.final?`<div id="certbox"></div>`:"";
   $("lesson").innerHTML=`<h2>${st.cur+1}. ${l.t}</h2>${body}${q}${cert}<div class="nav2"><button class="btn alt" id="prev" ${st.cur?"":"disabled"}>Previous</button><button class="btn" id="next">${st.cur<L.length-1?"Complete and continue":"Complete lesson"}</button></div>`;
   if(l.final)certUI();
