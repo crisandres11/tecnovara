@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#2f5bff">
-  <meta name="description" content="Envía de forma anónima un reporte o una recomendación para ayudar a mejorar TECNOVARA.">
+  <meta name="description" content="Send an anonymous report or suggestion to help improve TECNOVARA.">
   <link rel="canonical" href="https://tecnovara.vercel.app/en/report/">
   <link rel="icon" href="/favicon.ico">
   <title>Report or suggest · TECNOVARA</title>
@@ -40,16 +40,16 @@
     <form id="feedback-form">
       <div><label for="tipo">What would you like to send?</label><select id="tipo" name="tipo" required><option value="reporte">Report a problem</option><option value="recomendacion">Send a suggestion</option></select></div>
       <div><label for="asunto">Subject</label><input id="asunto" name="asunto" maxlength="90" minlength="3" required placeholder="Ej. Un enlace no funciona"><p class="hint">Summarize your message in a few words.</p></div>
-      <div><label for="descripcion">Descripción</label><textarea id="descripcion" name="descripcion" maxlength="1500" minlength="10" required placeholder="Cuéntanos qué ocurrió o qué te gustaría que agregáramos."></textarea><div class="counter" id="counter">0 / 1500</div></div>
-      <div><label for="pagina">Página o curso relacionado <span class="hint">(opcional)</span></label><input id="pagina" name="pagina" maxlength="180" placeholder="Ej. Curso de Gmail"></div>
-      <div class="trap" aria-hidden="true"><label for="website">Deja este campo vacío</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div><label for="descripcion">Description</label><textarea id="descripcion" name="descripcion" maxlength="1500" minlength="10" required placeholder="Tell us what happened or what you would like us to add."></textarea><div class="counter" id="counter">0 / 1500</div></div>
+      <div><label for="pagina">Related page or course <span class="hint">(optional)</span></label><input id="pagina" name="pagina" maxlength="180" placeholder="E.g. Gmail course"></div>
+      <div class="trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
-      <button id="send-button" type="submit">Enviar mensaje anónimo</button>
+      <button id="send-button" type="submit">Send anonymous message</button>
     </form>
   </section>
   <section class="success" id="success" hidden><h2>Thank you!</h2><p>Your message was received successfully and will be reviewed by the TECNOVARA team.</p><p style="margin-top:16px"><a href="/en/">Back to home</a></p></section>
 </main>
-<footer>TECNOVARA · Academia digital gratuita e independiente</footer>
+<footer>TECNOVARA · Free and independent digital learning</footer>
 <script>
 (function(){
   "use strict";
@@ -63,10 +63,10 @@
     try{
       const response=await fetch("/api/reportes",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),cache:"no-store"});
       const result=await response.json().catch(()=>({}));
-      if(!response.ok)throw new Error(result.error||"No se pudo enviar el mensaje.");
+      if(!response.ok)throw new Error(result.error||"The message could not be sent.");
       document.getElementById("form-card").hidden=true;document.getElementById("success").hidden=false;
-    }catch(error){status.textContent=error.message||"Ocurrió un error. Inténtalo nuevamente.";status.classList.add("error");}
-    finally{button.disabled=false;button.textContent="Enviar mensaje anónimo";}
+    }catch(error){status.textContent=error.message||"Something went wrong. Please try again.";status.classList.add("error");}
+    finally{button.disabled=false;button.textContent="Send anonymous message";}
   });
 })();
 </script>
