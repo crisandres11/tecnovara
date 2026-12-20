@@ -46,17 +46,17 @@ button{font:inherit;cursor:pointer}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .app{max-width:1100px;margin:20px auto 0;padding:0 20px 60px;display:grid;grid-template-columns:290px 1fr;gap:28px;align-items:start}
 nav.side{position:sticky;top:12px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px}
-nav.siof h2{font-size:1.05rem;margin-bottom:6px}
+nav.side h2{font-size:1.05rem;margin-bottom:6px}
 .bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 12px}
 .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
-nav.siof ol{list-style:none;margin:0;padding:0}
-nav.siof li button{width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:8px;display:flex;gap:10px;font-size:15px;line-height:1.35}
-nav.siof li button:hover{background:var(--bg)}
-nav.siof li button[aria-current=true]{background:var(--acc);color:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.siof li button[aria-current=true]{color:#0f1730}}
-nav.siof .n{font-weight:700;min-width:1.4em}
-nav.siof li.done .n::after{content:"✓";color:var(--ok);margin-left:2px}
-nav.siof li button[aria-current=true] .n::after{color:inherit}
+nav.side ol{list-style:none;margin:0;padding:0}
+nav.side li button{width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:8px;display:flex;gap:10px;font-size:15px;line-height:1.35}
+nav.side li button:hover{background:var(--bg)}
+nav.side li button[aria-current=true]{background:var(--acc);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.side li button[aria-current=true]{color:#0f1730}}
+nav.side .n{font-weight:700;min-width:1.4em}
+nav.side li.done .n::after{content:"✓";color:var(--ok);margin-left:2px}
+nav.side li button[aria-current=true] .n::after{color:inherit}
 main.lesson{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:30px;min-width:0}
 main h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:14px}
 main h3{font-size:1.2rem;margin:26px 0 8px}
@@ -122,7 +122,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
   <link rel="stylesheet" href="/assets/compartir-curso.css">
 </head>
 <body>
-<div class="topbar"><div class="in"><a class="brand" href="/en/">TECNO<b>VARA</b></a><a href="/en/courses/">← Todos los cursos</a></div></div>
+<div class="topbar"><div class="in"><a class="brand" href="/en/">TECNO<b>VARA</b></a><a href="/en/courses/">← All courses</a></div></div>
 
 <header class="hero2">
   <div>
@@ -158,12 +158,12 @@ footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
   <h2 id="como-se-aprende">How the course works</h2>
   <div class="cols">
     <div class="col"><h3>Practical lessons</h3><p>Four simple steps, with images and examples, to invite someone to your project.</p></div>
-    <div class="col"><h3>Assessment</h3><ul><li>Cuestionarios en algunas lecciones.</li><li>Activity práctica.</li><li>Final project: invite someone a tu proyecto.</li></ul></div>
-    <div class="col"><h3>Certificado gratis</h3><p>Complete all lessons and pass the final assessment to get your certificate of completion.</p></div>
+    <div class="col"><h3>Assessment</h3><ul><li>Quizzes in selected lessons.</li><li>Practical activity.</li><li>Final project: invite someone to one of your projects.</li></ul></div>
+    <div class="col"><h3>Free certificate</h3><p>Complete all lessons and pass the final assessment to get your certificate of completion.</p></div>
   </div>
 </section>
 
-<div class="go"><h2>Start now</h2><p>Choose a lesson en el menú o sigue el orden con el botón “Complete and continue”.</p></div>
+<div class="go"><h2>Start now</h2><p>Choose a lesson from the menu or follow the sequence using the “Complete and continue” button.</p></div>
 
 
 <div class="app" id="course">
@@ -192,10 +192,10 @@ const L=[
 <h3>Activity</h3><p>Write down the email address of someone you trust whom you would like to invite. You will use it in the final project.</p>`},
 {t:"Step 1: Open Canva",h:`<ol><li>Open your preferred browser.</li><li>Busca <b>Canva</b> y abre el sitio oficial.</li><li>Sign in to your account using your email address.</li></ol>
 <div class="note">Si aún no tienes una cuenta, mira la lección “Crear una cuenta” of la <a href="/en/canvacourse/">Part 1 del Canva Course</a>.</div>
-<h3>Seguridad</h3><ul><li>Make sure you are on the official website before entering your password.</li><li>Never share your password with anyone, including people you invite.</li></ul>`},
+<h3>Safety</h3><ul><li>Make sure you are on the official website before entering your password.</li><li>Never share your password with anyone, including people you invite.</li></ul>`},
 {t:"Step 2: Open your project",h:`<p>Once you are in Canva, open the project you want to share.</p>
 ${I("Canva_2_1.png","Abrir un proyecto en Canva")}
-<ol><li>Find your project in your recent designs or in the Projects section.</li><li>Click it to open it.</li></ol>
+<ol><li>Find your project in your recent designs or in the Projects section.</li><li>Select it to open it.</li></ol>
 <div class="ex"><b>Practical example</b>If you are working on “Science presentation”, click that design to open the editor.</div>
 <div class="note">Canva may change the appearance of its home page. If you cannot find your project, use the search bar on the page.</div>`},
 {t:"Step 3: Select “Share”",h:`<p>Con tu proyecto abierto, mira el menú of arriba y presiona el botón <b>Compartir</b>.</p>
