@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2f5bff">
-  <meta name="description" content="Lee opiniones sobre los cursos gratuitos de TECNOVARA y comparte tu experiencia.">
+  <meta name="description" content="Read reviews of TECNOVARA’s free courses and share your experience.">
   <link rel="canonical" href="https://tecnovara.vercel.app/en/opinions/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/opiniones/opiniones.css">
@@ -109,13 +109,13 @@
 
         <form id="opinion-form">
           <div class="honeypot-field" aria-hidden="true">
-            <label for="website">Deja este campo vacío</label>
+            <label for="website">Leave this field empty</label>
             <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
 
           <label class="field-label" for="course">Curso <span class="required">*</span></label>
           <select id="course" name="course" required>
-            <option value="">Selecciona un curso</option>
+            <option value="">Select a course</option>
             <option value="canva">Canva</option>
             <option value="canva-parte-2">Canva · Parte 2</option>
             <option value="gmail">Gmail</option>
@@ -133,11 +133,11 @@
           </select>
 
           <label class="field-label" for="alias">Nombre o alias <span class="optional">· opcional</span></label>
-          <input id="alias" name="alias" type="text" maxlength="25" placeholder="Puedes participar como anónimo" autocomplete="off">
+          <input id="alias" name="alias" type="text" maxlength="25" placeholder="You can participate anonymously" autocomplete="off">
           <p class="field-hint">Don't include your full name or contact details.</p>
 
           <fieldset class="rating-field">
-            <legend class="field-label">¿Cómo calificarías el curso? <span class="required">*</span></legend>
+            <legend class="field-label">How would you rate the course? <span class="required">*</span></legend>
             <div class="star-picker" role="group" aria-label="Puntuación de 1 a 5 estrellas">
               <button type="button" class="star-button" data-value="1" aria-label="1 estrella" aria-pressed="false">★</button>
               <button type="button" class="star-button" data-value="2" aria-label="2 estrellas" aria-pressed="false">★</button>
@@ -149,8 +149,8 @@
             <p class="rating-hint" id="rating-hint" aria-live="polite">Choose a rating</p>
           </fieldset>
 
-          <label class="field-label" for="comment">Escribe tu opinión <span class="optional">(opcional)</span></label>
-          <textarea id="comment" name="comment" rows="5" maxlength="500" placeholder="¿Qué aprendiste? ¿Qué te pareció el curso? ¿Qué mejorarías?"></textarea>
+          <label class="field-label" for="comment">Write your review <span class="optional">(optional)</span></label>
+          <textarea id="comment" name="comment" rows="5" maxlength="500" placeholder="What did you learn? What did you think of the course? What would you improve?"></textarea>
           <div class="textarea-meta"><span>Evita incluir datos personales.</span><span id="char-count">0 / 500</span></div>
 
           <div class="privacy-note">
@@ -158,7 +158,7 @@
             <p><strong>Responsible publishing</strong><br>Your rating is recorded immediately. If you write a comment, it will be reviewed before appearing publicly. An alias is optional; we don't ask for your email or phone number.</p>
           </div>
 
-          <button class="submit-button" type="submit">Enviar opinión <span aria-hidden="true">→</span></button>
+          <button class="submit-button" type="submit">Submit review <span aria-hidden="true">→</span></button>
           <p class="form-status" id="form-status" role="status">Your review will be saved as pending and reviewed before publication.</p>
         </form>
       </aside>
