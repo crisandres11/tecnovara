@@ -62,3 +62,7 @@
  .tecnotin-option{min-height:64px}
  .tecnotin-platform-image{width:36px;height:36px}
 }
+
+/* Racha diaria */
+.tecnotin-streak-dialog .tecnotin-chat-layout{margin-bottom:8px}
+.tecnotin-streak-count{display:inline-block;margin:4px 0 8px;padding:8px 12px;border-radius:10px;background:var(--bg,#f4f6fb);border:1px solid var(--line,#d9dfec);font-weight:700;color:var(--ink,#14213d)}
