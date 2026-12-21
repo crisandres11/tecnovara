@@ -20,7 +20,7 @@
   streak.bestStreak=Math.max(Number(streak.bestStreak)||0,streak.currentStreak);
   streak.perfectWeeks=Math.max(Number(streak.perfectWeeks)||0,Math.floor(streak.currentStreak/7));
   streak.lastCompletedDate=today;streak.lastCourse=course;streak.updatedAt=new Date().toISOString();
-  try{localStorage.setItem(STREAK_KEY,JSON.stringify(streak));}catch(e){}
+  try{localStorage.setItem(STREAK_KEY,JSON.stringify(streak));}catch(e){}\n window.dispatchEvent(new Event("tecnovara:progress-updated"));
  }
  var xp=read(XP_KEY,{version:1,totalXP:0,completedCourses:[],weeklyXP:{}});
  if(!Array.isArray(xp.completedCourses))xp.completedCourses=[];
