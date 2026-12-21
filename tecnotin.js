@@ -165,6 +165,7 @@ function showDailyStreak() {
  if(missed){state.currentStreak=0;state.lastReminderDate=today;state.streakBrokenDate=today;}
  else{state.lastReminderDate=today;}
  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+ showStreakBadge();
  var overlay=document.createElement("div");overlay.className="tecnotin-overlay";
  overlay.innerHTML='<section class="tecnotin-dialog tecnotin-streak-dialog" role="dialog" aria-modal="true" aria-labelledby="tecnotin-streak-title"><div class="tecnotin-chat-layout"><img class="tecnotin-avatar" src="/assets/Tecnotin.png" alt="Tecnotín"><div class="tecnotin-chat-column"><p class="tecnotin-eyebrow">Tu progreso en TECNOVARA</p><h2 id="tecnotin-streak-title">Tu racha de aprendizaje</h2><div class="tecnotin-chat-message" id="tecnotin-streak-message" aria-live="polite"></div><div class="tecnotin-streak-count" id="tecnotin-streak-count"></div></div></div><div class="tecnotin-actions" id="tecnotin-streak-actions"></div></section>';
  document.body.appendChild(overlay);
@@ -185,5 +186,5 @@ function showStreakBadge(){
  a.innerHTML='<span class="tecnotin-fire" aria-hidden="true">🔥</span><span class="tecnotin-fire-count">'+count+'</span>';
  document.body.appendChild(a);
 }
-document.addEventListener("DOMContentLoaded",function(){addFavorites();showWelcome();showStreakBadge();showDailyStreak();});
+window.addEventListener("tecnovara:progress-updated",showStreakBadge);\ndocument.addEventListener("DOMContentLoaded",function(){addFavorites();showWelcome();showStreakBadge();showDailyStreak();});
 })();
