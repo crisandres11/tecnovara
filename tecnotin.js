@@ -177,5 +177,13 @@ function showDailyStreak() {
  makeButton("Ver cursos",function(){window.location.href="/cursos/";});
  makeButton("Ahora no",function(){overlay.remove();},true);
 }
-document.addEventListener("DOMContentLoaded",function(){addFavorites();showWelcome();showDailyStreak();});
+function showStreakBadge(){
+ var old=document.getElementById("tecnotin-streak-badge");if(old)old.remove();
+ var state;try{state=JSON.parse(localStorage.getItem("tecnovara-racha")||"null")||{};}catch(e){state={};}
+ var count=Number(state.currentStreak)||0;
+ var a=document.createElement("a");a.id="tecnotin-streak-badge";a.href="/aprendizaje/";a.setAttribute("aria-label","Tu racha: "+count+" días. Abrir panel de aprendizaje.");
+ a.innerHTML='<span class="tecnotin-fire" aria-hidden="true">🔥</span><span class="tecnotin-fire-count">'+count+'</span>';
+ document.body.appendChild(a);
+}
+document.addEventListener("DOMContentLoaded",function(){addFavorites();showWelcome();showStreakBadge();showDailyStreak();});
 })();
