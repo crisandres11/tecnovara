@@ -186,5 +186,6 @@ function showStreakBadge(){
  a.innerHTML='<span class="tecnotin-fire" aria-hidden="true">🔥</span><span class="tecnotin-fire-count">'+count+'</span>';
  document.body.appendChild(a);
 }
-window.addEventListener("tecnovara:progress-updated",showStreakBadge);\ndocument.addEventListener("DOMContentLoaded",function(){addFavorites();showWelcome();showStreakBadge();showDailyStreak();});
+window.addEventListener("tecnovara:progress-updated",showStreakBadge);
+document.addEventListener("DOMContentLoaded",function(){addFavorites();showWelcome();showStreakBadge();showDailyStreak();});
 })();
