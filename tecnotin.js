@@ -173,7 +173,9 @@ function showDailyStreak() {
  var audioPath=missed?"/assets/AvisoRacha.mp3":(Number(state.currentStreak)===6?"/assets/Racha2.mp3":"/assets/Racha1.mp3");
  message.textContent=missed?"Ayer no completaste ningún curso y tu racha anterior terminó. ¡No pasa nada! Puedes comenzar una nueva hoy.":(Number(state.currentStreak)===6?"¡Estás a un día de completar tu semana perfecta! Recuerda hacer tu semana perfecta.":"No te olvides de tu racha. Completa un curso hoy para mantenerla.");
  count.textContent=missed?"Racha actual: 0 días":"Racha anterior: "+state.currentStreak+" día(s) · Meta: 7 días";
- try{var audio=new Audio(audioPath);var p=audio.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
+ var voice=document.createElement("button");voice.type="button";voice.className="tecnotin-voice-button";voice.textContent="▶ Escuchar a Tecnotín";count.insertAdjacentElement("afterend",voice);
+ var audio=new Audio(audioPath);audio.preload="auto";voice.addEventListener("click",function(){audio.currentTime=0;audio.play().then(function(){voice.textContent="🔊 Tecnotín está hablando…";}).catch(function(){voice.textContent="No se pudo reproducir. Pulsa para reintentar.";});});
+ try{audio.play().then(function(){voice.textContent="🔊 Tecnotín está hablando…";}).catch(function(){voice.hidden=false;});}catch(e){voice.hidden=false;}
  function makeButton(label,fn,secondary){var b=document.createElement("button");b.type="button";b.className="tecnotin-btn"+(secondary?" secondary":"");b.textContent=label;b.addEventListener("click",fn);actions.appendChild(b);}
  makeButton("Ver cursos",function(){window.location.href="/cursos/";});
  makeButton("Hacer quiz corto",function(){window.location.href="/aprendizaje/quiz/";},true);
