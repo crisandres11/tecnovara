@@ -1,4 +1,4 @@
-const V = "tecnovara-v29";
+const V = "tecnovara-v30";
 const PRE = [
   /* ---------- Spanish ---------- */
   "/adultosmayores/cursos/", "/adultosmayores/gmail/", "/adultosmayores/google-meet/",
@@ -65,7 +65,7 @@ const PRE = [
   "/configuracion/", "/configuracion/configuracion.css", "/configuracion/configuracion.js",
   "/notificaciones/actividad.js",
   "/assets/Engranaje.png",
-  "/tecnotin.css", "/tecnotin.js", "/assets/Tecnotin.png",
+  "/tecnotin.css", "/tecnotin.js", "/aprendizaje/", "/aprendizaje/quiz/", "/assets/Tecnotin.png",
   "/assets/Star.png", "/assets/StarNoColor.png",
   "/assets/icon-192.png", "/assets/icon-512.png",
   "/assets/Canva.png", "/assets/Gmail.webp", "/assets/Canva1.png", "/assets/Canva2.png",
