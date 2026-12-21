@@ -149,5 +149,33 @@ function showWelcome(){
  function escapeText(value){return value.replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch];});}
  render();
 }
-document.addEventListener("DOMContentLoaded",function(){addFavorites();showWelcome();});
+function showDailyStreak() {
+ if (!read()) return;
+ var KEY = "tecnovara-racha", state;
+ try { state = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return; }
+ if (!state || !state.lastCompletedDate) return;
+ function todayInChile() {
+  var parts = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  var d={};parts.forEach(function(p){d[p.type]=p.value;});return d.year+"-"+d.month+"-"+d.day;
+ }
+ var today=todayInChile(), diff=Math.round((Date.parse(today+"T00:00:00Z")-Date.parse(state.lastCompletedDate+"T00:00:00Z"))/86400000);
+ if(diff<=0)return;
+ if(state.lastReminderDate===today)return;
+ var missed=diff>1;
+ if(missed){state.currentStreak=0;state.lastReminderDate=today;state.streakBrokenDate=today;}
+ else{state.lastReminderDate=today;}
+ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+ var overlay=document.createElement("div");overlay.className="tecnotin-overlay";
+ overlay.innerHTML='<section class="tecnotin-dialog tecnotin-streak-dialog" role="dialog" aria-modal="true" aria-labelledby="tecnotin-streak-title"><div class="tecnotin-chat-layout"><img class="tecnotin-avatar" src="/assets/Tecnotin.png" alt="Tecnotín"><div class="tecnotin-chat-column"><p class="tecnotin-eyebrow">Tu progreso en TECNOVARA</p><h2 id="tecnotin-streak-title">Tu racha de aprendizaje</h2><div class="tecnotin-chat-message" id="tecnotin-streak-message" aria-live="polite"></div><div class="tecnotin-streak-count" id="tecnotin-streak-count"></div></div></div><div class="tecnotin-actions" id="tecnotin-streak-actions"></div></section>';
+ document.body.appendChild(overlay);
+ var message=overlay.querySelector("#tecnotin-streak-message"),count=overlay.querySelector("#tecnotin-streak-count"),actions=overlay.querySelector("#tecnotin-streak-actions");
+ var audioPath=missed?"/assets/AvisoRacha.mp3":(Number(state.currentStreak)===6?"/assets/Racha2.mp3":"/assets/Racha1.mp3");
+ message.textContent=missed?"Ayer no completaste ningún curso y tu racha anterior terminó. ¡No pasa nada! Puedes comenzar una nueva hoy.":(Number(state.currentStreak)===6?"¡Estás a un día de completar tu semana perfecta! Recuerda hacer tu semana perfecta.":"No te olvides de tu racha. Completa un curso hoy para mantenerla.");
+ count.textContent=missed?"Racha actual: 0 días":"Racha anterior: "+state.currentStreak+" día(s) · Meta: 7 días";
+ try{var audio=new Audio(audioPath);var p=audio.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
+ function makeButton(label,fn,secondary){var b=document.createElement("button");b.type="button";b.className="tecnotin-btn"+(secondary?" secondary":"");b.textContent=label;b.addEventListener("click",fn);actions.appendChild(b);}
+ makeButton("Ver cursos",function(){window.location.href="/cursos/";});
+ makeButton("Ahora no",function(){overlay.remove();},true);
+}
+document.addEventListener("DOMContentLoaded",function(){addFavorites();showWelcome();showDailyStreak();});
 })();
