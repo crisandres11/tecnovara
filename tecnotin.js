@@ -165,6 +165,7 @@ function showDailyStreak() {
  if(missed){state.currentStreak=0;state.lastReminderDate=today;state.streakBrokenDate=today;}
  else{state.lastReminderDate=today;}
  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+ showStreakBadge();
  var overlay=document.createElement("div");overlay.className="tecnotin-overlay";
  overlay.innerHTML='<section class="tecnotin-dialog tecnotin-streak-dialog" role="dialog" aria-modal="true" aria-labelledby="tecnotin-streak-title"><div class="tecnotin-chat-layout"><img class="tecnotin-avatar" src="/assets/Tecnotin.png" alt="Tecnotín"><div class="tecnotin-chat-column"><p class="tecnotin-eyebrow">Tu progreso en TECNOVARA</p><h2 id="tecnotin-streak-title">Tu racha de aprendizaje</h2><div class="tecnotin-chat-message" id="tecnotin-streak-message" aria-live="polite"></div><div class="tecnotin-streak-count" id="tecnotin-streak-count"></div></div></div><div class="tecnotin-actions" id="tecnotin-streak-actions"></div></section>';
  document.body.appendChild(overlay);
@@ -175,7 +176,17 @@ function showDailyStreak() {
  try{var audio=new Audio(audioPath);var p=audio.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
  function makeButton(label,fn,secondary){var b=document.createElement("button");b.type="button";b.className="tecnotin-btn"+(secondary?" secondary":"");b.textContent=label;b.addEventListener("click",fn);actions.appendChild(b);}
  makeButton("Ver cursos",function(){window.location.href="/cursos/";});
+ makeButton("Hacer quiz corto",function(){window.location.href="/aprendizaje/quiz/";},true);
  makeButton("Ahora no",function(){overlay.remove();},true);
 }
-document.addEventListener("DOMContentLoaded",function(){addFavorites();showWelcome();showDailyStreak();});
+function showStreakBadge(){
+ var old=document.getElementById("tecnotin-streak-badge");if(old)old.remove();
+ var state;try{state=JSON.parse(localStorage.getItem("tecnovara-racha")||"null")||{};}catch(e){state={};}
+ var count=Number(state.currentStreak)||0;
+ var a=document.createElement("a");a.id="tecnotin-streak-badge";a.href="/aprendizaje/";a.setAttribute("aria-label","Tu racha: "+count+" días. Abrir panel de aprendizaje.");
+ a.innerHTML='<span class="tecnotin-fire" aria-hidden="true">🔥</span><span class="tecnotin-fire-count">'+count+'</span>';
+ document.body.appendChild(a);
+}
+window.addEventListener("tecnovara:progress-updated",showStreakBadge);
+document.addEventListener("DOMContentLoaded",function(){addFavorites();showWelcome();showStreakBadge();showDailyStreak();});
 })();
