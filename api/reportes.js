@@ -68,8 +68,8 @@ async function limited(db, req) {
 
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin;
-  if (origin !== APP_ORIGIN) return send(res, 403, { error: "Origen no autorizado." });
-  res.setHeader("Access-Control-Allow-Origin", APP_ORIGIN);
+  if ((origin && origin !== APP_ORIGIN) || (req.method !== "GET" && origin !== APP_ORIGIN)) return send(res, 403, { error: "Origen no autorizado." });
+  if (origin === APP_ORIGIN) res.setHeader("Access-Control-Allow-Origin", APP_ORIGIN);
   res.setHeader("Vary", "Origin");
 
   if (req.method === "OPTIONS") {
