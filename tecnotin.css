@@ -68,8 +68,9 @@
 .tecnotin-streak-count{display:inline-block;margin:4px 0 8px;padding:8px 12px;border-radius:10px;background:var(--bg,#f4f6fb);border:1px solid var(--line,#d9dfec);font-weight:700;color:var(--ink,#14213d)}
 
 /* Indicador flotante de racha: fuego arriba y días debajo */
-#tecnotin-streak-badge{position:fixed;right:18px;bottom:18px;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:62px;height:70px;border:1px solid var(--line,#d9dfec);border-radius:18px;background:var(--surf,#fff);color:var(--ink,#14213d);text-decoration:none;box-shadow:0 8px 28px rgba(20,33,61,.18);transition:transform .18s ease,box-shadow .18s ease}
+#tecnotin-streak-badge{position:fixed;left:18px;right:auto;bottom:18px;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:62px;height:70px;border:1px solid var(--line,#d9dfec);border-radius:18px;background:var(--surf,#fff);color:var(--ink,#14213d);text-decoration:none;box-shadow:0 8px 28px rgba(20,33,61,.18);transition:transform .18s ease,box-shadow .18s ease}
 #tecnotin-streak-badge:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(20,33,61,.22)}
 #tecnotin-streak-badge .tecnotin-fire{font-size:27px;line-height:1.05}
 #tecnotin-streak-badge .tecnotin-fire-count{font-size:16px;font-weight:800;line-height:1.15}
-@media(max-width:520px){#tecnotin-streak-badge{right:12px;bottom:12px;width:54px;height:62px}}
+@media(max-width:520px){#tecnotin-streak-badge{left:12px;right:auto;bottom:12px;width:54px;height:62px}}
+.tecnotin-voice-button{display:inline-flex;align-items:center;gap:8px;margin:8px 0 14px;padding:9px 13px;border:1px solid var(--line,#d9dfec);border-radius:10px;background:var(--surf,#fff);color:var(--ink,#14213d);font:600 14px system-ui,sans-serif;cursor:pointer}.tecnotin-voice-button:hover{border-color:var(--acc,#2f5bff)}
