@@ -80,7 +80,9 @@ module.exports = async function handler(req, res) {
           pagina: typeof item.pagina === "string" ? item.pagina : "",
           estado: item.estado || "pendiente",
           fecha_envio: typeof item.fecha_envio === "string" ? item.fecha_envio : "",
-          fecha_actualizacion: typeof item.fecha_actualizacion === "string" ? item.fecha_actualizacion : ""
+          fecha_actualizacion: typeof item.fecha_actualizacion === "string" ? item.fecha_actualizacion : "",
+          respuesta: typeof item.respuesta === "string" ? item.respuesta : "",
+          fecha_respuesta: typeof item.fecha_respuesta === "string" ? item.fecha_respuesta : ""
         }))
         .sort((a, b) => Date.parse(b.fecha_envio || 0) - Date.parse(a.fecha_envio || 0))
         .slice(0, 200);
@@ -90,14 +92,19 @@ module.exports = async function handler(req, res) {
     const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
     const id = body.id;
     const estado = body.estado;
-    if (!validId(id) || !["pendiente", "revision", "resuelto"].includes(estado)) {
+    const hasReply = Object.prototype.hasOwnProperty.call(body, "respuesta");
+    const respuesta = typeof body.respuesta === "string" ? body.respuesta.trim().slice(0, 1200) : "";
+    if (!validId(id) || (!["pendiente", "revision", "resuelto"].includes(estado) && !hasReply)) {
       return send(res, 400, { error: "La actualización no es válida." });
     }
     const itemRef = ref.child(id);
     const snapshot = await itemRef.get();
     if (!snapshot.exists()) return send(res, 404, { error: "El reporte ya no existe." });
-    await itemRef.update({ estado, fecha_actualizacion: new Date().toISOString() });
-    return send(res, 200, { ok: true, estado });
+    const changes = { fecha_actualizacion: new Date().toISOString() };
+    if (["pendiente", "revision", "resuelto"].includes(estado)) changes.estado = estado;
+    if (hasReply) { changes.respuesta = respuesta; changes.fecha_respuesta = respuesta ? new Date().toISOString() : ""; }
+    await itemRef.update(changes);
+    return send(res, 200, { ok: true, estado: changes.estado || undefined, respuesta: hasReply ? respuesta : undefined });
   } catch (error) {
     console.error("[TECNOVARA reportes admin]", error && error.message ? error.message : "Unknown error");
     return send(res, 500, { error: "No se pudo completar la acción." });
