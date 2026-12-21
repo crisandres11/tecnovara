@@ -176,6 +176,7 @@ function showDailyStreak() {
  try{var audio=new Audio(audioPath);var p=audio.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
  function makeButton(label,fn,secondary){var b=document.createElement("button");b.type="button";b.className="tecnotin-btn"+(secondary?" secondary":"");b.textContent=label;b.addEventListener("click",fn);actions.appendChild(b);}
  makeButton("Ver cursos",function(){window.location.href="/cursos/";});
+ makeButton("Hacer quiz corto",function(){window.location.href="/aprendizaje/quiz/";},true);
  makeButton("Ahora no",function(){overlay.remove();},true);
 }
 function showStreakBadge(){
