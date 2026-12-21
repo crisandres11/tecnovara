@@ -1,6 +1,6 @@
 "use strict";
 
-const { randomUUID, createHmac } = require("node:crypto");
+const { randomUUID, createHmac, createHash } = require("node:crypto");
 const { isIP } = require("node:net");
 const admin = require("firebase-admin");
 
@@ -73,13 +73,28 @@ module.exports = async function handler(req, res) {
   res.setHeader("Vary", "Origin");
 
   if (req.method === "OPTIONS") {
-    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type");
     res.setHeader("Access-Control-Max-Age", "600");
     return res.status(204).end();
   }
+  if (req.method === "GET") {
+    try {
+      const accessKey = String((req.query && req.query.accessKey) || new URL(req.url, APP_ORIGIN).searchParams.get("accessKey") || "");
+      if (!/^[a-f0-9]{64}$/i.test(accessKey)) return send(res, 400, { error: "El código de consulta no es válido." });
+      const db = getDatabase();
+      const hash = createHash("sha256").update(accessKey).digest("hex");
+      const snapshot = await db.ref("reportes/pendientes").get();
+      const items = Object.entries(snapshot.val() || {}).filter(([id, item]) => item && item.access_hash === hash)
+        .map(([id, item]) => ({ id, tipo: item.tipo, asunto: item.asunto, descripcion: item.descripcion, pagina: item.pagina || "", estado: item.estado || "pendiente", fecha_envio: item.fecha_envio || "", fecha_actualizacion: item.fecha_actualizacion || "", respuesta: item.respuesta || "", fecha_respuesta: item.fecha_respuesta || "" }));
+      return send(res, 200, { reportes: items });
+    } catch (error) {
+      console.error("[TECNOVARA reportes lookup]", error && error.message ? error.message : "Unknown error");
+      return send(res, 500, { error: "No se pudieron consultar los mensajes." });
+    }
+  }
   if (req.method !== "POST") {
-    res.setHeader("Allow", "POST, OPTIONS");
+    res.setHeader("Allow", "GET, POST, OPTIONS");
     return send(res, 405, { error: "Método no permitido." });
   }
 
@@ -96,9 +111,11 @@ module.exports = async function handler(req, res) {
     const asunto = clean(body.asunto, 90);
     const descripcion = clean(body.descripcion, 1500);
     const pagina = clean(body.pagina, 180);
+    const accessKey = clean(body.accessKey, 64);
     if (!["reporte", "recomendacion"].includes(tipo)) return send(res, 400, { error: "Selecciona un tipo de mensaje válido." });
     if (asunto.length < 3) return send(res, 400, { error: "El asunto debe tener al menos 3 caracteres." });
     if (descripcion.length < 10) return send(res, 400, { error: "Cuéntanos un poco más (mínimo 10 caracteres)." });
+    if (!/^[a-f0-9]{64}$/i.test(accessKey)) return send(res, 400, { error: "No se pudo crear el código privado de consulta." });
     if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(asunto + descripcion + pagina)) {
       return send(res, 400, { error: "El mensaje contiene caracteres no válidos." });
     }
@@ -115,6 +132,7 @@ module.exports = async function handler(req, res) {
     const id = randomUUID();
     await db.ref("reportes/pendientes").child(id).set({
       tipo, asunto, descripcion, pagina,
+      access_hash: createHash("sha256").update(accessKey).digest("hex"),
       estado: "pendiente",
       fecha_envio: new Date().toISOString()
     });
