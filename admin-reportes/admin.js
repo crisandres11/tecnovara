@@ -14,7 +14,9 @@ function card(item){
  const state=document.createElement("span");state.className="state "+item.estado;state.textContent=stateNames[item.estado]||"Pendiente";meta.append(type,sent,state);
  const subject=document.createElement("h3");subject.className="subject";subject.textContent=item.asunto;
  const description=document.createElement("p");description.className="description";description.textContent=item.descripcion;
- article.append(meta,subject);\n if(item.tipo==="usuario"&&item.usuario_reportado){const target=document.createElement("p");target.className="related";target.textContent="Usuario reportado: @"+item.usuario_reportado;article.append(target);}\n article.append(description);
+ article.append(meta,subject);
+ if(item.tipo==="usuario"&&item.usuario_reportado){const target=document.createElement("p");target.className="related";target.textContent="Usuario reportado: @"+item.usuario_reportado;article.append(target);}
+ article.append(description);
  if(item.respuesta){const reply=document.createElement("div");reply.className="admin-reply-preview";const label=document.createElement("strong");label.textContent="Respuesta visible para la persona:";const text=document.createElement("p");text.textContent=item.respuesta;reply.append(label,text);article.append(reply);}
  if(item.pagina){const related=document.createElement("p");related.className="related";related.textContent="Página o curso: "+item.pagina;article.append(related);}
  const replyBox=document.createElement("div");replyBox.className="reply-editor";const replyLabel=document.createElement("label");replyLabel.textContent="Respuesta para quien envió el mensaje";const reply=document.createElement("textarea");reply.maxLength=1200;reply.rows=3;reply.value=item.respuesta||"";replyLabel.appendChild(reply);const saveReply=document.createElement("button");saveReply.type="button";saveReply.textContent="Guardar respuesta";saveReply.addEventListener("click",()=>updateReply(item.id,reply.value,saveReply));replyBox.append(replyLabel,saveReply);article.append(replyBox);
