@@ -79,3 +79,25 @@ Variables adicionales en Vercel (Production):
 - `VAPID_SUBJECT`: opcional; identificador de contacto VAPID. Si se omite, se usa la URL pública de TECNOVARA.
 
 Vercel Schedules ejecuta la ruta cada 15 minutos. En Hobby, la documentación indica un máximo de 5.000 ejecuciones mensuales y una ventana de entrega de 1 a 15 minutos; por eso el recordatorio puede llegar unos minutos después de la hora elegida. El uso mensual previsto para una ejecución cada 15 minutos es de aproximadamente 2.880 ejecuciones.
+
+## Perfiles, amistades y verificación
+- `GET /api/perfiles?action=search&q=usuario`: busca perfiles públicos por nombre de usuario.
+- `GET /api/perfiles?action=profile&username=usuario`: consulta un perfil público.
+- `POST /api/perfiles` con `action=register`: registra/actualiza nombre y estadísticas públicas de aprendizaje.
+- Las estadísticas XP, cursos completados, semanas perfectas y racha se publican desde el navegador y son autodeclaradas; no deben considerarse certificaciones oficiales.
+- La propiedad del perfil se protege con una clave aleatoria local guardada en el navegador y su hash en Firebase. Sin Authentication, la recuperación de esa clave no está disponible si se borra el almacenamiento del navegador.
+- Las solicitudes y amistades se almacenan en `amistades/{usuario}`; las acciones de envío y respuesta validan la clave local del perfil.
+- `GET/POST /api/verificacion-admin`: administración de insignias. Requiere `VERIFICACION_TOKEN` exactamente de 32 caracteres en Vercel. La clave nunca se entrega al navegador salvo en el formulario del panel, se transmite por HTTPS y se compara en tiempo constante.
+- Panel: `/admin-verificacion/`. La administración permite otorgar o retirar la insignia `/assets/Inshig.png`.
+- Configurar `VERIFICACION_TOKEN` como Environment Variable tipo Secret en Vercel para Production (y Preview si se utilizará allí), con exactamente 32 caracteres; luego hacer un nuevo deploy.
+
+## Perfiles, amistades y verificación
+- `GET /api/perfiles?action=search&q=usuario`: busca perfiles públicos por nombre de usuario.
+- `GET /api/perfiles?action=profile&username=usuario`: consulta un perfil público.
+- `POST /api/perfiles` con `action=register`: registra/actualiza nombre y estadísticas públicas de aprendizaje.
+- Las estadísticas XP, cursos completados, semanas perfectas y racha se publican desde el navegador y son autodeclaradas; no deben considerarse certificaciones oficiales.
+- La propiedad del perfil se protege con una clave aleatoria local guardada en el navegador y su hash en Firebase. Sin Authentication, la recuperación de esa clave no está disponible si se borra el almacenamiento del navegador.
+- Las solicitudes y amistades se almacenan en `amistades/{usuario}`; las acciones de envío y respuesta validan la clave local del perfil.
+- `GET/POST /api/verificacion-admin`: administración de insignias. Requiere `VERIFICACION_TOKEN` exactamente de 32 caracteres en Vercel.
+- Panel: `/admin-verificacion/`. La administración permite otorgar o retirar la insignia `/assets/Inshig.png`.
+- Configurar `VERIFICACION_TOKEN` como Environment Variable tipo Secret en Vercel para Production (y Preview si se utilizará allí), con exactamente 32 caracteres; luego hacer un nuevo deploy.
