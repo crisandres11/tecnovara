@@ -65,8 +65,9 @@
       const response=await fetch("/api/reportes",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),cache:"no-store"});
       const result=await response.json().catch(()=>({}));
       if(!response.ok)throw new Error(result.error||"No se pudo enviar el mensaje.");
-      let saved=[];try{saved=JSON.parse(localStorage.getItem("tecnovara-reportes-claves")||"[]");if(!Array.isArray(saved))saved=[];saved=saved.filter(value=>typeof value==="string"&&value!==accessKey);saved.unshift(accessKey);localStorage.setItem("tecnovara-reportes-claves",JSON.stringify(saved.slice(0,30)));}catch(e){}
-      document.getElementById("access-code").textContent=accessKey;document.getElementById("form-card").hidden=true;document.getElementById("success").hidden=false;
+      const finalKey=result.accessKey||accessKey;
+      let saved=[];try{saved=JSON.parse(localStorage.getItem("tecnovara-reportes-claves")||"[]");if(!Array.isArray(saved))saved=[];saved=saved.filter(value=>typeof value==="string"&&value!==finalKey);saved.unshift(finalKey);localStorage.setItem("tecnovara-reportes-claves",JSON.stringify(saved.slice(0,30)));}catch(e){}
+      document.getElementById("access-code").textContent=finalKey;document.getElementById("tracking-link").href="/consultar-reporte/?codigo="+encodeURIComponent(finalKey);document.getElementById("form-card").hidden=true;document.getElementById("success").hidden=false;
     }catch(error){status.textContent=error.message||"Ocurrió un error. Inténtalo nuevamente.";status.classList.add("error");}
     finally{button.disabled=false;button.textContent="Enviar mensaje anónimo";}
   });
