@@ -68,6 +68,21 @@ module.exports = async function handler(req, res) {
     const db = database();
     const ref = db.ref("reportes/pendientes");
     if (req.method === "GET") {
+      const action = String((req.query && req.query.action) || "");
+      if (action === "messages") {
+        const roomId = String((req.query && req.query.roomId) || "");
+        if (!/^[0-9a-f-]{36}$/i.test(roomId)) return send(res, 400, { error: "La sala indicada no es válida." });
+        const roomSnap = await db.ref("estudios").child(roomId).get();
+        if (!roomSnap.exists()) return send(res, 404, { error: "No encontramos la sala." });
+        const room = roomSnap.val();
+        const messagesSnap = await db.ref("estudios_mensajes").child(roomId).limitToLast(200).get();
+        const messages = Object.entries(messagesSnap.val() || {}).map(([id, message]) => ({
+          id, username: typeof message.username === "string" ? message.username : "",
+          text: typeof message.text === "string" ? message.text : "",
+          createdAt: typeof message.createdAt === "string" ? message.createdAt : ""
+        }));
+        return send(res, 200, { room: { id: roomId, title: room.title || "", host: room.host || "", status: room.status || "" }, messages });
+      }
       const snapshot = await ref.get();
       const items = Object.entries(snapshot.val() || {})
         .filter(([id, item]) => validId(id) && item &&
@@ -91,6 +106,37 @@ module.exports = async function handler(req, res) {
     }
 
     const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
+    const moderationAction = body.action;
+    if (["ban", "unban", "kick"].includes(moderationAction)) {
+      const username = typeof body.username === "string" ? body.username.toLowerCase() : "";
+      const reportId = body.reportId;
+      const roomId = body.roomId;
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) return send(res, 400, { error: "El usuario indicado no es válido." });
+      const userRef = db.ref("perfiles_publicos").child(username);
+      const userSnap = await userRef.get();
+      if (!userSnap.exists()) return send(res, 404, { error: "No encontramos ese perfil." });
+      const now = new Date().toISOString();
+      if (moderationAction === "ban") {
+        const reason = typeof body.reason === "string" ? body.reason.trim().slice(0, 300) : "";
+        await userRef.child("moderation").set({ banned: true, reason, at: now, reportId: validId(reportId) ? reportId : "" });
+      } else if (moderationAction === "unban") {
+        await userRef.child("moderation").set({ banned: false, at: now, reportId: validId(reportId) ? reportId : "" });
+      } else {
+        if (!validId(roomId)) return send(res, 400, { error: "Debes indicar una sala válida para expulsar al usuario." });
+        const roomRef = db.ref("estudios").child(roomId);
+        const roomSnap = await roomRef.get();
+        if (!roomSnap.exists()) return send(res, 404, { error: "No encontramos la sala." });
+        const room = roomSnap.val();
+        if (!room.members || !room.members[username]) return send(res, 404, { error: "El usuario no pertenece a esa sala." });
+        if (room.host === username) return send(res, 409, { error: "No se puede expulsar al anfitrión. Cierra la sala o transfiere la administración primero." });
+        await roomRef.child("members").child(username).remove();
+        await roomRef.child("kicked").child(username).set({ at: now, reportId: validId(reportId) ? reportId : "" });
+      }
+      const historyRef = db.ref("moderation_history").push();
+      await historyRef.set({ action: moderationAction, username, roomId: validId(roomId) ? roomId : "", reportId: validId(reportId) ? reportId : "", at: now, reason: typeof body.reason === "string" ? body.reason.trim().slice(0, 300) : "" });
+      if (validId(reportId)) await ref.child(reportId).update({ fecha_actualizacion: now, estado: "revision", accion_moderacion: moderationAction, usuario_moderado: username });
+      return send(res, 200, { ok: true, action: moderationAction });
+    }
     const id = body.id;
     const estado = body.estado;
     const hasReply = Object.prototype.hasOwnProperty.call(body, "respuesta");
