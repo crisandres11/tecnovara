@@ -125,6 +125,12 @@ module.exports = async function handler(req, res) {
     }
 
     const db = getDatabase();
+    if (room_id) {
+      if (tipo !== "usuario") return send(res, 400, { error: "Solo los reportes de usuarios pueden incluir una sala." });
+      const roomSnap = await db.ref("estudios").child(room_id).get();
+      const room = roomSnap.val();
+      if (!room || !room.members || !room.members[usuario_reportado]) return send(res, 400, { error: "La persona reportada no pertenece a esa sala." });
+    }
     let isLimited;
     try { isLimited = await limited(db, req); }
     catch (error) {
