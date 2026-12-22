@@ -107,12 +107,12 @@ module.exports = async function handler(req, res) {
       return send(res, 201, { ok: true, mensaje: "¡Gracias por ayudarnos a mejorar TECNOVARA!" });
     }
 
-    const tipo = clean(body.tipo, 20);
+    const tipo = clean(body.tipo, 20);\n    const usuario_reportado = clean(body.usuario_reportado, 20).toLowerCase();
     const asunto = clean(body.asunto, 90);
     const descripcion = clean(body.descripcion, 1500);
     const pagina = clean(body.pagina, 180);
     const accessKey = clean(body.accessKey, 64);
-    if (!["reporte", "recomendacion"].includes(tipo)) return send(res, 400, { error: "Selecciona un tipo de mensaje válido." });
+    if (!["reporte", "recomendacion", "usuario"].includes(tipo)) return send(res, 400, { error: "Selecciona un tipo de mensaje válido." });\n    if (tipo === "usuario" && !/^[a-z0-9_]{3,20}$/.test(usuario_reportado)) return send(res, 400, { error: "Selecciona un usuario válido." });\n    if (tipo !== "usuario" && usuario_reportado) return send(res, 400, { error: "El destinatario del reporte no es válido." });
     if (asunto.length < 3) return send(res, 400, { error: "El asunto debe tener al menos 3 caracteres." });
     if (descripcion.length < 10) return send(res, 400, { error: "Cuéntanos un poco más (mínimo 10 caracteres)." });
     if (!/^[a-f0-9]{64}$/i.test(accessKey)) return send(res, 400, { error: "No se pudo crear el código privado de consulta." });
