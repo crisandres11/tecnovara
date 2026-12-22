@@ -32,7 +32,9 @@ function getDatabase() {
 }
 
 function clean(value, max) {
-  return typeof value === "string" ? value.trim().replace(/\r\n?/g, "\n").slice(0, max) : "";
+  return typeof value === "string" ? value.trim().replace(/\r
+?/g, "
+").slice(0, max) : "";
 }
 
 function clientIp(req) {
@@ -111,10 +113,12 @@ module.exports = async function handler(req, res) {
     const usuario_reportado = clean(body.usuario_reportado, 20).toLowerCase();
     const asunto = clean(body.asunto, 90);
     const descripcion = clean(body.descripcion, 1500);
-    const pagina = clean(body.pagina, 180);\n    const room_id = clean(body.room_id, 36);
+    const pagina = clean(body.pagina, 180);
+    const room_id = clean(body.room_id, 36);
     const accessKey = clean(body.accessKey, 64);
     if (!["reporte", "recomendacion", "usuario"].includes(tipo)) return send(res, 400, { error: "Selecciona un tipo de mensaje válido." });
-    if (tipo === "usuario" && !/^[a-z0-9_]{3,20}$/.test(usuario_reportado)) return send(res, 400, { error: "Selecciona un usuario válido." });\n    if (room_id && !/^[0-9a-f-]{36}$/i.test(room_id)) return send(res, 400, { error: "La sala del reporte no es válida." });
+    if (tipo === "usuario" && !/^[a-z0-9_]{3,20}$/.test(usuario_reportado)) return send(res, 400, { error: "Selecciona un usuario válido." });
+    if (room_id && !/^[0-9a-f-]{36}$/i.test(room_id)) return send(res, 400, { error: "La sala del reporte no es válida." });
     if (tipo !== "usuario" && usuario_reportado) return send(res, 400, { error: "El destinatario del reporte no es válido." });
     if (asunto.length < 3) return send(res, 400, { error: "El asunto debe tener al menos 3 caracteres." });
     if (descripcion.length < 10) return send(res, 400, { error: "Cuéntanos un poco más (mínimo 10 caracteres)." });
@@ -135,7 +139,8 @@ module.exports = async function handler(req, res) {
     const id = randomUUID();
     await db.ref("reportes/pendientes").child(id).set({
       tipo, asunto, descripcion, pagina,
-      ...(tipo === "usuario" ? { usuario_reportado } : {}),\n      ...(room_id ? { room_id } : {}),
+      ...(tipo === "usuario" ? { usuario_reportado } : {}),
+      ...(room_id ? { room_id } : {}),
       access_hash: createHash("sha256").update(accessKey).digest("hex"),
       estado: "pendiente",
       fecha_envio: new Date().toISOString()
