@@ -16,7 +16,8 @@ module.exports=async function(req,res){
   const root=db().ref("perfiles_publicos");
   if(req.method==="GET"){
    const action=String(req.query.action||"");
-   if(action==="search"){const q=String(req.query.q||"").toLowerCase().replace(/^@/,"").slice(0,20);if(q.length<3)return send(res,200,{users:[]});const s=await root.orderByChild("username").startAt(q).endAt(q+"\uf8ff").limitToFirst(15).get();return send(res,200,{users:Object.values(s.val()||{}).map(publicProfile)})}
+   if(action==="directory"){const s=await root.orderByKey().limitToFirst(100).get();return send(res,200,{users:Object.values(s.val()||{}).map(publicProfile)})}
+   if(action==="search"){const q=String(req.query.q||"").toLowerCase().replace(/^@/,"").slice(0,20);if(q.length<3)return send(res,200,{users:[]});const s=await root.orderByKey().startAt(q).endAt(q+"\uf8ff").limitToFirst(25).get();return send(res,200,{users:Object.values(s.val()||{}).map(publicProfile)})}
    if(action==="profile"){const u=String(req.query.username||"").toLowerCase();if(!username(u))return send(res,400,{error:"Usuario no válido."});const s=await root.child(u).get();return s.exists()?send(res,200,{profile:publicProfile(s.val())}):send(res,404,{error:"No encontramos ese perfil."})}
    if(action==="friends"){const u=String(req.query.username||"").toLowerCase();if(!username(u))return send(res,400,{error:"Usuario no válido."});const own=await root.child(u).get();if(!own.exists()||!owns(own.val(),req.query.ownerKey))return send(res,403,{error:"No se pudo verificar la propiedad del perfil."});const s=await db().ref("amistades/"+u).get();return send(res,200,{friends:Object.values(s.val()||{}).filter(x=>x&&x.status==="accepted").map(x=>x.username),incoming:Object.values(s.val()||{}).filter(x=>x&&x.status==="pending"&&x.direction==="incoming").map(x=>x.username)})}
    return send(res,400,{error:"Acción no válida."});
