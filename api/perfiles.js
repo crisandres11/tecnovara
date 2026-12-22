@@ -28,7 +28,7 @@ module.exports=async function(req,res){
   }
   if(action==="request"||action==="respond"){
    const to=String(b.to||"").toLowerCase();if(!username(from)||!username(to)||from===to)return send(res,400,{error:"Solicitud no válida."});
-   const [a,z]=await Promise.all([root.child(from).get(),root.child(to).get()]);if(!a.exists()||!z.exists())return send(res,404,{error:"Uno de los perfiles no existe."});if(!owns(a.val(),b.ownerKey))return send(res,403,{error:"No se pudo verificar la propiedad del perfil."});if(action==="respond"&&!owns(z.val(),b.ownerKey))return send(res,403,{error:"La solicitud debe responderse desde el perfil destinatario."});
+   const [a,z]=await Promise.all([root.child(from).get(),root.child(to).get()]);if(!a.exists()||!z.exists())return send(res,404,{error:"Uno de los perfiles no existe."});if(!owns(a.val(),b.ownerKey))return send(res,403,{error:"No se pudo verificar la propiedad del perfil."});
    const ref=db().ref("amistades");
    if(action==="request"){const existing=await ref.child(to+"/"+from).get();if(existing.exists())return send(res,409,{error:"Ya existe una solicitud o amistad."});await ref.child(to+"/"+from).set({username:from,status:"pending",direction:"incoming",createdAt:new Date().toISOString()});await ref.child(from+"/"+to).set({username:to,status:"pending",direction:"outgoing",createdAt:new Date().toISOString()});return send(res,200,{ok:true})}
    const accept=b.accept===true;const incoming=await ref.child(from+"/"+to).get();if(!incoming.exists()||incoming.val().status!=="pending"||incoming.val().direction!=="incoming")return send(res,404,{error:"No hay solicitud pendiente."});
