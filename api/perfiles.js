@@ -1,10 +1,12 @@
 "use strict";
-const admin=require("firebase-admin");\nconst {createHash}=require("node:crypto");
-const {timingSafeEqual}=require("node:crypto");
+const admin=require("firebase-admin");
+const {createHash}=require("node:crypto");
 const DB=process.env.FIREBASE_DATABASE_URL, SA=process.env.FIREBASE_SERVICE_ACCOUNT_JSON, ORIGIN="https://tecnovara.vercel.app";
 function db(){if(!DB||!SA)throw Error("Firebase no configurado");let c;try{c=JSON.parse(SA)}catch{throw Error("Credenciales Firebase inválidas")}const a=admin.apps.length?admin.app():admin.initializeApp({credential:admin.credential.cert(c),databaseURL:DB});return admin.database(a)}
 function send(res,s,v){res.status(s).setHeader("Content-Type","application/json; charset=utf-8");res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");return res.send(JSON.stringify(v))}
-function username(v){return typeof v==="string"&&/^[a-z0-9_]{3,20}$/.test(v)}\nfunction ownerHash(v){return typeof v==="string"&&v.length>=32&&v.length<=128?createHash("sha256").update(v).digest("hex"):""}\nfunction owns(p,k){const h=ownerHash(k);return Boolean(h&&p&&p.ownerHash&&h===p.ownerHash)}
+function username(v){return typeof v==="string"&&/^[a-z0-9_]{3,20}$/.test(v)}
+function ownerHash(v){return typeof v==="string"&&v.length>=32&&v.length<=128?createHash("sha256").update(v).digest("hex"):""}
+function owns(p,k){const h=ownerHash(k);return Boolean(h&&p&&p.ownerHash&&h===p.ownerHash)}
 module.exports=async function(req,res){
  const o=req.headers.origin;if(o&&o!==ORIGIN)return send(res,403,{error:"Origen no autorizado."});
  if(o===ORIGIN){res.setHeader("Access-Control-Allow-Origin",ORIGIN);res.setHeader("Vary","Origin")}
