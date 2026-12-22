@@ -125,6 +125,10 @@ module.exports = async function handler(req, res) {
     }
 
     const db = getDatabase();
+    if (tipo === "usuario") {
+      const target = await db.ref("perfiles_publicos").child(usuario_reportado).get();
+      if (!target.exists()) return send(res, 404, { error: "No encontramos el perfil que quieres reportar." });
+    }
     if (room_id) {
       if (tipo !== "usuario") return send(res, 400, { error: "Solo los reportes de usuarios pueden incluir una sala." });
       const roomSnap = await db.ref("estudios").child(room_id).get();
