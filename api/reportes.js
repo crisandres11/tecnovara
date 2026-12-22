@@ -145,7 +145,7 @@ module.exports = async function handler(req, res) {
       estado: "pendiente",
       fecha_envio: new Date().toISOString()
     });
-    return send(res, 201, { ok: true, mensaje: "¡Gracias por ayudarnos a mejorar TECNOVARA!" });
+    return send(res, 201, { ok: true, mensaje: "¡Gracias por ayudarnos a mejorar TECNOVARA!", accessKey });
   } catch (error) {
     console.error("[TECNOVARA reportes API]", error && error.message ? error.message : "Unknown error");
     return send(res, 500, { error: "No se pudo enviar el mensaje. Inténtalo nuevamente." });
