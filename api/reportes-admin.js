@@ -75,7 +75,8 @@ module.exports = async function handler(req, res) {
           typeof item.asunto === "string" && typeof item.descripcion === "string" &&
           ["pendiente", "revision", "resuelto"].includes(item.estado || "pendiente"))
         .map(([id, item]) => ({
-          id, tipo: item.tipo, asunto: item.asunto,\n          usuario_reportado: typeof item.usuario_reportado === "string" ? item.usuario_reportado : "",
+          id, tipo: item.tipo, asunto: item.asunto,
+          usuario_reportado: typeof item.usuario_reportado === "string" ? item.usuario_reportado : "",
           descripcion: item.descripcion,
           pagina: typeof item.pagina === "string" ? item.pagina : "",
           estado: item.estado || "pendiente",
