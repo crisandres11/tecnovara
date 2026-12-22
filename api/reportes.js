@@ -32,11 +32,8 @@ function getDatabase() {
 }
 
 function clean(value, max) {
-  return typeof value === "string" ? value.trim().replace(/\r
-?/g, "
-").slice(0, max) : "";
+  return typeof value === "string" ? value.trim().replace(/\\r\\n?/g, "\\n").slice(0, max) : "";
 }
-
 function clientIp(req) {
   const real = req.headers["x-real-ip"];
   if (typeof real === "string" && isIP(real.trim())) return real.trim();
@@ -106,7 +103,7 @@ module.exports = async function handler(req, res) {
     const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
     if (Buffer.byteLength(JSON.stringify(body), "utf8") > 4096) return send(res, 413, { error: "El envío es demasiado grande." });
     if (typeof body.website === "string" && body.website.trim()) {
-      return send(res, 201, { ok: true, mensaje: "¡Gracias por ayudarnos a mejorar TECNOVARA!", accessKey });
+      return send(res, 201, { ok: true, mensaje: "¡Gracias por ayudarnos a mejorar TECNOVARA!" });
     }
 
     const tipo = clean(body.tipo, 20);
