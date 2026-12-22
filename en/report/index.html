@@ -59,11 +59,12 @@
     event.preventDefault();status.textContent="";status.classList.remove("error");
     if(!form.reportValidity())return;
     button.disabled=true;button.textContent="Enviando…";
-    const data=Object.fromEntries(new FormData(form).entries());
+    const data=Object.fromEntries(new FormData(form).entries());const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);const accessKey=Array.from(bytes).map(value=>value.toString(16).padStart(2,"0")).join("");data.accessKey=accessKey;
     try{
       const response=await fetch("/api/reportes",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),cache:"no-store"});
       const result=await response.json().catch(()=>({}));
       if(!response.ok)throw new Error(result.error||"The message could not be sent.");
+      const finalKey=result.accessKey||accessKey;document.getElementById("access-code").textContent=finalKey;document.getElementById("tracking-link").href="/consultar-reporte/?codigo="+encodeURIComponent(finalKey);try{let saved=JSON.parse(localStorage.getItem("tecnovara-reportes-claves")||"[]");if(!Array.isArray(saved))saved=[];saved.unshift(finalKey);localStorage.setItem("tecnovara-reportes-claves",JSON.stringify([...new Set(saved)].slice(0,30)));}catch(e){}
       document.getElementById("form-card").hidden=true;document.getElementById("success").hidden=false;
     }catch(error){status.textContent=error.message||"Something went wrong. Please try again.";status.classList.add("error");}
     finally{button.disabled=false;button.textContent="Send anonymous message";}
