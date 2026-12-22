@@ -2,7 +2,7 @@ const V = "tecnovara-v36";
 const PRE = [
   /* ---------- Spanish ---------- */
   "/adultosmayores/cursos/", "/adultosmayores/gmail/", "/adultosmayores/google-meet/", "/adultosmayores/google-docs/", "/adultosmayores/google-docs/logrado/",
-  "/", "/perfil/", "/en/profile/", "/cursos/", "/contacto/", "/reportar/", "/estudio/", "/consultar-reporte/", "/noticias/", "/noticias/tecnovara1",
+  "/", "/perfil/", "/en/profile/", "/cursos/", "/contacto/", "/reportar/", "/estudio/", "/en/study/", "/consultar-reporte/", "/noticias/", "/noticias/tecnovara1",
   "/clase/", "/prueba/", "/pase/", "/historia/",
 
   "/cursodepaginaweb/",
@@ -68,7 +68,7 @@ const PRE = [
   "/notificaciones/actividad.js",
   "/assets/Engranaje.png", "/assets/AddFriend.png", "/assets/Inshig.png",
   "/perfil/perfil.css", "/perfil/perfil.js", "/en/profile/profile.js",
-  "/estudio/estudio.css", "/estudio/estudio.js", "/consultar-reporte/style.css", "/consultar-reporte/app.js",
+  "/estudio/estudio.css", "/estudio/estudio.js", "/en/study/study.js", "/consultar-reporte/style.css", "/consultar-reporte/app.js",
   "/tecnotin.css", "/tecnotin.js", "/aprendizaje/", "/aprendizaje/quiz/", "/en/learning/", "/en/learning/quiz/", "/assets/Tecnotin.png",
   "/assets/Star.png", "/assets/StarNoColor.png",
   "/assets/icon-192.png", "/assets/icon-512.png",
