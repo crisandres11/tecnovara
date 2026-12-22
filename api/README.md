@@ -101,3 +101,16 @@ Vercel Schedules ejecuta la ruta cada 15 minutos. En Hobby, la documentación in
 - `GET/POST /api/verificacion-admin`: administración de insignias. Requiere `VERIFICACION_TOKEN` exactamente de 32 caracteres en Vercel.
 - Panel: `/admin-verificacion/`. La administración permite otorgar o retirar la insignia `/assets/Inshig.png`.
 - Configurar `VERIFICACION_TOKEN` como Environment Variable tipo Secret en Vercel para Production (y Preview si se utilizará allí), con exactamente 32 caracteres; luego hacer un nuevo deploy.
+
+
+## Estudio entre amigos
+- `GET /api/estudio?action=list&username=usuario&ownerKey=...`: lista salas donde el perfil participa o tiene invitación pendiente.
+- `POST /api/estudio` con `action=create`: crea una sala e invita hasta 8 amistades aceptadas.
+- `POST /api/estudio` con `action=accept`: acepta una invitación pendiente.
+- `GET /api/estudio?action=room|messages`: consulta los datos y los últimos 80 mensajes de una sala, solo para integrantes aceptados.
+- `POST /api/estudio` con `action=message`, `sync`, `leave`: envía mensajes, cambia el curso compartido (solo anfitrión) o sale/cierra la sala.
+- Las salas y mensajes se guardan en `estudios/{id}` y `estudios_mensajes/{id}` mediante Firebase Admin SDK.
+- Cada operación comprueba la propiedad del perfil; el servidor verifica la amistad aceptada al invitar y la pertenencia a la sala para leer o escribir.
+- Los mensajes se limitan a 600 caracteres y 30 por minuto por usuario. El cliente actualiza el chat consultando la API cada 3,5 segundos; no usa WebSocket.
+- La dirección del curso compartido debe ser una ruta relativa del propio sitio. La primera versión sincroniza el enlace del curso, no el desplazamiento ni el avance exacto de cada participante.
+- Los reportes de usuarios se envían a `POST /api/reportes` con `tipo: usuario` y `usuario_reportado`. Se administran desde `/admin-reportes/` usando el mismo `REPORTES_TOKEN` existente.
