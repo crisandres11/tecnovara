@@ -32,9 +32,8 @@ function getDatabase() {
 }
 
 function clean(value, max) {
-  return typeof value === "string" ? value.trim().replace(/\r\n?/g, "\n").slice(0, max) : "";
+  return typeof value === "string" ? value.trim().replace(/\\r\\n?/g, "\\n").slice(0, max) : "";
 }
-
 function clientIp(req) {
   const real = req.headers["x-real-ip"];
   if (typeof real === "string" && isIP(real.trim())) return real.trim();
@@ -86,7 +85,7 @@ module.exports = async function handler(req, res) {
       const hash = createHash("sha256").update(accessKey).digest("hex");
       const snapshot = await db.ref("reportes/pendientes").get();
       const items = Object.entries(snapshot.val() || {}).filter(([id, item]) => item && item.access_hash === hash)
-        .map(([id, item]) => ({ id, tipo: item.tipo, asunto: item.asunto, descripcion: item.descripcion, pagina: item.pagina || "", estado: item.estado || "pendiente", fecha_envio: item.fecha_envio || "", fecha_actualizacion: item.fecha_actualizacion || "", respuesta: item.respuesta || "", fecha_respuesta: item.fecha_respuesta || "" }));
+        .map(([id, item]) => ({ id, tipo: item.tipo, asunto: item.asunto, descripcion: item.descripcion, pagina: item.pagina || "", usuario_reportado: item.usuario_reportado || "", room_id: item.room_id || "", estado: item.estado || "pendiente", fecha_envio: item.fecha_envio || "", fecha_actualizacion: item.fecha_actualizacion || "", respuesta: item.respuesta || "", fecha_respuesta: item.fecha_respuesta || "" }));
       return send(res, 200, { reportes: items });
     } catch (error) {
       console.error("[TECNOVARA reportes lookup]", error && error.message ? error.message : "Unknown error");
@@ -112,9 +111,11 @@ module.exports = async function handler(req, res) {
     const asunto = clean(body.asunto, 90);
     const descripcion = clean(body.descripcion, 1500);
     const pagina = clean(body.pagina, 180);
+    const room_id = clean(body.room_id, 36);
     const accessKey = clean(body.accessKey, 64);
     if (!["reporte", "recomendacion", "usuario"].includes(tipo)) return send(res, 400, { error: "Selecciona un tipo de mensaje válido." });
     if (tipo === "usuario" && !/^[a-z0-9_]{3,20}$/.test(usuario_reportado)) return send(res, 400, { error: "Selecciona un usuario válido." });
+    if (room_id && !/^[0-9a-f-]{36}$/i.test(room_id)) return send(res, 400, { error: "La sala del reporte no es válida." });
     if (tipo !== "usuario" && usuario_reportado) return send(res, 400, { error: "El destinatario del reporte no es válido." });
     if (asunto.length < 3) return send(res, 400, { error: "El asunto debe tener al menos 3 caracteres." });
     if (descripcion.length < 10) return send(res, 400, { error: "Cuéntanos un poco más (mínimo 10 caracteres)." });
@@ -124,6 +125,16 @@ module.exports = async function handler(req, res) {
     }
 
     const db = getDatabase();
+    if (tipo === "usuario") {
+      const target = await db.ref("perfiles_publicos").child(usuario_reportado).get();
+      if (!target.exists()) return send(res, 404, { error: "No encontramos el perfil que quieres reportar." });
+    }
+    if (room_id) {
+      if (tipo !== "usuario") return send(res, 400, { error: "Solo los reportes de usuarios pueden incluir una sala." });
+      const roomSnap = await db.ref("estudios").child(room_id).get();
+      const room = roomSnap.val();
+      if (!room || !room.members || !room.members[usuario_reportado]) return send(res, 400, { error: "La persona reportada no pertenece a esa sala." });
+    }
     let isLimited;
     try { isLimited = await limited(db, req); }
     catch (error) {
@@ -136,11 +147,12 @@ module.exports = async function handler(req, res) {
     await db.ref("reportes/pendientes").child(id).set({
       tipo, asunto, descripcion, pagina,
       ...(tipo === "usuario" ? { usuario_reportado } : {}),
+      ...(room_id ? { room_id } : {}),
       access_hash: createHash("sha256").update(accessKey).digest("hex"),
       estado: "pendiente",
       fecha_envio: new Date().toISOString()
     });
-    return send(res, 201, { ok: true, mensaje: "¡Gracias por ayudarnos a mejorar TECNOVARA!" });
+    return send(res, 201, { ok: true, mensaje: "¡Gracias por ayudarnos a mejorar TECNOVARA!", accessKey });
   } catch (error) {
     console.error("[TECNOVARA reportes API]", error && error.message ? error.message : "Unknown error");
     return send(res, 500, { error: "No se pudo enviar el mensaje. Inténtalo nuevamente." });

@@ -47,7 +47,7 @@
       <button id="send-button" type="submit">Send anonymous message</button>
     </form>
   </section>
-  <section class="success" id="success" hidden><h2>Thank you!</h2><p>Your message was received successfully and will be reviewed by the TECNOVARA team.</p><p style="margin-top:16px"><a href="/en/">Back to home</a></p></section>
+  <section class="success" id="success" hidden><h2>Thank you!</h2><p>Your message was received. Save this private code to check its status and any reply:</p><p><strong id="access-code" style="display:block;overflow-wrap:anywhere;margin:12px 0;padding:12px;background:var(--soft);border-radius:10px"></strong></p><p><a id="tracking-link" href="/consultar-reporte/">Check report status</a> · <a href="/en/">Back to home</a></p></section>
 </main>
 <footer>TECNOVARA · Free and independent digital learning</footer>
 <script>
@@ -59,11 +59,12 @@
     event.preventDefault();status.textContent="";status.classList.remove("error");
     if(!form.reportValidity())return;
     button.disabled=true;button.textContent="Enviando…";
-    const data=Object.fromEntries(new FormData(form).entries());
+    const data=Object.fromEntries(new FormData(form).entries());const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);const accessKey=Array.from(bytes).map(value=>value.toString(16).padStart(2,"0")).join("");data.accessKey=accessKey;
     try{
       const response=await fetch("/api/reportes",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),cache:"no-store"});
       const result=await response.json().catch(()=>({}));
       if(!response.ok)throw new Error(result.error||"The message could not be sent.");
+      const finalKey=result.accessKey||accessKey;document.getElementById("access-code").textContent=finalKey;document.getElementById("tracking-link").href="/consultar-reporte/?codigo="+encodeURIComponent(finalKey);try{let saved=JSON.parse(localStorage.getItem("tecnovara-reportes-claves")||"[]");if(!Array.isArray(saved))saved=[];saved.unshift(finalKey);localStorage.setItem("tecnovara-reportes-claves",JSON.stringify([...new Set(saved)].slice(0,30)));}catch(e){}
       document.getElementById("form-card").hidden=true;document.getElementById("success").hidden=false;
     }catch(error){status.textContent=error.message||"Something went wrong. Please try again.";status.classList.add("error");}
     finally{button.disabled=false;button.textContent="Send anonymous message";}

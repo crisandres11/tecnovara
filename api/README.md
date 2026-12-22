@@ -114,3 +114,12 @@ Vercel Schedules ejecuta la ruta cada 15 minutos. En Hobby, la documentación in
 - Los mensajes se limitan a 600 caracteres y 30 por minuto por usuario. El cliente actualiza el chat consultando la API cada 3,5 segundos; no usa WebSocket.
 - La dirección del curso compartido debe ser una ruta relativa del propio sitio. La primera versión sincroniza el enlace del curso, no el desplazamiento ni el avance exacto de cada participante.
 - Los reportes de usuarios se envían a `POST /api/reportes` con `tipo: usuario` y `usuario_reportado`. Se administran desde `/admin-reportes/` usando el mismo `REPORTES_TOKEN` existente.
+
+
+## Reportes de usuarios y moderación
+- `POST /api/reportes` acepta `tipo: usuario`, `usuario_reportado` y opcionalmente `room_id`; valida que la persona reportada pertenezca a la sala indicada.
+- La respuesta de envío incluye `accessKey`, un código privado de 64 caracteres. `GET /api/reportes?accessKey=...` consulta el estado; `/consultar-reporte/` ofrece la interfaz para hacerlo.
+- El panel `/admin-reportes/` usa `REPORTES_TOKEN` y permite suspender un perfil, levantar la suspensión y expulsar a un usuario de la sala asociada al reporte.
+- Las suspensiones se guardan en `perfiles_publicos/{username}/moderation` y se aplican en las APIs sociales y de salas; los perfiles suspendidos no aparecen en el directorio.
+- Los mensajes de la sala asociada se pueden consultar desde el panel mediante `GET /api/reportes-admin?action=messages&roomId=...` (hasta los últimos 200 mensajes). Solo responde tras validar `REPORTES_TOKEN`.
+- Las acciones administrativas se registran en `moderation_history` con acción, usuario, sala, reporte y fecha.
