@@ -25,8 +25,8 @@ module.exports=async function(req,res){
   if(action==="register"){
    if(!username(from)||typeof b.name!=="string"||b.name.trim().length<2||b.name.trim().length>40)return send(res,400,{error:"Perfil no válido."});
    const key=ownerHash(b.ownerKey);if(!key)return send(res,400,{error:"Clave de perfil no válida."});const stats=b.stats&&typeof b.stats==="object"?b.stats:{},profile={username:from,name:b.name.trim(),xp:Math.max(0,Math.min(10000000,Number(stats.xp)||0)),completed:Math.max(0,Math.min(10000,Number(stats.completed)||0)),perfectWeeks:Math.max(0,Math.min(10000,Number(stats.perfectWeeks)||0)),streak:Math.max(0,Math.min(10000,Number(stats.streak)||0)),updatedAt:new Date().toISOString()};
-   const ref=root.child(from),old=await ref.get();if(old.exists()&&old.val().name&&old.val().name!==profile.name){} 
-   const verified=old.exists()&&old.val().verified===true;profile.verified=verified;await ref.update(profile);return send(res,200,{ok:true,profile:publicProfile(profile)});
+   const ref=root.child(from),old=await ref.get();if(old.exists()&&!owns(old.val(),b.ownerKey))return send(res,409,{error:"Ese nombre de usuario ya está ocupado."});
+   const verified=old.exists()&&old.val().verified===true;profile.verified=verified;profile.ownerHash=key;await ref.set(profile);return send(res,200,{ok:true,profile:publicProfile(profile)});
   }
   if(action==="request"||action==="respond"){
    const to=String(b.to||"").toLowerCase();if(!username(from)||!username(to)||from===to)return send(res,400,{error:"Solicitud no válida."});
