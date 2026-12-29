@@ -1,431 +1,275 @@
-\<!doctype html> \<html lang="es"> \<head> \<meta charset="utf-8">\<meta name="viewport" content="width=device-width,initial-scale=1"> \<title>Mi aprendizaje | TECNOVARA\</title> \<meta name="description" content="Consulta tu racha, experiencia y progreso de aprendizaje en TECNOVARA."> \<link rel="canonical" href="https://tecnovara.vercel.app/aprendizaje/"> \<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap"> \<link rel="stylesheet" href="/tecnotin.css"> \<style> :root{--bg:#f4f6fb;--surf:#fff;--ink:#14213d;--mut:#53617d;--line:#d9dfec;--acc:#2f5bff;--gold:#ffc93c;--soft:#edf2ff;color-scheme:light} @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1730;--surf:#18223f;--ink:#eef1fa;--mut:#a9b4d0;--line:#2c3860;--acc:#8ca4ff;--gold:#ffd76a;--soft:#202e55;color-scheme:dark}} :root[data-theme=dark]{--bg:#0f1730;--surf:#18223f;--ink:#eef1fa;--mut:#a9b4d0;--line:#2c3860;--acc:#8ca4ff;--gold:#ffd76a;--soft:#202e55;color-scheme:dark} *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}.shell{max-width:1080px;margin:auto;padding:24px 22px 64px}.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:30px}.brand{font:700 21px "Bricolage Grotesque";color:var(--ink);text-decoration:none}.brand b{color:var(--acc)}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.nav a{font-weight:700;text-decoration:none;color:var(--acc)}.hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;padding:clamp(24px,5vw,42px);border-radius:26px;background:linear-gradient(120deg,#213d9c,#4268e8 62%,#7692ff);color:white;box-shadow:0 16px 42px #233b842b;margin-bottom:22px}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff38;border-radius:50%;right:-70px;top:-115px;box-shadow:0 0 0 28px #ffffff0c,0 0 0 58px #ffffff0a}.hero img{width:112px;height:112px;object-fit:contain;z-index:1;filter:drop-shadow(0 7px 10px #14213d55)}.hero-copy{z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;font-weight:700;opacity:.8;margin:0 0 7px}.hero h1{font:700 clamp(2rem,5vw,3.25rem)/1.05 "Bricolage Grotesque";margin:0 0 9px}.hero p:last-child{margin:0;max-width:55ch;color:#eef2ff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}.stat{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:19px;display:flex;align-items:center;gap:14px;min-width:0}.stat-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--soft);font-size:24px;flex:none}.stat small{display:block;color:var(--mut);font-weight:700}.stat strong{display:block;font:700 clamp(1.55rem,3vw,2.1rem)/1.1 "Bricolage Grotesque";margin-top:3px}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{background:var(--surf);border:1px solid var(--line);border-radius:19px;padding:22px;min-width:0}.panel h2{font:700 1.22rem "Bricolage Grotesque";margin:0 0 6px}.sub{color:var(--mut);margin:0;font-size:.96rem}.streak-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.pill{background:#fff1c9;color:#704900;border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:700;white-space:nowrap}.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:22px 0 13px}.day{min-width:0;text-align:center;color:var(--mut);font-size:.78rem;font-weight:700}.day i{font-style:normal;display:grid;place-items:center;height:43px;margin-bottom:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.day.done i{background:#d1fae5;border-color:#22c55e;color:#166534;font-weight:900}.day.today i{outline:2px solid var(--acc);outline-offset:2px}.meter{height:11px;border-radius:20px;background:var(--bg);overflow:hidden;margin:14px 0 8px}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),#829bff);border-radius:inherit;transition:width .35s}.xp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.xp-head strong{font:700 1.65rem "Bricolage Grotesque"}.level{font-size:.85rem;color:var(--mut);font-weight:700}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.mini{padding:15px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}.mini small{display:block;color:var(--mut);font-weight:700}.mini strong{display:block;font:700 1.5rem "Bricolage Grotesque";margin-top:4px}.quiz{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--soft);border-color:#cbd7ff}.quiz-copy{max-width:60ch}.quiz h2{font-size:1.35rem}.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:white!important;text-decoration:none;border-radius:11px;padding:12px 18px;font-weight:700;white-space:nowrap}.empty{color:var(--mut);padding:12px 0}.reports-panel{grid-column:1/-1}.report-lookup{display:flex;gap:10px;margin-top:16px}.report-lookup input{min-width:0;flex:1;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}.report-help{margin-top:9px}.my-reports{display:grid;gap:10px;margin-top:12px}.my-report{padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}.my-report h3{margin:5px 0;font:700 1.05rem "Bricolage Grotesque"}.my-report p{margin:6px 0;white-space:pre-wrap}.report-status{display:inline-block;padding:4px 9px;border-radius:999px;font-size:.82rem;font-weight:800;background:#e5e7eb;color:#374151}.report-status.revision{background:#fef3c7;color:#92400e}.report-status.resuelto{background:#d1fae5;color:#166534}.report-answer{margin-top:12px;padding:12px;border-left:4px solid var(--acc);border-radius:8px;background:var(--soft)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:520px){.report-lookup{flex-direction:column}.report-lookup .cta{width:100%}}.foot{text-align:center;color:var(--mut);font-size:.85rem;margin:24px 0 0} @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.quiz{grid-column:auto}}@media(max-width:480px){.shell{padding:16px 14px 45px}.hero{gap:12px;padding:22px 18px;border-radius:20px}.hero img{width:76px;height:76px}.stats{gap:9px}.stat{padding:13px;gap:9px}.stat-icon{width:38px;height:38px;font-size:20px}.stat strong{font-size:1.55rem}.panel{padding:18px}.quiz{display:block}.quiz .cta{margin-top:15px;width:100%}.week{gap:4px}.day i{height:38px;border-radius:9px}} 
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eaf0ff">
+  <title>Mi aprendizaje | TECNOVARA</title>
+  <meta name="description" content="Consulta tu racha, experiencia y progreso de aprendizaje en TECNOVARA.">
+  <link rel="canonical" href="https://tecnovara.vercel.app/aprendizaje/">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/tecnotin.css">
+  <style>
+    :root{color-scheme:light;--bg:#eaf0ff;--ink:#17213d;--muted:#64708c;--line:rgba(255,255,255,.72);--accent:#4267e8;--accent2:#819aff;--glass:rgba(255,255,255,.48);--glass-strong:rgba(255,255,255,.68);--shadow:0 24px 70px rgba(47,69,130,.13),inset 0 1px 0 rgba(255,255,255,.9);--radius:26px}
+    :root[data-theme=dark]{color-scheme:dark;--bg:#10182e;--ink:#f2f5ff;--muted:#b2bdd8;--line:rgba(205,220,255,.16);--accent:#91a8ff;--accent2:#b0c0ff;--glass:rgba(29,42,75,.58);--glass-strong:rgba(36,52,91,.72);--shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;background:radial-gradient(900px 600px at 4% -8%,rgba(119,151,255,.36),transparent 65%),radial-gradient(800px 520px at 100% 6%,rgba(255,205,126,.28),transparent 62%),radial-gradient(850px 650px at 80% 100%,rgba(110,205,190,.23),transparent 66%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+    body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.42),transparent) 15% 20%/44vmax 44vmax no-repeat,radial-gradient(closest-side,rgba(255,255,255,.26),transparent) 82% 72%/40vmax 40vmax no-repeat;filter:blur(18px);animation:ambient 26s ease-in-out infinite alternate}
+    @keyframes ambient{to{transform:translate3d(2%,3%,0) scale(1.08)}}
+    @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes float{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+    @keyframes shine{to{background-position:-220% 0}}
+    .shell{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:22px 0 60px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;animation:rise .55s both}
+    .brand{font:800 1.28rem Manrope,sans-serif;letter-spacing:-.06em;text-decoration:none;color:var(--ink)}
+    .brand b{color:var(--accent)}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .nav-link{color:var(--accent);font-weight:700;text-decoration:none;padding:10px 14px;border-radius:999px;transition:background .25s,transform .25s}
+    .nav-link:hover{background:var(--glass);transform:translateY(-2px)}
+    .menu-wrap{position:relative}
+    .menu-trigger{display:flex;align-items:center;gap:10px;padding:9px 15px 9px 10px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:0 9px 28px rgba(38,57,112,.12),inset 0 1px 0 rgba(255,255,255,.9);color:var(--ink);font:700 .92rem "DM Sans",sans-serif;cursor:pointer;transition:transform .25s,box-shadow .25s}
+    .menu-trigger:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(38,57,112,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+    .menu-trigger .dots{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.32));font-size:1.15rem}
+    .menu-panel{position:absolute;z-index:20;top:calc(100% + 12px);right:0;width:min(290px,calc(100vw - 36px));padding:10px;border:1px solid var(--line);border-radius:24px;background:var(--glass-strong);backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%);box-shadow:0 24px 70px rgba(24,39,83,.22),inset 0 1px 0 rgba(255,255,255,.8);opacity:0;visibility:hidden;transform:translateY(-9px) scale(.97);transform-origin:top right;transition:opacity .22s,transform .22s,visibility .22s}
+    .menu-wrap.open .menu-panel{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+    .menu-label{padding:8px 12px 10px;color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .menu-item{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border:0;border-radius:15px;background:transparent;color:var(--ink);font:700 .94rem "DM Sans",sans-serif;text-decoration:none;text-align:left;cursor:pointer;transition:background .2s,transform .2s}
+    .menu-item:hover{background:rgba(255,255,255,.52);transform:translateX(3px)}
+    .menu-item img{width:32px;height:32px;object-fit:contain;border-radius:10px;flex:none}
+    .menu-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(90,125,230,.13);color:var(--accent);font-size:1.15rem;flex:none}
+    .menu-sep{height:1px;margin:7px 8px;background:var(--line)}
+    .menu-item.logout{color:#b42335}
+    .glass{border:1px solid var(--line);background:linear-gradient(145deg,var(--glass-strong),var(--glass));backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);box-shadow:var(--shadow);border-radius:var(--radius);position:relative;overflow:hidden}
+    .glass:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.42),transparent 36%,transparent 70%,rgba(255,255,255,.12));opacity:.55}
+    .hero{display:flex;align-items:center;gap:24px;padding:clamp(24px,5vw,44px);margin-bottom:18px;color:#fff;background:linear-gradient(120deg,rgba(32,58,151,.94),rgba(65,104,229,.87) 58%,rgba(126,153,255,.82));border:1px solid rgba(255,255,255,.48);box-shadow:0 28px 70px rgba(38,67,158,.25),inset 0 1px 0 rgba(255,255,255,.42);animation:rise .65s .05s both}
+    .hero:before{content:"";position:absolute;width:320px;height:320px;right:-90px;top:-155px;border:1px solid rgba(255,255,255,.24);border-radius:50%;box-shadow:0 0 0 30px rgba(255,255,255,.05),0 0 0 65px rgba(255,255,255,.04)}
+    .hero img{width:108px;height:108px;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(8,22,66,.35));animation:float 5s ease-in-out infinite alternate;z-index:1}
+    .hero-copy{position:relative;z-index:1}
+    .eyebrow{margin:0 0 6px;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.78}
+    h1,h2,h3,.brand,.stat-value{font-family:Manrope,"DM Sans",sans-serif}
+    .hero h1{margin:0;font-size:clamp(2rem,5vw,3.15rem);line-height:1.05;letter-spacing:-.055em}
+    .hero p:last-child{max-width:58ch;margin:10px 0 0;color:rgba(255,255,255,.9)}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+    .stat{padding:18px 20px;display:flex;align-items:center;gap:14px;animation:rise .65s both;transition:transform .3s,box-shadow .3s}
+    .stat:nth-child(2){animation-delay:.08s}.stat:nth-child(3){animation-delay:.16s}
+    .stat:hover,.panel:hover{transform:translateY(-3px);box-shadow:0 30px 78px rgba(38,57,112,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+    .stat-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.52);font-size:1.45rem;flex:none;box-shadow:inset 0 1px 0 #fff}
+    .stat small{display:block;color:var(--muted);font-weight:700}
+    .stat-value{display:block;font-size:1.65rem;line-height:1.25;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+    .layout{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+    .panel{padding:23px;min-width:0;animation:rise .6s both;transition:transform .3s,box-shadow .3s}
+    .panel h2{margin:0 0 5px;font-size:1.2rem;letter-spacing:-.035em}
+    .muted{color:var(--muted);margin:0;font-size:.94rem}
+    .streak-head,.xp-head,.done-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(255,202,74,.24);border:1px solid rgba(255,202,74,.42);color:#855b00;font-size:.8rem;font-weight:800;white-space:nowrap}
+    .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:22px 0 14px}
+    .day{text-align:center;color:var(--muted);font-size:.76rem;font-weight:800}
+    .day i{display:grid;place-items:center;height:44px;margin-bottom:6px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.24);font-style:normal;transition:transform .25s,background .25s}
+    .day.done i{background:rgba(49,194,119,.23);border-color:rgba(49,194,119,.48);color:#147345}
+    .day.today i{outline:2px solid var(--accent);outline-offset:2px}
+    .day:hover i{transform:translateY(-3px)}
+    .meter{height:12px;margin:14px 0 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden}
+    .meter span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(100deg,var(--accent),#90a7ff,white,var(--accent));background-size:220% 100%;animation:shine 3.2s linear infinite;transition:width .8s}
+    .level-note{font-size:.84rem;color:var(--muted)}
+    .mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+    .mini{padding:14px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.24);transition:transform .25s}
+    .mini:hover{transform:translateY(-2px)}
+    .mini small{display:block;color:var(--muted);font-weight:700}
+    .mini strong{display:block;margin-top:3px;font:800 1.35rem Manrope,sans-serif;font-variant-numeric:tabular-nums}
+    .quiz{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(125deg,rgba(115,145,255,.16),rgba(255,255,255,.3))}
+    .quiz-copy{max-width:60ch}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border:1px solid rgba(255,255,255,.48);border-radius:14px;background:linear-gradient(145deg,#5478f3,#355bd5);box-shadow:0 12px 26px rgba(54,87,204,.25),inset 0 1px 0 rgba(255,255,255,.4);color:white;text-decoration:none;font-weight:800;white-space:nowrap;cursor:pointer;transition:transform .22s,filter .22s,box-shadow .22s}
+    .button:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 17px 34px rgba(54,87,204,.32)}
+    .button:active{transform:scale(.98)}
+    .done-panel,.reports-panel{grid-column:1/-1}
+    .done-count{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.28);font-weight:800;white-space:nowrap}
+    .done-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px;margin-top:17px}
+    .done-card{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.26);color:var(--ink);text-decoration:none;transition:transform .25s,background .25s,box-shadow .25s}
+    .done-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.52);box-shadow:0 14px 32px rgba(35,53,104,.12)}
+    .tag{align-self:flex-start;padding:4px 9px;border-radius:999px;background:rgba(47,185,111,.17);color:#147345;font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+    .done-card h3{margin:0;font-size:1rem;line-height:1.3}
+    .done-card p{margin:0;color:var(--muted);font-size:.85rem}
+    .meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px;color:var(--muted);font-size:.78rem;font-weight:700}
+    .done-empty{padding:18px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);background:rgba(255,255,255,.18)}
+    .report-lookup{display:flex;gap:10px;margin-top:15px}
+    .report-lookup input{min-width:0;flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.28);color:var(--ink);font:inherit}
+    .report-lookup input:focus{outline:3px solid rgba(66,103,232,.2);border-color:var(--accent)}
+    .my-reports{display:grid;gap:10px;margin-top:12px}
+    .my-report{padding:15px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.24)}
+    .my-report h3{margin:5px 0;font-size:1rem}
+    .my-report p{margin:6px 0;white-space:pre-wrap}
+    .report-status{display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(130,140,160,.18);font-size:.78rem;font-weight:800}
+    .report-status.revision{background:rgba(255,190,55,.2);color:#865b00}
+    .report-status.resuelto{background:rgba(49,194,119,.2);color:#147345}
+    .report-answer{margin-top:10px;padding:12px;border-left:4px solid var(--accent);border-radius:10px;background:rgba(100,130,240,.1)}
+    .foot{text-align:center;margin:24px 0 0;color:var(--muted);font-size:.84rem}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz{grid-column:auto}}
+    @media(max-width:520px){.shell{width:min(100% - 24px,1120px);padding-top:14px}.topbar{align-items:flex-start}.top-actions{gap:4px}.nav-link{font-size:.85rem;padding:9px}.nav-link:first-child{display:none}.menu-trigger{padding:7px 10px}.menu-trigger .menu-word{display:none}.hero{gap:12px;padding:22px 18px;border-radius:22px}.hero img{width:74px;height:74px}.hero h1{font-size:2rem}.stats{gap:9px}.stat{padding:13px;gap:9px}.stat-icon{width:38px;height:38px;font-size:1.15rem}.stat-value{font-size:1.35rem}.panel{padding:18px;border-radius:21px}.week{gap:4px}.day i{height:38px;border-radius:11px}.quiz{display:block}.quiz .button{width:100%;margin-top:14px}.report-lookup{flex-direction:column}.report-lookup .button{width:100%}.done-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+  <script>try{const t=localStorage.getItem("tecnovara-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <a class="brand" href="/">TECNO<b>VARA</b></a>
+    <div class="top-actions">
+      <a class="nav-link" href="/cursos/">Explorar cursos →</a>
+      <a class="nav-link" href="/en/learning/">English</a>
+      <div class="menu-wrap" id="user-menu">
+        <button class="menu-trigger" id="user-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-panel" data-sound-hover>
+          <span class="dots" aria-hidden="true">☰</span><span class="menu-word">Mi menú</span>
+        </button>
+        <nav class="menu-panel" id="user-menu-panel" aria-label="Menú de aprendizaje">
+          <div class="menu-label">Tu espacio</div>
+          <a class="menu-item" href="#resumen"><span class="menu-icon" aria-hidden="true">⌂</span><span>Resumen general</span></a>
+          <a class="menu-item" href="#cursos-hechos"><img src="/assets/GDG.webp" alt=""><span>Cursos hechos</span></a>
+          <a class="menu-item" href="/reportar/"><img src="/assets/MF.png" alt=""><span>Reporte o sugerencia</span></a>
+          <div class="menu-sep"></div>
+          <button class="menu-item logout" id="logout-btn" type="button"><img src="/assets/Exit.png" alt=""><span>Cerrar sesión</span></button>
+        </nav>
+      </div>
+    </div>
+  </header>
 
+  <section class="hero glass interactive-window" id="resumen" data-sound-hover>
+    <img src="/assets/Tecnotin.png" alt="Tecnotín">
+    <div class="hero-copy">
+      <p class="eyebrow">TU ESPACIO DE APRENDIZAJE</p>
+      <h1>¡Sigue avanzando!</h1>
+      <p>Revisa tu progreso, celebra tus logros y continúa aprendiendo a tu propio ritmo.</p>
+    </div>
+  </section>
 
-/* ============================================================
-   TECNOVARA · Mi aprendizaje — capa de estilo v2
-   Vidrio líquido con profundidad real, tipografía SF-like,
-   movimiento sutil y contraste AA en claro y oscuro.
-   ============================================================ */
+  <section class="stats" aria-label="Resumen de progreso">
+    <article class="stat glass interactive-window" data-sound-hover><span class="stat-icon" aria-hidden="true">🔥</span><div><small>Racha actual</small><strong class="stat-value" id="streak">0 días</strong></div></article>
+    <article class="stat glass interactive-window" data-sound-hover><span class="stat-icon" aria-hidden="true">⚡</span><div><small>Experiencia total</small><strong class="stat-value" id="total">0 XP</strong></div></article>
+    <article class="stat glass interactive-window" data-sound-hover><span class="stat-icon" aria-hidden="true">🎓</span><div><small>Cursos completados</small><strong class="stat-value" id="completed">0</strong></div></article>
+  </section>
 
-/* ---------- 1. Variables de vidrio ---------- */
-:root{
-  --glass:rgba(255,255,255,.46);
-  --glass-2:rgba(255,255,255,.20);
-  --glass-brd:rgba(255,255,255,.72);
-  --glass-hi:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.30);
-  --glass-shadow:0 22px 60px -18px rgba(24,40,90,.28),0 2px 8px rgba(24,40,90,.06);
-  --glass-tint:linear-gradient(135deg,rgba(120,170,255,.16),rgba(255,255,255,.04) 46%,rgba(255,190,120,.14));
-  --ease:cubic-bezier(.22,1,.36,1);
-  --ease-soft:cubic-bezier(.4,0,.2,1);
-  --font-display:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;
-  --font-text:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;
-  --ink:#0f1a33;
-  --mut:#4d5b78;
-  --acc:#2f5bff;
-  --acc-2:#6d8cff;
-  --gold:#ffc93c;
-  --radius:22px;
-}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --glass:rgba(32,46,88,.46);
-  --glass-2:rgba(32,46,88,.24);
-  --glass-brd:rgba(180,205,255,.22);
-  --glass-hi:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04);
-  --glass-shadow:0 22px 60px -18px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.30);
-  --glass-tint:linear-gradient(135deg,rgba(90,140,255,.18),rgba(255,255,255,.02) 46%,rgba(255,170,90,.14));
-  --ink:#f2f5ff;
-  --mut:#b6c2e0;
-  --acc:#8ca4ff;
-  --acc-2:#a9bcff;
-}}
-:root[data-theme=dark]{
-  --glass:rgba(32,46,88,.46);
-  --glass-2:rgba(32,46,88,.24);
-  --glass-brd:rgba(180,205,255,.22);
-  --glass-hi:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04);
-  --glass-shadow:0 22px 60px -18px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.30);
-  --glass-tint:linear-gradient(135deg,rgba(90,140,255,.18),rgba(255,255,255,.02) 46%,rgba(255,170,90,.14));
-  --ink:#f2f5ff;
-  --mut:#b6c2e0;
-  --acc:#8ca4ff;
-  --acc-2:#a9bcff;
-}
+  <div class="layout">
+    <section class="panel glass interactive-window" data-sound-hover>
+      <div class="streak-head"><div><h2>Tu semana de aprendizaje</h2><p class="muted" id="streak-note">Cada paso cuenta. ¡Sigue así!</p></div><span class="pill">🔥 <span id="best">0 días</span> mejor racha</span></div>
+      <div class="week" id="week" aria-label="Actividad de la semana"></div>
+      <div class="xp-head"><div><h2>Tu experiencia</h2><p class="muted" id="level">Nivel 1</p></div><strong id="next-level">0 / 100 XP</strong></div>
+      <div class="meter" id="xp-progress" role="progressbar" aria-label="Progreso al siguiente nivel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="xpbar"></span></div>
+      <p class="level-note" id="level-note">100 XP para alcanzar el siguiente nivel.</p>
+      <div class="mini-grid">
+        <div class="mini interactive-window" data-sound-hover><small>XP esta semana</small><strong id="weekly">0 XP</strong></div>
+        <div class="mini interactive-window" data-sound-hover><small>XP semana anterior</small><strong id="last-week">0 XP</strong></div>
+        <div class="mini interactive-window" data-sound-hover><small>Semanas perfectas</small><strong id="perfect">0</strong></div>
+        <div class="mini interactive-window" data-sound-hover><small>Tu mejor racha</small><strong id="best-mini">0 días</strong></div>
+      </div>
+    </section>
 
-/* ---------- 2. Fondo: malla de color viva y lenta ---------- */
-body{
-  background:
-    radial-gradient(900px 560px at 10% -10%,rgba(118,146,255,.44),transparent 62%),
-    radial-gradient(760px 500px at 94% 4%,rgba(255,201,60,.30),transparent 60%),
-    radial-gradient(860px 640px at 80% 98%,rgba(47,91,255,.26),transparent 64%),
-    radial-gradient(720px 540px at 4% 90%,rgba(120,220,200,.24),transparent 62%),
-    var(--bg);
-  background-attachment:fixed;
-  min-height:100vh;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-body::before{
-  content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(closest-side,rgba(255,255,255,.50),transparent) 18% 22%/46vmax 46vmax no-repeat,
-    radial-gradient(closest-side,rgba(255,255,255,.30),transparent) 82% 68%/40vmax 40vmax no-repeat;
-  filter:blur(14px);
-  animation:tv-drift 30s ease-in-out infinite alternate;
-}
-@keyframes tv-drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.07)}}
+    <section class="panel glass interactive-window" data-sound-hover>
+      <h2>Un reto con Tecnotín</h2>
+      <p class="muted" id="quiz-intro">Tu mascota puede preparar un pequeño quiz a partir de tus plataformas favoritas.</p>
+      <div style="display:flex;align-items:center;gap:14px;margin:20px 0 16px">
+        <img src="/assets/Tecnotin.png" alt="" width="74" height="74" style="object-fit:contain;filter:drop-shadow(0 8px 12px rgba(25,42,90,.18))">
+        <p class="muted">Pon a prueba lo que sabes y sigue sumando experiencia.</p>
+      </div>
+      <a class="button" href="/aprendizaje/quiz/" id="quiz-link">Hacer mi quiz <span aria-hidden="true">→</span></a>
+    </section>
 
-/* ---------- 3. Tipografía ---------- */
-body,.shell{font-family:var(--font-text);font-size:17px;line-height:1.58;letter-spacing:-.006em}
-h1,h2,h3,.brand,.stat strong,.mini strong,.xp-head strong,.hero h1{font-family:var(--font-display);letter-spacing:-.028em}
-.hero h1{font-weight:800;line-height:1.02;letter-spacing:-.035em}
-.panel h2{font-weight:700;letter-spacing:-.022em}
-.stat strong,.mini strong{font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.eyebrow{letter-spacing:.16em;font-weight:600;font-size:.72rem;opacity:.72}
-.sub,.foot{letter-spacing:-.004em}
-.nav a{font-weight:600;letter-spacing:-.012em}
-.cta,.report-lookup button{font-weight:600;letter-spacing:-.01em}
+    <section class="panel glass done-panel interactive-window" id="cursos-hechos" data-sound-hover>
+      <div class="done-head"><div><h2>Cursos hechos</h2><p class="muted">Los cursos que ya terminaste y puedes volver a repasar.</p></div><span class="done-count" id="done-count">0 cursos</span></div>
+      <div class="done-grid" id="done-grid"><p class="done-empty">Todavía no has completado ningún curso. <a href="/cursos/">Explorar cursos →</a></p></div>
+    </section>
 
-/* ---------- 4. Piezas de vidrio ---------- */
-.panel,.stat,.mini,.pill,.hero,.report-answer,.my-report,.nav,.week .day,.cta{
-  background-image:var(--glass-tint);
-}
-.panel,.stat{
-  background:
-    linear-gradient(160deg,var(--glass),var(--glass-2));
-  border:1px solid var(--glass-brd);
-  border-radius:var(--radius);
-  box-shadow:var(--glass-shadow),var(--glass-hi);
-  -webkit-backdrop-filter:blur(20px) saturate(165%);
-  backdrop-filter:blur(20px) saturate(165%);
-  position:relative;
-  isolation:isolate;
-}
-.panel::after,.stat::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
-  background:
-    linear-gradient(120deg,rgba(255,255,255,.55),transparent 36%,transparent 64%,rgba(255,255,255,.26));
-  opacity:.50;mix-blend-mode:screen;
-}
-.panel::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
-  background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.42),transparent 55%);
-  opacity:.55;
-}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .panel::after,:root:not([data-theme=light]) .stat::after{opacity:.22}}
-:root[data-theme=dark] .panel::after,:root[data-theme=dark] .stat::after{opacity:.22}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .panel::before,:root:not([data-theme=light]) .stat::before{opacity:.18}}
-:root[data-theme=dark] .panel::before,:root[data-theme=dark] .stat::before{opacity:.18}
+    <section class="panel glass reports-panel interactive-window" id="reportes" data-sound-hover>
+      <h2>Mis reportes y sugerencias</h2>
+      <p class="muted">Consulta el estado de tus mensajes y lee las respuestas del equipo de TECNOVARA.</p>
+      <form id="report-lookup" class="report-lookup">
+        <label class="sr-only" for="report-access-key">Código privado del reporte</label>
+        <input id="report-access-key" type="text" maxlength="64" minlength="64" autocomplete="off" placeholder="Pega aquí tu código privado" required>
+        <button class="button" type="submit">Consultar código</button>
+      </form>
+      <p class="muted" style="margin-top:9px;font-size:.84rem">¿Enviaste un mensaje desde otro dispositivo? Pega aquí su código privado.</p>
+      <p id="report-status" class="muted" role="status" aria-live="polite"></p>
+      <div id="my-reports" class="my-reports"><p class="muted">Todavía no hay reportes guardados en este navegador.</p></div>
+    </section>
 
-/* ---------- 5. Hero ---------- */
-.hero{
-  border-radius:28px;
-  padding:clamp(26px,5vw,46px);
-  background:
-    linear-gradient(120deg,rgba(33,61,156,.86),rgba(66,104,232,.74) 62%,rgba(118,146,255,.66));
-  border:1px solid rgba(255,255,255,.42);
-  box-shadow:0 30px 70px -24px rgba(35,59,132,.55),inset 0 1px 0 rgba(255,255,255,.55);
-  -webkit-backdrop-filter:blur(22px) saturate(170%);
-  backdrop-filter:blur(22px) saturate(170%);
-}
-.hero::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.28),transparent 55%);
-}
-.hero::after{
-  content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.22);border-radius:50%;
-  right:-90px;top:-130px;box-shadow:0 0 0 30px rgba(255,255,255,.05),0 0 0 62px rgba(255,255,255,.04);
-  animation:tv-orbit 18s ease-in-out infinite alternate;
-}
-@keyframes tv-orbit{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-14px,10px,0) rotate(8deg)}}
-.hero img{width:118px;height:118px;filter:drop-shadow(0 10px 14px rgba(20,33,61,.45));animation:tv-float 6s ease-in-out infinite alternate}
-@keyframes tv-float{from{transform:translateY(-4px)}to{transform:translateY(6px)}}
-.hero h1{color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 2px 18px rgba(15,26,51,.28)}
-.hero p:last-child{color:rgba(255,255,255,.90);max-width:52ch}
-.hero .eyebrow{color:rgba(255,255,255,.82)}
+    <section class="panel glass quiz interactive-window" data-sound-hover>
+      <div class="quiz-copy"><h2>¿Qué sigue en tu aprendizaje?</h2><p class="muted">Explora nuevos contenidos y descubre otra herramienta digital.</p></div>
+      <a class="button" href="/cursos/">Explorar cursos <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+  <p class="foot">Tu progreso se guarda en este navegador. Si cambias de dispositivo o navegador, los datos no se transfieren automáticamente.</p>
+</main>
 
-/* ---------- 6. Stats ---------- */
-.stats{gap:16px}
-.stat{padding:20px 20px;border-radius:20px;transition:transform .34s var(--ease),box-shadow .34s var(--ease)}
-.stat:hover{transform:translateY(-4px);box-shadow:0 30px 70px -22px rgba(24,40,90,.38),var(--glass-hi)}
-.stat-icon{
-  width:50px;height:50px;border-radius:16px;font-size:25px;
-  background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.28));
-  border:1px solid var(--glass-brd);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 18px rgba(20,33,61,.10);
-}
-.stat small,.mini small{font-weight:600;letter-spacing:.005em;color:var(--mut)}
-.stat strong,.mini strong,.xp-head strong{color:var(--ink);-webkit-text-fill-color:currentColor}
-
-/* ---------- 7. Paneles y layout ---------- */
-.layout{gap:16px}
-.panel{padding:24px}
-.panel h2{font-size:1.26rem;margin-bottom:6px}
-.sub{color:var(--mut)}
-.pill{
-  background:linear-gradient(160deg,rgba(255,241,201,.90),rgba(255,241,201,.58));
-  border:1px solid rgba(255,255,255,.85);
-  box-shadow:0 8px 20px rgba(112,73,0,.14),inset 0 1px 0 rgba(255,255,255,.9);
-  color:#6b4400;font-weight:700;letter-spacing:-.01em;
-}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pill{background:linear-gradient(160deg,rgba(255,201,60,.28),rgba(255,201,60,.14));color:#ffe6a3;border-color:rgba(255,255,255,.22)}}
-:root[data-theme=dark] .pill{background:linear-gradient(160deg,rgba(255,201,60,.28),rgba(255,201,60,.14));color:#ffe6a3;border-color:rgba(255,255,255,.22)}
-
-/* ---------- 8. Semana ---------- */
-.week{gap:10px;margin:24px 0 14px}
-.day{font-weight:600;letter-spacing:.02em}
-.day i{
-  height:46px;border-radius:14px;
-  background:linear-gradient(160deg,rgba(255,255,255,.52),rgba(255,255,255,.20));
-  border:1px solid var(--glass-brd);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 12px rgba(20,33,61,.06);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
-}
-.day.done i{
-  background:linear-gradient(160deg,rgba(34,197,94,.42),rgba(34,197,94,.20));
-  border-color:rgba(34,197,94,.55);color:#0d4a2c;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 20px -8px rgba(34,197,94,.55);
-}
-.day.today i{outline:2px solid var(--acc);outline-offset:3px;box-shadow:0 0 0 6px rgba(47,91,255,.12)}
-.day:hover i{transform:translateY(-3px)}
-
-/* ---------- 9. XP y medidores ---------- */
-.meter{
-  height:12px;border-radius:999px;
-  background:rgba(255,255,255,.32);
-  border:1px solid var(--glass-brd);
-  box-shadow:inset 0 1px 4px rgba(20,33,61,.14);
-  overflow:hidden;
-}
-.meter span{
-  background-image:linear-gradient(100deg,var(--acc) 0%,var(--acc) 38%,rgba(255,255,255,.78) 50%,var(--acc) 62%,var(--acc) 100%);
-  background-size:220% 100%;
-  animation:tv-shine 2.8s linear infinite;
-  transition:width .9s var(--ease);
-  border-radius:inherit;
-}
-.mini{
-  border-radius:16px;padding:16px;
-  background:linear-gradient(160deg,rgba(255,255,255,.52),rgba(255,255,255,.22));
-  border:1px solid var(--glass-brd);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 6px 16px rgba(20,33,61,.06);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
-}
-.mini:hover{transform:translateY(-2px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mini{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}}
-:root[data-theme=dark] .mini{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-
-/* ---------- 10. Botones y campos ---------- */
-.cta{
-  background:linear-gradient(160deg,rgba(47,91,255,.94),rgba(47,91,255,.78));
-  border:1px solid rgba(255,255,255,.38);
-  border-radius:13px;
-  box-shadow:0 12px 28px -8px rgba(47,91,255,.55),inset 0 1px 0 rgba(255,255,255,.45);
-  color:#fff!important;
-  transition:transform .26s var(--ease),box-shadow .26s var(--ease),filter .26s var(--ease);
-}
-.cta:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 18px 36px -10px rgba(47,91,255,.62),inset 0 1px 0 rgba(255,255,255,.5)}
-.cta:active{transform:translateY(0) scale(.985)}
-.report-lookup input{
-  background:linear-gradient(160deg,rgba(255,255,255,.58),rgba(255,255,255,.26));
-  border:1px solid var(--glass-brd);border-radius:13px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 12px rgba(20,33,61,.05);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  transition:box-shadow .25s var(--ease),border-color .25s var(--ease);
-}
-.report-lookup input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(47,91,255,.18),inset 0 1px 0 rgba(255,255,255,.9)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .report-lookup input{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04))}}
-:root[data-theme=dark] .report-lookup input{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04))}
-
-/* ---------- 11. Reportes ---------- */
-.my-report{
-  background:linear-gradient(160deg,rgba(255,255,255,.48),rgba(255,255,255,.20));
-  border:1px solid var(--glass-brd);border-radius:16px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 18px rgba(20,33,61,.06);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-}
-.report-answer{
-  background:linear-gradient(160deg,rgba(237,242,255,.78),rgba(237,242,255,.42));
-  border-left:4px solid var(--acc);border-radius:12px;
-}
-.report-status{font-weight:700;letter-spacing:-.005em}
-
-/* ---------- 12. Animación de entrada ---------- */
-@keyframes tv-fade{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes tv-pop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
-@keyframes tv-glow{0%,100%{box-shadow:0 0 0 0 rgba(47,91,255,.35)}50%{box-shadow:0 0 0 8px rgba(47,91,255,0)}}
-@keyframes tv-check{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes tv-shine{from{background-position:-160% 0}to{background-position:260% 0}}
-.hero,.stats,.layout{animation:tv-fade .7s var(--ease) both}
-.stats{animation-delay:.08s}
-.layout{animation-delay:.16s}
-.panel{transition:transform .34s var(--ease),box-shadow .34s var(--ease),border-color .34s var(--ease)}
-.panel:hover{transform:translateY(-3px);box-shadow:0 30px 70px -22px rgba(24,40,90,.34),var(--glass-hi)}
-
-/* ---------- 13. Accesibilidad / movimiento reducido ---------- */
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  body::before{animation:none}
-}
-::selection{background:rgba(47,91,255,.22)}
-
-/* --- Menú de usuario --- */
-.menu-wrap{position:relative;display:flex;align-items:center}
-.menu-btn{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--glass-brd);background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%);box-shadow:0 6px 18px rgba(20,33,61,.10);color:var(--ink);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,background .25s ease}
-.menu-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,33,61,.16);background:var(--glass-2)}
-.menu-btn:active{transform:translateY(0) scale(.98)}
-.menu-btn:focus-visible{outline:2px solid var(--accent,#3b6ef5);outline-offset:3px}
-.menu-btn img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
-.menu-btn .chev{width:14px;height:14px;transition:transform .25s ease;opacity:.65}
-.menu-wrap.open .menu-btn .chev{transform:rotate(180deg)}
-.menu-panel{position:absolute;top:calc(100% + 12px);right:0;min-width:264px;padding:10px;border-radius:22px;border:1px solid var(--glass-brd);background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);box-shadow:0 24px 60px rgba(20,33,61,.18),0 2px 8px rgba(20,33,61,.08);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility .22s;z-index:60}
-.menu-wrap.open .menu-panel{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
-.menu-panel a,.menu-panel button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-size:.95rem;font-weight:500;text-align:left;text-decoration:none;cursor:pointer;transition:background .18s ease,transform .18s ease}
-.menu-panel a:hover,.menu-panel button:hover{background:rgba(255,255,255,.55);transform:translateX(2px)}
-.menu-panel a:focus-visible,.menu-panel button:focus-visible{outline:2px solid var(--accent,#3b6ef5);outline-offset:-2px}
-.menu-panel img{width:26px;height:26px;border-radius:8px;object-fit:cover;flex:none;display:block}
-.menu-panel .sep{height:1px;margin:6px 8px;background:linear-gradient(90deg,transparent,rgba(20,33,61,.14),transparent)}
-.menu-panel .danger{color:#b3261e}
-@media (prefers-reduced-motion:reduce){.menu-btn,.menu-panel,.menu-panel a,.menu-panel button,.menu-btn .chev{transition:none}}
-@media (max-width:560px){.menu-panel{min-width:232px;right:-6px}.menu-btn span.lbl{display:none}}
-
-/* --- Cursos completados --- */
-.done-panel{grid-column:1/-1}
-.done-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-.done-count{font:700 1.05rem "Bricolage Grotesque";color:var(--ink);background:rgba(255,255,255,.5);border:1px solid var(--glass-brd);border-radius:999px;padding:6px 14px;white-space:nowrap}
-.done-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
-.done-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 16px 14px;border-radius:16px;background:rgba(255,255,255,.5);border:1px solid var(--glass-brd);text-decoration:none;color:var(--ink);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-.done-card:hover{transform:translateY(-3px);background:rgba(255,255,255,.72);box-shadow:0 14px 30px rgba(20,33,61,.14)}
-.done-card .tag{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#166534;background:#d1fae5;border-radius:999px;padding:4px 10px}
-.done-card h3{margin:0;font:700 1.05rem/1.25 "Bricolage Grotesque";letter-spacing:-.01em}
-.done-card p{margin:0;font-size:.86rem;color:var(--mut);line-height:1.45}
-.done-card .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px;font-size:.78rem;font-weight:600;color:var(--mut)}
-.done-card .meta b{color:var(--ink);font-weight:700}
-.done-card .go{font-size:.82rem;font-weight:700;color:var(--accent,#3b6ef5)}
-.done-empty{padding:18px;border-radius:14px;border:1px dashed var(--glass-brd);background:rgba(255,255,255,.35);color:var(--mut);font-size:.94rem}
-.done-empty a{color:var(--accent,#3b6ef5);font-weight:700;text-decoration:none}
-@media (max-width:520px){.done-grid{grid-template-columns:1fr}}
-\</style> \</head> \<body>\<main class="shell"> \<header class="nav">\<a class="brand" href="/">TECNO\<b>VARA\</b>\</a>\<div class="navlinks">\<a href="/cursos/">Explorar cursos →\</a>\<a href="/en/learning/">English\</a>\<div class="menu-wrap" id="user-menu">\<button class="menu-btn" id="user-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-panel">\
-  \<div class="done-head">
-    \<div>
-      \<h2 id="done-title">Cursos completados\</h2>
-      \<p class="sub">Los cursos que ya terminaste, con su certificado disponible.\</p>
-    \</div>
-    \<span class="done-count" id="done-count">0 cursos\</span>
-  \</div>
-  \<div class="done-grid" id="done-grid">\</div>
-\</section>
-\<section class="panel reports-panel" id="reportes">\<h2>Mis reportes y sugerencias\</h2>\<p class="sub">Consulta el estado de tus mensajes anónimos y lee las respuestas del equipo de TECNOVARA.\</p>\<form id="report-lookup" class="report-lookup">\<label class="sr-only" for="report-access-key">Pega aquí tu código privado\</label>\<input id="report-access-key" type="text" maxlength="64" minlength="64" autocomplete="off" placeholder="Pega aquí tu código privado" required>\<button class="cta" type="submit">Consultar código\</button>\</form>\<p class="sub report-help">¿Enviaste un mensaje desde otro dispositivo? Pega aquí su código privado.\</p>\<p id="report-status" class="sub" role="status" aria-live="polite">\</p>\<div id="my-reports" class="my-reports">\<p class="empty">Todavía no hay reportes guardados en este navegador.\</p>\</div>\</section> \<section class="panel quiz">\<div class="quiz-copy">\<h2>🧠 ¿Te animas a un reto rápido?\</h2>\<p class="sub" id="quiz-intro">Tecnotín puede preparar un pequeño quiz a partir de tus plataformas favoritas.\</p>\</div>\<a class="cta" href="/aprendizaje/quiz/" id="quiz-link">Hacer mi quiz \<span aria-hidden="true">→\</span>\</a>\</section> \</div>\<p class="foot">Tu progreso se guarda en este navegador. Si cambias de dispositivo o navegador, los datos no se transfieren automáticamente.\</p> \</main> \<script> (function(){ "use strict"; function read(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v&&typeof v==="object"?v:d}catch(e){return d}} function dateInChile(){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return o.year+"-"+o.month+"-"+o.day} function utcDate(s){return new Date(s+"T00:00:00Z")} function weekStart(s){var d=utcDate(s);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)} var streak=read("tecnovara-racha",{}),xp=read("tecnovara-aprendizaje",{totalXP:0,completedCourses:[],weeklyXP:{}}),today=dateInChile(),start=weekStart(today),labels=["L","M","X","J","V","S","D"],week=document.getElementById("week"),count=Math.max(0,Number(streak.currentStreak)||0),lastDate=streak.lastCompletedDate; document.getElementById("streak").textContent=count+" "+(count===1?"día":"días"); document.getElementById("streak-note").textContent=lastDate===today?"¡Ya completaste tu aprendizaje de hoy!":count>=7?"¡Has alcanzado una semana perfecta!":count?"Sigue aprendiendo para conservar tu racha.":"Completa un curso para comenzar tu racha."; var startDate=utcDate(start),streakStart=null;if(lastDate&&count){streakStart=utcDate(lastDate);streakStart.setUTCDate(streakStart.getUTCDate()-(count-1))} for(var i=0;i<7;i++){var d=new Date(startDate);d.setUTCDate(d.getUTCDate()+i);var iso=d.toISOString().slice(0,10),el=document.createElement("div");el.className="day"+(streakStart&&iso>=streakStart.toISOString().slice(0,10)&&iso<=lastDate?" done":"")+(iso===today?" today":"");el.innerHTML="\<i>"+(el.classList.contains("done")?"✓":"")+"\</i>"+labels[i];el.title=iso;week.appendChild(el)} var total=Math.max(0,Number(xp.totalXP)||0),courses=Array.isArray(xp.completedCourses)?xp.completedCourses.length:0,level=Math.floor(total/100)+1,within=total%100; document.getElementById("total").textContent=total+" XP";document.getElementById("completed").textContent=courses;document.getElementById("level").textContent="Nivel "+level;document.getElementById("next-level").textContent=within+" / 100 XP";document.getElementById("xpbar").style.width=within+"%";document.getElementById("xp-progress").setAttribute("aria-valuenow",within);document.getElementById("level-note").textContent=100-within+" XP para alcanzar el siguiente nivel."; var weekly=Number((xp.weeklyXP||{})[start])||0,prev=new Date(start+"T00:00:00Z");prev.setUTCDate(prev.getUTCDate()-7);var prevKey=prev.toISOString().slice(0,10),previous=Number((xp.weeklyXP||{})[prevKey])||0;document.getElementById("weekly").textContent=weekly+" XP";document.getElementById("last-week").textContent=previous+" XP";document.getElementById("best").textContent=(Number(streak.bestStreak)||0)+" días";document.getElementById("perfect").textContent=Number(streak.perfectWeeks)||0; var pref=read("tecnovara-tecnotin-preferences",null),intro=document.getElementById("quiz-intro"),link=document.getElementById("quiz-link"),names={canva:"Canva",gmail:"Gmail","google-forms":"Google Forms","google-docs":"Google Docs","google-meet":"Google Meet",classroom:"Google Classroom","google-drive":"Google Drive",chatgpt:"ChatGPT"};if(pref&&Array.isArray(pref.platforms)&&pref.platforms.length){intro.textContent="Tus plataformas favoritas: "+pref.platforms.map(function(p){return names[p]||p}).join(", ")+". ¡Comprueba lo que sabes!";}else{intro.textContent="Aún no has indicado tus plataformas favoritas. Conoce a Tecnotín para personalizar tus próximos retos.";link.textContent="Conocer a Tecnotín";link.href="/cursos/"} async function loadMyReports(){const box=document.getElementById("my-reports"),status=document.getElementById("report-status"),keys=read("tecnovara-reportes-claves",[]);box.replaceChildren();if(!Array.isArray(keys)||!keys.length){box.innerHTML='\<p class="empty">Todavía no hay reportes guardados en este navegador.\</p>';return;}status.textContent="Consultando tus mensajes…";const names={pendiente:"Pendiente",revision:"En revisión",resuelto:"Resuelto"};let found=0;for(const key of keys){try{const response=await fetch("/api/reportes?accessKey="+encodeURIComponent(key),{cache:"no-store"}),data=await response.json();if(!response.ok)continue;(data.reportes||[]).forEach(item=>{found++;const card=document.createElement("article");card.className="my-report";const badge=document.createElement("span");badge.className="report-status "+item.estado;badge.textContent=names[item.estado]||names.pendiente;const title=document.createElement("h3");title.textContent=item.asunto;const body=document.createElement("p");body.textContent=item.descripcion;const meta=document.createElement("small");meta.textContent="Enviado: "+(item.fecha_envio?new Date(item.fecha_envio).toLocaleString("es-CL"):"");card.append(badge,title,body,meta);if(item.respuesta){const answer=document.createElement("div");answer.className="report-answer";const strong=document.createElement("strong");strong.textContent="Respuesta del equipo";const reply=document.createElement("p");reply.textContent=item.respuesta;answer.append(strong,reply);card.append(answer);}box.append(card);});}catch(e){}}status.textContent=found?"":"Todavía no hay reportes guardados en este navegador.";if(!found)box.innerHTML='\<p class="empty">Todavía no hay reportes guardados en este navegador.\</p>';}
-document.getElementById("report-lookup").addEventListener("submit",function(event){event.preventDefault();const field=document.getElementById("report-access-key"),key=field.value.trim();if(!/^[a-f0-9]{64}$/i.test(key)){document.getElementById("report-status").textContent="Introduce un código válido de 64 caracteres.";return;}let keys=read("tecnovara-reportes-claves",[]);if(!Array.isArray(keys))keys=[];if(!keys.includes(key)){keys.unshift(key);localStorage.setItem("tecnovara-reportes-claves",JSON.stringify(keys.slice(0,30)));}field.value="";loadMyReports();});loadMyReports();
-})();
-
-/* --- Sonido y micro-interacciones --- */
+<script src="/tecnotin.js" defer></script>
+<script>
 (function(){
   "use strict";
-  var CLICK="/Click.mp3", PICK="/Pick.mp3";
-  var base=0.28, unlocked=false;
-  function play(src,vol){
-    try{
-      var a=new Audio(src);
-      a.volume=vol;
-      a.preload="auto";
-      var p=a.play();
-      if(p&&p.catch)p.catch(function(){});
-    }catch(e){}
-  }
-  function unlock(){
-    if(unlocked)return; unlocked=true;
-    try{
-      var a=new Audio(CLICK); a.volume=0; a.play().then(function(){a.pause();a.currentTime=0;}).catch(function(){});
-    }catch(e){}
-  }
-  ["pointerdown","keydown","touchstart"].forEach(function(ev){
-    document.addEventListener(ev,unlock,{once:true,passive:true});
-  });
-  document.addEventListener("click",function(e){
-    var t=e.target;
-    if(!t||!t.closest)return;
-    var btn=t.closest("button,.cta,a,.day,.stat,.mini,.pill");
-    if(btn) play(CLICK, base);
-  });
-  document.addEventListener("pointerover",function(e){
-    var t=e.target;
-    if(!t||!t.closest)return;
-    var el=t.closest(".panel,.day,.stat,.mini,.pill,.cta");
-    if(el && el!==e.relatedTarget && !el.contains(e.relatedTarget)) play(PICK, base*0.55);
-  });
-  /* pequeño "bump" cuando cambian los números clave */
-  function bump(id){
-    var el=document.getElementById(id);
-    if(!el)return;
-    el.classList.remove("tv-bump");
-    void el.offsetWidth;
-    el.classList.add("tv-bump");
-  }
-  ["streak","total","completed","level","weekly","best","perfect"].forEach(function(id){
-    var el=document.getElementById(id);
-    if(!el)return;
-    new MutationObserver(function(){bump(id)}).observe(el,{childList:true,characterData:true,subtree:true});
-  });
-})();
+  function read(key,fallback){try{var value=JSON.parse(localStorage.getItem(key)||"null");return value&&typeof value==="object"?value:fallback}catch(e){return fallback}}
+  function chileDate(){var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),out={};parts.forEach(function(p){out[p.type]=p.value});return out.year+"-"+out.month+"-"+out.day}
+  function utcDate(value){return new Date(value+"T00:00:00Z")}
+  function weekStart(value){var d=utcDate(value);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)}
+  var streak=read("tecnovara-racha",{}),xp=read("tecnovara-aprendizaje",{totalXP:0,completedCourses:[],weeklyXP:{}}),today=chileDate(),start=weekStart(today);
+  var current=Math.max(0,Number(streak.currentStreak)||0),last=streak.lastCompletedDate;
+  document.getElementById("streak").textContent=current+" "+(current===1?"día":"días");
+  document.getElementById("streak-note").textContent=last===today?"¡Ya completaste tu aprendizaje de hoy!":current>=7?"¡Has alcanzado una semana perfecta!":current?"Sigue aprendiendo para conservar tu racha.":"Completa un curso para comenzar tu racha.";
+  var best=Math.max(0,Number(streak.bestStreak)||0);
+  document.getElementById("best").textContent=best+" días";document.getElementById("best-mini").textContent=best+" días";
+  var startDate=utcDate(start),streakStart=null;if(last&&current){streakStart=utcDate(last);streakStart.setUTCDate(streakStart.getUTCDate()-(current-1))}
+  var week=document.getElementById("week"),labels=["L","M","X","J","V","S","D"];
+  for(var i=0;i<7;i++){var d=new Date(startDate);d.setUTCDate(d.getUTCDate()+i);var iso=d.toISOString().slice(0,10),el=document.createElement("div");el.className="day"+(streakStart&&iso>=streakStart.toISOString().slice(0,10)&&iso<=last?" done":"")+(iso===today?" today":"");var icon=document.createElement("i");icon.textContent=el.classList.contains("done")?"✓":"";el.appendChild(icon);el.appendChild(document.createTextNode(labels[i]));el.title=iso;week.appendChild(el)}
+  var total=Math.max(0,Number(xp.totalXP)||0),ids=Array.isArray(xp.completedCourses)?xp.completedCourses:[],level=Math.floor(total/100)+1,within=total%100;
+  document.getElementById("total").textContent=total+" XP";document.getElementById("completed").textContent=ids.length;document.getElementById("level").textContent="Nivel "+level;document.getElementById("next-level").textContent=within+" / 100 XP";document.getElementById("xpbar").style.width=within+"%";document.getElementById("xp-progress").setAttribute("aria-valuenow",within);document.getElementById("level-note").textContent=(100-within)+" XP para alcanzar el siguiente nivel.";
+  var previousDate=new Date(start+"T00:00:00Z");previousDate.setUTCDate(previousDate.getUTCDate()-7);var previousKey=previousDate.toISOString().slice(0,10);
+  document.getElementById("weekly").textContent=(Number((xp.weeklyXP||{})[start])||0)+" XP";document.getElementById("last-week").textContent=(Number((xp.weeklyXP||{})[previousKey])||0)+" XP";document.getElementById("perfect").textContent=Number(streak.perfectWeeks)||0;
 
-(function(){
-  "use strict";
-  var wrap=document.getElementById("user-menu"),btn=document.getElementById("user-menu-btn"),panel=document.getElementById("user-menu-panel"),logout=document.getElementById("logout-btn");
-  if(!wrap||!btn||!panel)return;
-  function setOpen(open){wrap.classList.toggle("open",open);btn.setAttribute("aria-expanded",open?"true":"false");}
-  btn.addEventListener("click",function(e){e.stopPropagation();setOpen(!wrap.classList.contains("open"));});
-  document.addEventListener("click",function(e){if(!wrap.contains(e.target))setOpen(false);});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&wrap.classList.contains("open")){setOpen(false);btn.focus();}});
-  panel.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setOpen(false);});});
-  if(logout){logout.addEventListener("click",function(){
-    setOpen(false);
-    try{localStorage.removeItem("tecnovara-sesion");sessionStorage.clear();}catch(e){}
-    var dest=logout.dataset.href||"/";
-    if(window.location.pathname.indexOf("/aprendizaje")===0){window.location.href=dest;}
-  });}
-})();
+  var preferences=read("tecnovara-tecnotin-preferences",null),intro=document.getElementById("quiz-intro"),quizLink=document.getElementById("quiz-link"),platformNames={canva:"Canva",gmail:"Gmail","google-forms":"Google Forms","google-docs":"Google Docs","google-meet":"Google Meet",classroom:"Google Classroom","google-drive":"Google Drive",chatgpt:"ChatGPT"};
+  if(preferences&&Array.isArray(preferences.platforms)&&preferences.platforms.length){intro.textContent="Tus plataformas favoritas: "+preferences.platforms.map(function(p){return platformNames[p]||p}).join(", ")+". ¡Comprueba lo que sabes!";}
+  else{intro.textContent="Aún no has indicado tus plataformas favoritas. Conoce a Tecnotín para personalizar tus próximos retos.";quizLink.textContent="Conocer a Tecnotín";quizLink.href="/cursos/"}
 
-(function(){
-  "use strict";
-  var CATALOGO={
+  var catalog={
     "tecnovara-canva":{t:"Curso de Canva (Parte 1): Crea tus diseños",p:"Canva",l:10,u:"/cursodecanva/"},
     "tecnovara-canva2":{t:"Curso de Canva (Parte 2): Cómo invitar a alguien a mi proyecto",p:"Canva",l:6,u:"/cursodecanva/parte2/"},
     "tecnovara-gmail":{t:"Curso de Gmail (Parte 1): Cómo enviar un correo",p:"Gmail",l:7,u:"/cursodegmail/"},
     "tecnovara-gmail2":{t:"Curso de Gmail (Parte 2): Cómo ingresar con tu correo",p:"Gmail",l:6,u:"/cursodegmail/parte2/"},
     "tecnovara-gmail3":{t:"Curso de Gmail (Parte 3): Cómo crear una firma",p:"Gmail",l:6,u:"/cursodegmail/parte3/"},
     "tecnovara-forms":{t:"Curso de Google Forms: Cómo hacer un formulario",p:"Google Forms",l:8,u:"/cursodegoogleforms/"},
-    "tecnovara-docs":{t:"Curso de Google Docs",p:"Google Docs",l:6,u:"/cursodegooglemeet/"},
-    "tecnovara-meet":{t:"Curso de Google Meet: Cómo crear una reunión",p:"Google Meet",l:5,u:"/cursodegooglemeet/"}
+    "tecnovara-docs":{t:"Curso de Google Docs",p:"Google Docs",l:6,u:"/cursodegoogledocs/"},
+    "tecnovara-meet":{t:"Curso de Google Meet: Cómo crear una reunión",p:"Google Meet",l:5,u:"/cursodegooglemeet/"},
+    "tecnovara-classroom":{t:"Curso de Google Classroom",p:"Google Classroom",l:6,u:"/cursodeclassroom/"},
+    "tecnovara-drive":{t:"Curso de Google Drive",p:"Google Drive",l:6,u:"/cursodegoogledrive/seccion2/parte1/"},
+    "tecnovara-chatgpt":{t:"Curso de ChatGPT: Cómo resumir un documento",p:"ChatGPT",l:5,u:"/cursodechatgpt/resumir-documento/"}
   };
-  function leer(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v&&typeof v==="object"?v:d}catch(e){return d}}
-  var grid=document.getElementById("done-grid"),count=document.getElementById("done-count");
-  if(!grid)return;
-  var xp=leer("tecnovara-aprendizaje",{completedCourses:[]});
-  var ids=Array.isArray(xp.completedCourses)?xp.completedCourses.slice():[];
-  // también detecta cursos terminados por su clave local (done + quiz aprobado)
-  Object.keys(CATALOGO).forEach(function(k){
-    if(ids.indexOf(k)!==-1)return;
-    var st=leer(k,null);
-    if(st&&Array.isArray(st.done)&&st.done.length>=CATALOGO[k].l&&st.quiz&&st.quiz.fin&&st.quiz.fin.pass)ids.push(k);
-  });
-  count.textContent=ids.length+(ids.length===1?" curso":" cursos");
-  grid.replaceChildren();
-  if(!ids.length){
-    var e=document.createElement("p");e.className="done-empty";
-    e.innerHTML='Todavía no has completado ningún curso. \<a href="/cursos/">Explorar cursos →\</a>';
-    grid.appendChild(e);return;
+  var grid=document.getElementById("done-grid"),count=document.getElementById("done-count"),completedIds=ids.slice();
+  Object.keys(catalog).forEach(function(key){if(completedIds.indexOf(key)!==-1)return;var state=read(key,null);if(state&&Array.isArray(state.done)&&state.done.length>=catalog[key].l&&state.quiz&&state.quiz.fin&&state.quiz.fin.pass)completedIds.push(key)});
+  count.textContent=completedIds.length+(completedIds.length===1?" curso":" cursos");grid.replaceChildren();
+  if(!completedIds.length){var empty=document.createElement("p");empty.className="done-empty";empty.appendChild(document.createTextNode("Todavía no has completado ningún curso. "));var explore=document.createElement("a");explore.href="/cursos/";explore.textContent="Explorar cursos →";empty.appendChild(explore);grid.appendChild(empty)}
+  else{completedIds.forEach(function(id){var course=catalog[id]||{t:id,p:"Curso",l:0,u:"/cursos/"};var card=document.createElement("a");card.className="done-card interactive-window";card.href=course.u;var tag=document.createElement("span");tag.className="tag";tag.textContent="✓ Completado";var title=document.createElement("h3");title.textContent=course.t;var desc=document.createElement("p");desc.textContent=course.p;var meta=document.createElement("div");meta.className="meta";meta.textContent=course.l+" lecciones · 10 XP";card.append(tag,title,desc,meta);grid.appendChild(card)})}
+
+  async function loadReports(){var box=document.getElementById("my-reports"),status=document.getElementById("report-status"),keys=read("tecnovara-reportes-claves",[]);box.replaceChildren();if(!Array.isArray(keys)||!keys.length){var empty=document.createElement("p");empty.className="muted";empty.textContent="Todavía no hay reportes guardados en este navegador.";box.appendChild(empty);return}status.textContent="Consultando tus mensajes…";var labels={pendiente:"Pendiente",revision:"En revisión",resuelto:"Resuelto"},found=0;for(var i=0;i<keys.length;i++){try{var response=await fetch("/api/reportes?accessKey="+encodeURIComponent(keys[i]),{cache:"no-store"}),data=await response.json();if(!response.ok)continue;(data.reportes||[]).forEach(function(item){found++;var card=document.createElement("article");card.className="my-report";var badge=document.createElement("span");badge.className="report-status "+item.estado;badge.textContent=labels[item.estado]||labels.pendiente;var title=document.createElement("h3");title.textContent=item.asunto;var body=document.createElement("p");body.textContent=item.descripcion;var date=document.createElement("small");date.textContent="Enviado: "+(item.fecha_envio?new Date(item.fecha_envio).toLocaleString("es-CL"):"");card.append(badge,title,body,date);if(item.respuesta){var answer=document.createElement("div");answer.className="report-answer";var heading=document.createElement("strong");heading.textContent="Respuesta del equipo";var reply=document.createElement("p");reply.textContent=item.respuesta;answer.append(heading,reply);card.appendChild(answer)}box.appendChild(card)})}catch(e){}}
+    status.textContent=found?"":"Todavía no hay reportes guardados en este navegador.";if(!found){var none=document.createElement("p");none.className="muted";none.textContent="Todavía no hay reportes guardados en este navegador.";box.appendChild(none)}
   }
-  ids.forEach(function(id){
-    var c=CATALOGO[id]||{t:id,p:"Curso",l:0,u:"/cursos/"};
-    var a=document.createElement("a");a.className="done-card";a.href=c.u;
-    a.innerHTML='\<span class="tag">✓ Completado\</span>\<h3>\</h3>\<p>\</p>\<div class="meta">\<span>\<b>'+c.l+'\</b> lecciones\</span>\<span>\<b>10\</b> XP\</span>\</div>\<span class="go">Repasar curso →\</span>';
-    a.querySelector("h3").textContent=c.t;
-    a.querySelector("p").textContent="Plataforma: "+c.p;
-    grid.appendChild(a);
-  });
+  document.getElementById("report-lookup").addEventListener("submit",function(event){event.preventDefault();var field=document.getElementById("report-access-key"),key=field.value.trim();if(!/^[a-f0-9]{64}$/i.test(key)){document.getElementById("report-status").textContent="Introduce un código válido de 64 caracteres.";return}var keys=read("tecnovara-reportes-claves",[]);if(!Array.isArray(keys))keys=[];if(keys.indexOf(key)===-1){keys.unshift(key);localStorage.setItem("tecnovara-reportes-claves",JSON.stringify(keys.slice(0,30)))}field.value="";loadReports()});
+  loadReports();
 })();
-\</script>
-\</body>
-\</html>
+
+(function(){
+  "use strict";
+  var wrap=document.getElementById("user-menu"),button=document.getElementById("user-menu-btn"),panel=document.getElementById("user-menu-panel"),logout=document.getElementById("logout-btn");
+  function setOpen(open){wrap.classList.toggle("open",open);button.setAttribute("aria-expanded",open?"true":"false")}
+  button.addEventListener("click",function(event){event.stopPropagation();setOpen(!wrap.classList.contains("open"))});
+  document.addEventListener("click",function(event){if(!wrap.contains(event.target))setOpen(false)});
+  document.addEventListener("keydown",function(event){if(event.key==="Escape"&&wrap.classList.contains("open")){setOpen(false);button.focus()}});
+  panel.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){setOpen(false)})});
+  logout.addEventListener("click",function(){setOpen(false);try{localStorage.removeItem("tecnovara-sesion");sessionStorage.removeItem("tecnovara-sesion")}catch(e){};window.location.href="/"});
+})();
+
+(function(){
+  "use strict";
+  var lastHover=0;
+  function play(path,volume){try{var audio=new Audio(path);audio.volume=volume;audio.preload="auto";var promise=audio.play();if(promise&&promise.catch)promise.catch(function(){})}catch(e){}}
+  document.addEventListener("click",function(event){var target=event.target;if(target&&target.closest&&target.closest("a,button,[role=button]"))play("/assets/Click.mp3",.24)});
+  document.addEventListener("pointerover",function(event){var target=event.target;if(!target||!target.closest)return;var windowEl=target.closest("[data-sound-hover],.interactive-window");if(!windowEl||windowEl.contains(event.relatedTarget))return;var now=Date.now();if(now-lastHover<130)return;lastHover=now;play("/assets/Pick.mp3",.18)});
+})();
+</script>
+</body>
+</html>
