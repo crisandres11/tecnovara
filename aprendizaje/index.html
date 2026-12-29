@@ -124,8 +124,8 @@
         </button>
         <nav class="menu-panel" id="user-menu-panel" aria-label="Menú de aprendizaje">
           <div class="menu-label">Tu espacio</div>
-          <a class="menu-item" href="#resumen"><span class="menu-icon" aria-hidden="true">⌂</span><span>Resumen general</span></a>
-          <a class="menu-item" href="#cursos-hechos"><img src="/assets/GDG.webp" alt=""><span>Cursos hechos</span></a>
+          <a class="menu-item" href="/aprendizaje/"><img src="/assets/Home.png" alt=""><span>Resumen general</span></a>
+          <a class="menu-item" href="/aprendizaje/cursoshechos/"><img src="/assets/GDG.webp" alt=""><span>Cursos hechos</span></a>
           <a class="menu-item" href="/reportar/"><img src="/assets/MF.png" alt=""><span>Reporte o sugerencia</span></a>
           <div class="menu-sep"></div>
           <button class="menu-item logout" id="logout-btn" type="button"><img src="/assets/Exit.png" alt=""><span>Cerrar sesión</span></button>
@@ -174,11 +174,6 @@
       <a class="button" href="/aprendizaje/quiz/" id="quiz-link">Hacer mi quiz <span aria-hidden="true">→</span></a>
     </section>
 
-    <section class="panel glass done-panel interactive-window" id="cursos-hechos">
-      <div class="done-head"><div><h2>Cursos hechos</h2><p class="muted">Los cursos que ya terminaste y puedes volver a repasar.</p></div><span class="done-count" id="done-count">0 cursos</span></div>
-      <div class="done-grid" id="done-grid"><p class="done-empty">Todavía no has completado ningún curso. <a href="/cursos/">Explorar cursos →</a></p></div>
-    </section>
-
     <section class="panel glass reports-panel interactive-window" id="reportes">
       <h2>Mis reportes y sugerencias</h2>
       <p class="muted">Consulta el estado de tus mensajes y lee las respuestas del equipo de TECNOVARA.</p>
@@ -218,7 +213,7 @@
   var week=document.getElementById("week"),labels=["L","M","X","J","V","S","D"];
   for(var i=0;i<7;i++){var d=new Date(startDate);d.setUTCDate(d.getUTCDate()+i);var iso=d.toISOString().slice(0,10),el=document.createElement("div");el.className="day"+(streakStart&&iso>=streakStart.toISOString().slice(0,10)&&iso<=last?" done":"")+(iso===today?" today":"");var icon=document.createElement("i");icon.textContent=el.classList.contains("done")?"✓":"";el.appendChild(icon);el.appendChild(document.createTextNode(labels[i]));el.title=iso;week.appendChild(el)}
   var total=Math.max(0,Number(xp.totalXP)||0),ids=Array.isArray(xp.completedCourses)?xp.completedCourses:[],level=Math.floor(total/100)+1,within=total%100;
-  document.getElementById("total").textContent=total+" XP";document.getElementById("completed").textContent=ids.length;document.getElementById("level").textContent="Nivel "+level;document.getElementById("next-level").textContent=within+" / 100 XP";document.getElementById("xpbar").style.width=within+"%";document.getElementById("xp-progress").setAttribute("aria-valuenow",within);document.getElementById("level-note").textContent=(100-within)+" XP para alcanzar el siguiente nivel.";
+  document.getElementById("total").textContent=total+" XP";document.getElementById("completed").textContent=ids.map(canonicalCourseId).filter(function(id,index,array){return array.indexOf(id)===index}).length;document.getElementById("level").textContent="Nivel "+level;document.getElementById("next-level").textContent=within+" / 100 XP";document.getElementById("xpbar").style.width=within+"%";document.getElementById("xp-progress").setAttribute("aria-valuenow",within);document.getElementById("level-note").textContent=(100-within)+" XP para alcanzar el siguiente nivel.";
   var previousDate=new Date(start+"T00:00:00Z");previousDate.setUTCDate(previousDate.getUTCDate()-7);var previousKey=previousDate.toISOString().slice(0,10);
   document.getElementById("weekly").textContent=(Number((xp.weeklyXP||{})[start])||0)+" XP";document.getElementById("last-week").textContent=(Number((xp.weeklyXP||{})[previousKey])||0)+" XP";document.getElementById("perfect").textContent=Number(streak.perfectWeeks)||0;
 
@@ -226,6 +221,11 @@
   if(preferences&&Array.isArray(preferences.platforms)&&preferences.platforms.length){intro.textContent="Tus plataformas favoritas: "+preferences.platforms.map(function(p){return platformNames[p]||p}).join(", ")+". ¡Comprueba lo que sabes!";}
   else{intro.textContent="Aún no has indicado tus plataformas favoritas. Conoce a Tecnotín para personalizar tus próximos retos.";quizLink.textContent="Conocer a Tecnotín";quizLink.href="/cursos/"}
 
+  function canonicalCourseId(value){
+    var id=String(value||"").trim().toLowerCase();
+    var aliases={"gmail-parte-3":"tecnovara-gmail3","gmail - parte 3":"tecnovara-gmail3","tecnovara-gmail3":"tecnovara-gmail3"};
+    return aliases[id]||id;
+  }
   var catalog={
     "tecnovara-canva":{t:"Curso de Canva (Parte 1): Crea tus diseños",p:"Canva",l:10,u:"/cursodecanva/"},
     "tecnovara-canva2":{t:"Curso de Canva (Parte 2): Cómo invitar a alguien a mi proyecto",p:"Canva",l:6,u:"/cursodecanva/parte2/"},
@@ -239,11 +239,14 @@
     "tecnovara-drive":{t:"Curso de Google Drive",p:"Google Drive",l:6,u:"/cursodegoogledrive/seccion2/parte1/"},
     "tecnovara-chatgpt":{t:"Curso de ChatGPT: Cómo resumir un documento",p:"ChatGPT",l:5,u:"/cursodechatgpt/resumir-documento/"}
   };
-  var grid=document.getElementById("done-grid"),count=document.getElementById("done-count"),completedIds=ids.slice();
-  Object.keys(catalog).forEach(function(key){if(completedIds.indexOf(key)!==-1)return;var state=read(key,null);if(state&&Array.isArray(state.done)&&state.done.length>=catalog[key].l&&state.quiz&&state.quiz.fin&&state.quiz.fin.pass)completedIds.push(key)});
-  count.textContent=completedIds.length+(completedIds.length===1?" curso":" cursos");grid.replaceChildren();
-  if(!completedIds.length){var empty=document.createElement("p");empty.className="done-empty";empty.appendChild(document.createTextNode("Todavía no has completado ningún curso. "));var explore=document.createElement("a");explore.href="/cursos/";explore.textContent="Explorar cursos →";empty.appendChild(explore);grid.appendChild(empty)}
-  else{completedIds.forEach(function(id){var course=catalog[id]||{t:id,p:"Curso",l:0,u:"/cursos/"};var card=document.createElement("a");card.className="done-card interactive-window";card.href=course.u;var tag=document.createElement("span");tag.className="tag";tag.textContent="✓ Completado";var title=document.createElement("h3");title.textContent=course.t;var desc=document.createElement("p");desc.textContent=course.p;var meta=document.createElement("div");meta.className="meta";meta.textContent=course.l+" lecciones · 10 XP";card.append(tag,title,desc,meta);grid.appendChild(card)})}
+  function completedCourseIds(){
+    var ids=Array.isArray(xp.completedCourses)?xp.completedCourses:[];
+    Object.keys(catalog).forEach(function(key){var state=read(key,null);if(state&&Array.isArray(state.done)&&state.done.length>=catalog[key].l&&state.quiz&&state.quiz.fin&&state.quiz.fin.pass)ids.push(key)});
+    var seen={};
+    return ids.map(canonicalCourseId).filter(function(id){if(seen[id])return false;seen[id]=true;return true});
+  }
+  var completedIds=completedCourseIds();
+  document.getElementById("completed").textContent=completedIds.length;
 
   async function loadReports(){var box=document.getElementById("my-reports"),status=document.getElementById("report-status"),keys=read("tecnovara-reportes-claves",[]);box.replaceChildren();if(!Array.isArray(keys)||!keys.length){var empty=document.createElement("p");empty.className="muted";empty.textContent="Todavía no hay reportes guardados en este navegador.";box.appendChild(empty);return}status.textContent="Consultando tus mensajes…";var labels={pendiente:"Pendiente",revision:"En revisión",resuelto:"Resuelto"},found=0;for(var i=0;i<keys.length;i++){try{var response=await fetch("/api/reportes?accessKey="+encodeURIComponent(keys[i]),{cache:"no-store"}),data=await response.json();if(!response.ok)continue;(data.reportes||[]).forEach(function(item){found++;var card=document.createElement("article");card.className="my-report";var badge=document.createElement("span");badge.className="report-status "+item.estado;badge.textContent=labels[item.estado]||labels.pendiente;var title=document.createElement("h3");title.textContent=item.asunto;var body=document.createElement("p");body.textContent=item.descripcion;var date=document.createElement("small");date.textContent="Enviado: "+(item.fecha_envio?new Date(item.fecha_envio).toLocaleString("es-CL"):"");card.append(badge,title,body,date);if(item.respuesta){var answer=document.createElement("div");answer.className="report-answer";var heading=document.createElement("strong");heading.textContent="Respuesta del equipo";var reply=document.createElement("p");reply.textContent=item.respuesta;answer.append(heading,reply);card.appendChild(answer)}box.appendChild(card)})}catch(e){}}
     status.textContent=found?"":"Todavía no hay reportes guardados en este navegador.";if(!found){var none=document.createElement("p");none.className="muted";none.textContent="Todavía no hay reportes guardados en este navegador.";box.appendChild(none)}
