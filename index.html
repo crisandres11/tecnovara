@@ -161,8 +161,7 @@
     :root[data-theme=dark] .tema{background:rgba(24,34,63,.8);border-color:var(--line)}
     .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:28px;max-width:1100px;margin:30px auto 24px;padding:clamp(28px,5vw,58px);border:1px solid rgba(255,255,255,.7);border-radius:32px;background:linear-gradient(125deg,rgba(255,255,255,.82),rgba(230,237,255,.58) 58%,rgba(255,255,255,.44));box-shadow:0 26px 75px rgba(40,66,145,.13),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%)}
     :root[data-theme=dark] .hero{background:linear-gradient(125deg,rgba(24,39,78,.88),rgba(30,47,91,.74) 58%,rgba(34,48,80,.68));border-color:rgba(255,255,255,.16)}
-    .hero:before{width:260px;height:260px;right:12%;top:-160px;background:var(--acc);opacity:.09;z-index:0}
-    .hero:after{width:115px;height:115px;right:42%;bottom:-72px;background:var(--acc2);opacity:.22;z-index:0}
+    .hero:before,.hero:after{display:none}
     .hero-copy{position:relative;z-index:2}
     .hero-kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid rgba(47,91,255,.13);border-radius:999px;background:rgba(255,255,255,.56);color:var(--acc);font-size:.78rem;font-weight:700;letter-spacing:.015em}
     :root[data-theme=dark] .hero-kicker{background:rgba(255,255,255,.08);border-color:var(--line)}
@@ -180,12 +179,9 @@
     .hero-note{display:flex;align-items:center;gap:8px;margin-top:20px;color:var(--mut);font-size:.88rem;font-weight:600}
     .hero-note span{color:#d49a00;font-size:1.15rem}
     .hero-character{position:relative;z-index:1;display:grid;place-items:center;min-height:330px;isolation:isolate}
-    .character-orbit{position:absolute;left:50%;top:48%;border:1px solid rgba(65,104,229,.18);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-    .orbit-one{width:290px;height:290px;animation:orbit 24s linear infinite}
-    .orbit-two{width:350px;height:350px;border-style:dashed;opacity:.7;animation:orbit 36s linear infinite reverse}
-    @keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
-    .character-glass{position:relative;display:grid;place-items:center;width:min(260px,75%);aspect-ratio:1;border:1px solid rgba(255,255,255,.85);border-radius:42% 58% 52% 48%/48% 43% 57% 52%;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.95),rgba(218,229,255,.64) 56%,rgba(255,255,255,.25));box-shadow:0 28px 60px rgba(47,91,255,.15),inset 0 2px 0 rgba(255,255,255,.95);animation:morph 9s ease-in-out infinite alternate,characterFloat 5s ease-in-out infinite alternate}
-    :root[data-theme=dark] .character-glass{background:radial-gradient(circle at 35% 25%,rgba(133,157,255,.3),rgba(54,76,137,.3) 56%,rgba(255,255,255,.05));border-color:rgba(255,255,255,.22)}
+    .character-orbit{display:none}
+    .character-glass{position:relative;display:grid;place-items:center;width:min(260px,75%);aspect-ratio:1;border:1px solid rgba(255,255,255,.85);border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(218,229,255,.56));box-shadow:0 22px 48px rgba(47,91,255,.12),inset 0 2px 0 rgba(255,255,255,.95);animation:characterFloat 5s ease-in-out infinite alternate}
+    :root[data-theme=dark] .character-glass{background:linear-gradient(145deg,rgba(133,157,255,.22),rgba(54,76,137,.24));border-color:rgba(255,255,255,.22)}
     @keyframes morph{to{border-radius:55% 45% 43% 57%/42% 56% 44% 58%}}
     @keyframes characterFloat{to{transform:translateY(-9px) rotate(2deg)}}
     .character-glass img{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 15px 17px rgba(31,52,112,.2));animation:characterBob 3.8s ease-in-out infinite alternate}
@@ -217,7 +213,7 @@
       .hero{grid-template-columns:1fr;margin-top:18px;padding:32px 25px;gap:8px}
       .hero h1{font-size:clamp(2.35rem,10vw,3.7rem);max-width:14ch}
       .hero-character{min-height:275px;margin-top:5px}
-      .character-glass{width:210px}.orbit-one{width:245px;height:245px}.orbit-two{width:290px;height:290px}
+      .character-glass{width:210px}
       .character-message{right:0;bottom:8px}.chip-one{left:5%;top:20px}.chip-two{right:3%;top:48px}
       .acciones .btn{margin:0}
     }
@@ -227,7 +223,7 @@
       .hero{border-radius:24px;padding:27px 20px}
       .hero-kicker{font-size:.69rem}
       .hero-character{min-height:245px}
-      .character-glass{width:185px}.orbit-one{width:215px;height:215px}.orbit-two{width:255px;height:255px}
+      .character-glass{width:185px}
       .character-message{right:-3px;max-width:220px}
       .hero-note{font-size:.8rem}
     }
@@ -274,7 +270,7 @@
       <div class="hero-note"><span aria-hidden="true">✦</span> Gratis, práctico y para aprender a tu manera.</div>
     </div>
     <div class="hero-character" aria-label="Tecnotín, personaje de TECNOVARA">
-      <div class="character-orbit orbit-one"></div><div class="character-orbit orbit-two"></div>
+      
       <div class="character-glass">
         <img src="/assets/Tecnotin.png" alt="Tecnotín, el personaje de TECNOVARA" width="220" height="220">
       </div>

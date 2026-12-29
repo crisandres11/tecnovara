@@ -21,17 +21,17 @@
     @keyframes float{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
     @keyframes shine{to{background-position:-220% 0}}
     .shell{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:22px 0 60px}
-    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;animation:rise .55s both}
+    .topbar{position:relative;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;animation:rise .55s both}
     .brand{font:800 1.28rem Manrope,sans-serif;letter-spacing:-.06em;text-decoration:none;color:var(--ink)}
     .brand b{color:var(--accent)}
     .top-actions{display:flex;align-items:center;gap:10px}
     .nav-link{color:var(--accent);font-weight:700;text-decoration:none;padding:10px 14px;border-radius:999px;transition:background .25s,transform .25s}
     .nav-link:hover{background:var(--glass);transform:translateY(-2px)}
-    .menu-wrap{position:relative}
+    .menu-wrap{position:relative;z-index:41}
     .menu-trigger{display:flex;align-items:center;gap:10px;padding:9px 15px 9px 10px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:0 9px 28px rgba(38,57,112,.12),inset 0 1px 0 rgba(255,255,255,.9);color:var(--ink);font:700 .92rem "DM Sans",sans-serif;cursor:pointer;transition:transform .25s,box-shadow .25s}
     .menu-trigger:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(38,57,112,.18),inset 0 1px 0 rgba(255,255,255,.9)}
     .menu-trigger .dots{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.32));font-size:1.15rem}
-    .menu-panel{position:absolute;z-index:20;top:calc(100% + 12px);right:0;width:min(290px,calc(100vw - 36px));padding:10px;border:1px solid var(--line);border-radius:24px;background:var(--glass-strong);backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%);box-shadow:0 24px 70px rgba(24,39,83,.22),inset 0 1px 0 rgba(255,255,255,.8);opacity:0;visibility:hidden;transform:translateY(-9px) scale(.97);transform-origin:top right;transition:opacity .22s,transform .22s,visibility .22s}
+    .menu-panel{position:absolute;z-index:42;top:calc(100% + 12px);right:0;width:min(290px,calc(100vw - 36px));padding:10px;border:1px solid var(--line);border-radius:24px;background:var(--glass-strong);backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%);box-shadow:0 24px 70px rgba(24,39,83,.22),inset 0 1px 0 rgba(255,255,255,.8);opacity:0;visibility:hidden;transform:translateY(-9px) scale(.97);transform-origin:top right;transition:opacity .22s,transform .22s,visibility .22s}
     .menu-wrap.open .menu-panel{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
     .menu-label{padding:8px 12px 10px;color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
     .menu-item{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border:0;border-radius:15px;background:transparent;color:var(--ink);font:700 .94rem "DM Sans",sans-serif;text-decoration:none;text-align:left;cursor:pointer;transition:background .2s,transform .2s}
@@ -119,7 +119,7 @@
       <a class="nav-link" href="/cursos/">Explorar cursos →</a>
       <a class="nav-link" href="/en/learning/">English</a>
       <div class="menu-wrap" id="user-menu">
-        <button class="menu-trigger" id="user-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-panel" data-sound-hover>
+        <button class="menu-trigger" id="user-menu-btn" type="button" data-sound-hover="pick" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-panel">
           <span class="dots" aria-hidden="true">☰</span><span class="menu-word">Mi menú</span>
         </button>
         <nav class="menu-panel" id="user-menu-panel" aria-label="Menú de aprendizaje">
@@ -134,7 +134,7 @@
     </div>
   </header>
 
-  <section class="hero glass interactive-window" id="resumen" data-sound-hover>
+  <section class="hero glass interactive-window" id="resumen">
     <img src="/assets/Tecnotin.png" alt="Tecnotín">
     <div class="hero-copy">
       <p class="eyebrow">TU ESPACIO DE APRENDIZAJE</p>
@@ -144,27 +144,27 @@
   </section>
 
   <section class="stats" aria-label="Resumen de progreso">
-    <article class="stat glass interactive-window" data-sound-hover><span class="stat-icon" aria-hidden="true">🔥</span><div><small>Racha actual</small><strong class="stat-value" id="streak">0 días</strong></div></article>
-    <article class="stat glass interactive-window" data-sound-hover><span class="stat-icon" aria-hidden="true">⚡</span><div><small>Experiencia total</small><strong class="stat-value" id="total">0 XP</strong></div></article>
-    <article class="stat glass interactive-window" data-sound-hover><span class="stat-icon" aria-hidden="true">🎓</span><div><small>Cursos completados</small><strong class="stat-value" id="completed">0</strong></div></article>
+    <article class="stat glass interactive-window"><span class="stat-icon" aria-hidden="true">🔥</span><div><small>Racha actual</small><strong class="stat-value" id="streak">0 días</strong></div></article>
+    <article class="stat glass interactive-window"><span class="stat-icon" aria-hidden="true">⚡</span><div><small>Experiencia total</small><strong class="stat-value" id="total">0 XP</strong></div></article>
+    <article class="stat glass interactive-window"><span class="stat-icon" aria-hidden="true">🎓</span><div><small>Cursos completados</small><strong class="stat-value" id="completed">0</strong></div></article>
   </section>
 
   <div class="layout">
-    <section class="panel glass interactive-window" data-sound-hover>
+    <section class="panel glass interactive-window">
       <div class="streak-head"><div><h2>Tu semana de aprendizaje</h2><p class="muted" id="streak-note">Cada paso cuenta. ¡Sigue así!</p></div><span class="pill">🔥 <span id="best">0 días</span> mejor racha</span></div>
       <div class="week" id="week" aria-label="Actividad de la semana"></div>
       <div class="xp-head"><div><h2>Tu experiencia</h2><p class="muted" id="level">Nivel 1</p></div><strong id="next-level">0 / 100 XP</strong></div>
       <div class="meter" id="xp-progress" role="progressbar" aria-label="Progreso al siguiente nivel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="xpbar"></span></div>
       <p class="level-note" id="level-note">100 XP para alcanzar el siguiente nivel.</p>
       <div class="mini-grid">
-        <div class="mini interactive-window" data-sound-hover><small>XP esta semana</small><strong id="weekly">0 XP</strong></div>
-        <div class="mini interactive-window" data-sound-hover><small>XP semana anterior</small><strong id="last-week">0 XP</strong></div>
-        <div class="mini interactive-window" data-sound-hover><small>Semanas perfectas</small><strong id="perfect">0</strong></div>
-        <div class="mini interactive-window" data-sound-hover><small>Tu mejor racha</small><strong id="best-mini">0 días</strong></div>
+        <div class="mini interactive-window"><small>XP esta semana</small><strong id="weekly">0 XP</strong></div>
+        <div class="mini interactive-window"><small>XP semana anterior</small><strong id="last-week">0 XP</strong></div>
+        <div class="mini interactive-window"><small>Semanas perfectas</small><strong id="perfect">0</strong></div>
+        <div class="mini interactive-window"><small>Tu mejor racha</small><strong id="best-mini">0 días</strong></div>
       </div>
     </section>
 
-    <section class="panel glass interactive-window" data-sound-hover>
+    <section class="panel glass interactive-window">
       <h2>Un reto con Tecnotín</h2>
       <p class="muted" id="quiz-intro">Tu mascota puede preparar un pequeño quiz a partir de tus plataformas favoritas.</p>
       <div style="display:flex;align-items:center;gap:14px;margin:20px 0 16px">
@@ -174,12 +174,12 @@
       <a class="button" href="/aprendizaje/quiz/" id="quiz-link">Hacer mi quiz <span aria-hidden="true">→</span></a>
     </section>
 
-    <section class="panel glass done-panel interactive-window" id="cursos-hechos" data-sound-hover>
+    <section class="panel glass done-panel interactive-window" id="cursos-hechos">
       <div class="done-head"><div><h2>Cursos hechos</h2><p class="muted">Los cursos que ya terminaste y puedes volver a repasar.</p></div><span class="done-count" id="done-count">0 cursos</span></div>
       <div class="done-grid" id="done-grid"><p class="done-empty">Todavía no has completado ningún curso. <a href="/cursos/">Explorar cursos →</a></p></div>
     </section>
 
-    <section class="panel glass reports-panel interactive-window" id="reportes" data-sound-hover>
+    <section class="panel glass reports-panel interactive-window" id="reportes">
       <h2>Mis reportes y sugerencias</h2>
       <p class="muted">Consulta el estado de tus mensajes y lee las respuestas del equipo de TECNOVARA.</p>
       <form id="report-lookup" class="report-lookup">
@@ -192,7 +192,7 @@
       <div id="my-reports" class="my-reports"><p class="muted">Todavía no hay reportes guardados en este navegador.</p></div>
     </section>
 
-    <section class="panel glass quiz interactive-window" data-sound-hover>
+    <section class="panel glass quiz interactive-window">
       <div class="quiz-copy"><h2>¿Qué sigue en tu aprendizaje?</h2><p class="muted">Explora nuevos contenidos y descubre otra herramienta digital.</p></div>
       <a class="button" href="/cursos/">Explorar cursos <span aria-hidden="true">→</span></a>
     </section>
@@ -265,10 +265,19 @@
 
 (function(){
   "use strict";
-  var lastHover=0;
+  var lastPick=0;
   function play(path,volume){try{var audio=new Audio(path);audio.volume=volume;audio.preload="auto";var promise=audio.play();if(promise&&promise.catch)promise.catch(function(){})}catch(e){}}
   document.addEventListener("click",function(event){var target=event.target;if(target&&target.closest&&target.closest("a,button,[role=button]"))play("/assets/Click.mp3",.24)});
-  document.addEventListener("pointerover",function(event){var target=event.target;if(!target||!target.closest)return;var windowEl=target.closest("[data-sound-hover],.interactive-window");if(!windowEl||windowEl.contains(event.relatedTarget))return;var now=Date.now();if(now-lastHover<130)return;lastHover=now;play("/assets/Pick.mp3",.18)});
+  document.addEventListener("pointerover",function(event){
+    var target=event.target;
+    if(!target||!target.closest)return;
+    var control=target.closest('[data-sound-hover="pick"]');
+    if(!control||control.contains(event.relatedTarget))return;
+    var now=Date.now();
+    if(now-lastPick<450)return;
+    lastPick=now;
+    play("/assets/Pick.mp3",.18);
+  });
 })();
 </script>
 </body>
