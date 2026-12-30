@@ -11,7 +11,7 @@ Ruta: `POST /api/chatgpt-dashboard`
 - `create-code`: llamada desde TECNOVARA. Requiere `username` y `ownerKey`; comprueba el hash de propietario en `perfiles_publicos/{username}`. Genera un código aleatorio de 16 caracteres hexadecimales, válido durante 5 minutos y de un solo uso. Limita la generación a una solicitud cada 30 segundos por perfil.
 - `exchange`: llamada servidor a servidor desde el conector/plugin. Recibe un código aleatorio de 64 bits y devuelve un token aleatorio de 256 bits. Limita los intentos de canje a 12 por minuto y dirección de origen; solo guarda un hash de esa dirección para aplicar el límite. El código se reclama mediante una transacción atómica y no puede canjearse dos veces.
 - `dashboard`: requiere `Authorization: Bearer <access_token>`. Devuelve únicamente estadísticas públicas del perfil y los datos de aprendizaje sincronizados para ese mismo perfil.
-- `sync`: llamada desde TECNOVARA con la clave de propietario. Guarda una lista permitida de cursos completados/en progreso y la fecha de última actividad.
+- `sync`: llamada desde TECNOVARA con la clave de propietario. Guarda cursos completados/en progreso, fecha de última actividad y fecha individual de finalización por curso.
 - `revoke`: llamada desde TECNOVARA con la clave de propietario. Revoca todos los tokens del perfil.
 
 ### Almacenamiento Firebase
@@ -28,9 +28,9 @@ Los códigos y tokens en claro no se almacenan en Firebase. Los códigos tienen 
 ### Límites conocidos que deben resolverse en las siguientes etapas
 
 1. La API no vincula todavía reportes anónimos a perfiles. No expone reportes a ChatGPT para evitar revelar reportes de otras personas.
-2. El seguimiento actual no conserva una fecha individual por cada curso completado. Por eso todavía no se ofrece una lista fiable de «cursos hechos hoy».
-3. La sincronización de progreso debe integrarse con el flujo real de finalización/inicio de cada curso. Los datos enviados desde el navegador son autodeclarados y no constituyen certificaciones.
-4. La interfaz de `/configuracion` y el conector de ChatGPT deben implementarse antes de habilitar el flujo para usuarios.
+2. Las fechas individuales se registran desde las páginas de finalización que cargan el sincronizador. Las finalizaciones antiguas no tienen fecha histórica recuperable; solo se podrán mostrar como completadas sin atribuirles una fecha.
+3. La sincronización se ejecuta desde el panel de aprendizaje y desde las páginas de finalización integradas. Los datos enviados desde el navegador son autodeclarados y no constituyen certificaciones.
+4. La interfaz de conexión ya está añadida en `/configuracion`; todavía falta publicar y conectar el conector de ChatGPT.
 5. El token expira a los 90 días. El usuario puede revocar todas las conexiones desde TECNOVARA.
 
 ### Pruebas necesarias antes de producción
