@@ -22,7 +22,9 @@ const PRE = [
   "/cursodegoogledrive/seccion2/parte1/", "/cursodegoogledrive/seccion2/parte1/logrado/",
   "/cursodezoom/seccion2/", "/cursodechatgpt/resumir-documento/", "/cursodechatgpt/resumir-documento/logrado/",
 
-  "/pt/", "/pt/cursos/", "/pt/noticias/", "/pt/noticias/2027-ano-novo.html", "/noticias/2027-ano-nuevo.html", "/en/news/2027-new-year.html", "/assets/glass-global.css",\n\n  /* ---------- English ---------- */
+  "/pt/", "/pt/cursos/", "/pt/noticias/", "/pt/noticias/2027-ano-novo.html", "/noticias/2027-ano-nuevo.html", "/en/news/2027-new-year.html", "/assets/glass-global.css",
+
+  /* ---------- English ---------- */
   "/en/", "/en/courses/", "/en/courses/part2/",
   "/en/older-adults/courses/", "/en/older-adults/google-docs/", "/en/older-adults/google-docs/logrado/",
   "/en/chatgptcourse/summarize-document/", "/en/chatgptcourse/summarize-document/logrado/",
