@@ -5,7 +5,11 @@ const { createHash, randomBytes } = require("node:crypto");
 
 const DATABASE_URL = process.env.FIREBASE_DATABASE_URL;
 const SERVICE_ACCOUNT_JSON = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
-const APP_ORIGIN = "https://tecnovara.vercel.app";
+const ALLOWED_ORIGINS = new Set([
+  "https://tecnovara.vercel.app",
+  "https://tecnovara-n4uo9my9b-cris-e934.vercel.app",
+  "https://tecnovara-git-feature-chatgpt-dashboard-connection-cris-e934.vercel.app"
+]);
 const CODE_TTL_MS = 5 * 60 * 1000;
 const TOKEN_TTL_MS = 90 * 24 * 60 * 60 * 1000;
 const CODE_COOLDOWN_MS = 30 * 1000;
@@ -117,9 +121,10 @@ function cleanDate(value) {
 
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin;
-  if (origin && origin !== APP_ORIGIN) return send(res, 403, { error: "Origen no autorizado." });
-  if (origin === APP_ORIGIN) {
-    res.setHeader("Access-Control-Allow-Origin", APP_ORIGIN);
+  const originAllowed = Boolean(origin && ALLOWED_ORIGINS.has(origin));
+  if (origin && !originAllowed) return send(res, 403, { error: "Origen no autorizado." });
+  if (originAllowed) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
   }
 
@@ -137,7 +142,7 @@ module.exports = async function handler(req, res) {
   const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
   const action = String(body.action || "");
   const browserAction = ["create-code", "sync", "revoke"].includes(action);
-  if (browserAction && origin !== APP_ORIGIN) return send(res, 403, { error: "Esta acción solo se puede iniciar desde TECNOVARA." });
+  if (browserAction && !originAllowed) return send(res, 403, { error: "Esta acción solo se puede iniciar desde TECNOVARA." });
 
   try {
     const db = database();
