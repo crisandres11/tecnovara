@@ -4,7 +4,7 @@
 
 Esta API implementa el intercambio de un código de un solo uso por un permiso de lectura limitado al perfil que lo autorizó. No requiere Firebase Authentication: utiliza la clave de propietario ya existente en `tecnovara-profile-owner`, que nunca se envía a ChatGPT.
 
-Ruta: `POST /api/chatgpt-dashboard`
+Rutas: `POST /api/chatgpt-dashboard` (API de vinculación/sincronización) y `POST /api/mcp` (servidor MCP Streamable HTTP para ChatGPT).
 
 ### Acciones
 
@@ -12,7 +12,7 @@ Ruta: `POST /api/chatgpt-dashboard`
 - `exchange`: llamada servidor a servidor desde el conector/plugin. Recibe un código aleatorio de 64 bits y devuelve un token aleatorio de 256 bits. Limita los intentos de canje a 12 por minuto y dirección de origen; solo guarda un hash de esa dirección para aplicar el límite. El código se reclama mediante una transacción atómica y no puede canjearse dos veces.
 - `dashboard`: requiere `Authorization: Bearer <access_token>`. Devuelve únicamente estadísticas públicas del perfil y los datos de aprendizaje sincronizados para ese mismo perfil.
 - `sync`: llamada desde TECNOVARA con la clave de propietario. Guarda cursos completados/en progreso, fecha de última actividad y fecha individual de finalización por curso.
-- `revoke`: llamada desde TECNOVARA con la clave de propietario. Revoca todos los tokens del perfil.
+- `revoke`: llamada desde TECNOVARA con la clave de propietario. Revoca todos los tokens del perfil.\n\n### Herramientas MCP\n\nEl servidor `/api/mcp` expone `connect_tecnovara` (canjea el código de un solo uso), `get_tecnovara_dashboard` (lee el perfil vinculado) y `disconnect_tecnovara` (revoca el token de esa sesión). Cada sesión MCP usa un identificador aleatorio; Firebase guarda solo el hash del identificador y el hash del token. Las sesiones caducan a los 30 días y el token de lectura a los 90 días.
 
 ### Almacenamiento Firebase
 
@@ -30,7 +30,7 @@ Los códigos y tokens en claro no se almacenan en Firebase. Los códigos tienen 
 1. La API no vincula todavía reportes anónimos a perfiles. No expone reportes a ChatGPT para evitar revelar reportes de otras personas.
 2. Las fechas individuales se registran desde las páginas de finalización que cargan el sincronizador. Las finalizaciones antiguas no tienen fecha histórica recuperable; solo se podrán mostrar como completadas sin atribuirles una fecha.
 3. La sincronización se ejecuta desde el panel de aprendizaje y desde las páginas de finalización integradas. Los datos enviados desde el navegador son autodeclarados y no constituyen certificaciones.
-4. La interfaz de conexión ya está añadida en `/configuracion`; todavía falta publicar y conectar el conector de ChatGPT.
+4. La interfaz de conexión y el servidor MCP ya están añadidos. Falta empaquetar/instalar el plugin privado y verificar la conexión desde ChatGPT.
 5. El token expira a los 90 días. El usuario puede revocar todas las conexiones desde TECNOVARA.
 
 ### Pruebas necesarias antes de producción
