@@ -1,4 +1,4 @@
-const V = "tecnovara-v38";
+const V = "tecnovara-v39";
 const PRE = [
   /* ---------- Spanish ---------- */
   "/adultosmayores/cursos/", "/adultosmayores/gmail/", "/adultosmayores/google-meet/", "/adultosmayores/google-docs/", "/adultosmayores/google-docs/logrado/",
@@ -22,7 +22,7 @@ const PRE = [
   "/cursodegoogledrive/seccion2/parte1/", "/cursodegoogledrive/seccion2/parte1/logrado/",
   "/cursodezoom/seccion2/", "/cursodechatgpt/resumir-documento/", "/cursodechatgpt/resumir-documento/logrado/",
 
-  /* ---------- English ---------- */
+  "/pt/", "/pt/cursos/", "/pt/noticias/", "/pt/noticias/2027-ano-novo.html", "/noticias/2027-ano-nuevo.html", "/en/news/2027-new-year.html", "/assets/glass-global.css",\n\n  /* ---------- English ---------- */
   "/en/", "/en/courses/", "/en/courses/part2/",
   "/en/older-adults/courses/", "/en/older-adults/google-docs/", "/en/older-adults/google-docs/logrado/",
   "/en/chatgptcourse/summarize-document/", "/en/chatgptcourse/summarize-document/logrado/",
