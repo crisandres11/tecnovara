@@ -1,15 +1,20 @@
 "use strict";
 const admin=require("firebase-admin");
 const {createHash}=require("node:crypto");
-const DB=process.env.FIREBASE_DATABASE_URL, SA=process.env.FIREBASE_SERVICE_ACCOUNT_JSON, ORIGIN="https://tecnovara.vercel.app";
+const DB=process.env.FIREBASE_DATABASE_URL, SA=process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+const ALLOWED_ORIGINS = new Set([
+  "https://tecnovara.vercel.app",
+  "https://tecnovara-n4uo9my9b-cris-e934.vercel.app",
+  "https://tecnovara-git-feature-chatgpt-dashboard-connection-cris-e934.vercel.app"
+]);
 function db(){if(!DB||!SA)throw Error("Firebase no configurado");let c;try{c=JSON.parse(SA)}catch{throw Error("Credenciales Firebase inválidas")}const a=admin.apps.length?admin.app():admin.initializeApp({credential:admin.credential.cert(c),databaseURL:DB});return admin.database(a)}
 function send(res,s,v){res.status(s).setHeader("Content-Type","application/json; charset=utf-8");res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");return res.send(JSON.stringify(v))}
 function username(v){return typeof v==="string"&&/^[a-z0-9_]{3,20}$/.test(v)}
 function ownerHash(v){return typeof v==="string"&&v.length>=32&&v.length<=128?createHash("sha256").update(v).digest("hex"):""}
 function owns(p,k){const h=ownerHash(k);return Boolean(h&&p&&p.ownerHash&&h===p.ownerHash)}
 module.exports=async function(req,res){
- const o=req.headers.origin;if(o&&o!==ORIGIN)return send(res,403,{error:"Origen no autorizado."});
- if(o===ORIGIN){res.setHeader("Access-Control-Allow-Origin",ORIGIN);res.setHeader("Vary","Origin")}
+ const o=req.headers.origin,originAllowed=Boolean(o&&ALLOWED_ORIGINS.has(o));if(o&&!originAllowed)return send(res,403,{error:"Origen no autorizado."});
+ if(originAllowed){res.setHeader("Access-Control-Allow-Origin",o);res.setHeader("Vary","Origin")}
  if(req.method==="OPTIONS"){res.setHeader("Access-Control-Allow-Methods","GET, POST, OPTIONS");res.setHeader("Access-Control-Allow-Headers","Content-Type");return res.status(204).end()}
  if(req.method!=="GET"&&req.method!=="POST")return send(res,405,{error:"Método no permitido."});
  try{
