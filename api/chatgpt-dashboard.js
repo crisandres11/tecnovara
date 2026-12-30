@@ -101,6 +101,16 @@ function cleanCompleted(value) {
   return [...new Set(value.filter(id => typeof id === "string" && COURSE_IDS.has(id)))].slice(0, COURSE_IDS.size);
 }
 
+function cleanCompletionDates(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const out = {};
+  Object.keys(value).slice(0, COURSE_IDS.size).forEach(id => {
+    const date = value[id];
+    if (COURSE_IDS.has(id) && typeof date === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(date)) out[id] = date;
+  });
+  return out;
+}
+
 function cleanDate(value) {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : "";
 }
@@ -240,6 +250,8 @@ module.exports = async function handler(req, res) {
         },
         learning: {
           completedCourses: Array.isArray(data.completedCourses) ? data.completedCourses : [],
+          completionDates: data.completionDates && typeof data.completionDates === "object" ? data.completionDates : {},
+          todayCourses: Object.keys(data.completionDates || {}).filter(id => data.completionDates[id] === new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())),
           inProgressCourses: Array.isArray(data.inProgressCourses) ? data.inProgressCourses : [],
           lastLearningDate: data.lastLearningDate || "",
           syncedAt: data.syncedAt || ""
@@ -259,6 +271,7 @@ module.exports = async function handler(req, res) {
       }
       const payload = {
         completedCourses: cleanCompleted(body.completedCourses),
+        completionDates: cleanCompletionDates(body.completionDates),
         inProgressCourses: cleanProgress(body.inProgressCourses),
         lastLearningDate: cleanDate(body.lastLearningDate),
         syncedAt: new Date().toISOString()
