@@ -220,6 +220,64 @@
       .btn.pulse { animation:none; }
     }
     @media(max-width:760px) { .why { grid-template-columns:1fr; } .top nav { gap:12px; } .btn.alt { margin:10px 0 0; } .hero { padding:44px 0; } .hero::before { width:130px; height:130px; right:10px; top:10px; } .hero::after { right:110px; bottom:10px; } }
+  
+    /* Final glass overrides: placed after the base styles */
+    body {
+      background:
+        radial-gradient(ellipse at 12% 8%,rgba(47,91,255,.13),transparent 34rem),
+        radial-gradient(ellipse at 88% 34%,rgba(255,201,60,.12),transparent 30rem),
+        var(--bg);
+      background-attachment:fixed;
+    }
+    .top {
+      background:color-mix(in srgb,var(--bg) 72%,transparent);
+      -webkit-backdrop-filter:blur(22px) saturate(165%);
+      backdrop-filter:blur(22px) saturate(165%);
+      border-bottom-color:var(--glass-border);
+    }
+    .btn { border-radius:999px; box-shadow:0 8px 24px rgba(47,91,255,.14); }
+    .btn.alt {
+      background:var(--glass);
+      border:1px solid var(--glass-border);
+      -webkit-backdrop-filter:blur(16px) saturate(150%);
+      backdrop-filter:blur(16px) saturate(150%);
+      box-shadow:0 8px 24px rgba(20,33,61,.06);
+    }
+    .noticia, .why > div, .steps li, .note, dialog {
+      background:var(--glass);
+      border:1px solid var(--glass-border);
+      border-radius:22px;
+      box-shadow:0 14px 38px rgba(20,33,61,.07),inset 0 1px 0 rgba(255,255,255,.28);
+      -webkit-backdrop-filter:blur(18px) saturate(150%);
+      backdrop-filter:blur(18px) saturate(150%);
+    }
+    .noticia { border-left:5px solid var(--acc2); padding:24px 26px; }
+    .why { border-top:0; gap:16px; padding-top:8px; }
+    .why > div { padding:22px; min-height:150px; }
+    .steps { gap:16px; }
+    .steps li { padding:20px; border-top:3px solid var(--acc); }
+    .alt-bg {
+      background:color-mix(in srgb,var(--surf) 48%,transparent);
+      border-block-color:var(--glass-border);
+      -webkit-backdrop-filter:blur(12px);
+      backdrop-filter:blur(12px);
+    }
+    .note { padding:14px 18px; }
+    .tema {
+      border-radius:999px;
+      background:var(--glass);
+      -webkit-backdrop-filter:blur(14px);
+      backdrop-filter:blur(14px);
+    }
+    dialog { border-radius:26px; }
+    footer { border-top-color:var(--glass-border); }
+    @media(max-width:760px) {
+      .hero { padding-top:54px; }
+      .why { gap:12px; }
+      .why > div { min-height:0; }
+      .noticia { padding:20px; }
+    }
+
   </style>
   <script type="application/ld+json">
   { "@context":"https://schema.org", "@type":"WebSite", "name":"TECNOVARA", "url":"https://tecnovara.vercel.app/en/", "inLanguage":"en", "description":"Independent digital academy with free courses." }
