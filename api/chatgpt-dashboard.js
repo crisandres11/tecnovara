@@ -106,7 +106,7 @@ function cleanCompletionDates(value) {
   const out = {};
   Object.keys(value).slice(0, COURSE_IDS.size).forEach(id => {
     const date = value[id];
-    if (COURSE_IDS.has(id) && typeof date === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(date)) out[id] = date;
+    if (COURSE_IDS.has(id) && typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)) out[id] = date;
   });
   return out;
 }
