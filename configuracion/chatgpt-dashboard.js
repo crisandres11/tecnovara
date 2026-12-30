@@ -1,0 +1,12 @@
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)},generate=$("chatgpt-generate"),revoke=$("chatgpt-revoke"),status=$("chatgpt-status"),area=$("chatgpt-code-area"),code=$("chatgpt-code");
+function profile(){try{return JSON.parse(localStorage.getItem("tecnovara-perfil")||"null")}catch(_){return null}}
+function credentials(){var p=profile(),k="";try{k=localStorage.getItem("tecnovara-profile-owner")||""}catch(_){}if(!p||!p.username||!p.name||k.length<32)throw Error("Primero crea tu perfil en TECNOVARA y vuelve aquí.");return{username:p.username,ownerKey:k}}
+function message(t,e){status.textContent=t;status.classList.toggle("error",!!e)}
+async function post(body){var r=await fetch("/api/chatgpt-dashboard",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store"}),d=await r.json().catch(function(){return{}});if(!r.ok)throw Error(d.error||"No se pudo completar la operación.");return d}
+generate.addEventListener("click",async function(){generate.disabled=true;area.hidden=true;message("Generando un código seguro…",false);try{var d=await post(Object.assign({action:"create-code"},credentials()));code.textContent=d.code;area.hidden=false;message("Código generado. Caduca en cinco minutos.",false)}catch(e){message(e.message,true)}finally{generate.disabled=false}});
+$("chatgpt-copy").addEventListener("click",async function(){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(code.textContent);else{var x=document.createElement("textarea");x.value=code.textContent;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove()}message("Código copiado. Pégalo solo en el flujo oficial de conexión.",false)}catch(_){message("Selecciona el código y cópialo manualmente.",true)}});
+revoke.addEventListener("click",async function(){if(!window.confirm("¿Quieres revocar todas las conexiones de ChatGPT de este perfil?"))return;revoke.disabled=true;message("Revocando conexiones…",false);try{await post(Object.assign({action:"revoke"},credentials()));area.hidden=true;message("Se revocaron todas las conexiones de ChatGPT.",false)}catch(e){message(e.message,true)}finally{revoke.disabled=false}});
+if(window.TecnovaraDashboardSync)window.TecnovaraDashboardSync().catch(function(){});
+})();
