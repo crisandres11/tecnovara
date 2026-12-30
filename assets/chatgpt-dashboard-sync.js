@@ -20,7 +20,7 @@ if(justCompleted&&CATALOG[justCompleted]){history[justCompleted]=today;try{local
 Object.keys(history).forEach(function(k){if(CATALOG[k]&&ids.indexOf(k)<0)ids.push(k)});
 ids=ids.filter(function(k,i,a){return CATALOG[k]&&a.indexOf(k)===i});
 var progress=[];Object.keys(CATALOG).forEach(function(k){if(ids.indexOf(k)>=0)return;var s=read(CATALOG[k].storage,null);if(!s||!Array.isArray(s.done)||!s.done.length)return;var n=Math.min(CATALOG[k].total,s.done.length);if(n>0&&n<CATALOG[k].total)progress.push({id:k,lessonsDone:n,totalLessons:CATALOG[k].total})});
-var dates={};Object.keys(history).forEach(function(k){if(CATALOG[k]&&/^\\d{4}-\\d{2}-\\d{2}$/.test(history[k]))dates[k]=history[k]});
+var dates={};Object.keys(history).forEach(function(k){if(CATALOG[k]&&/^\d{4}-\d{2}-\d{2}$/.test(history[k]))dates[k]=history[k]});
 var streak=read("tecnovara-racha",{});return{completedCourses:ids,completionDates:dates,inProgressCourses:progress,lastLearningDate:streak.lastCompletedDate||Object.keys(dates).map(function(k){return dates[k]}).sort().pop()||""}}
 async function sync(){var p=read(PROFILE_KEY,null),key="";try{key=localStorage.getItem(OWNER_KEY)||""}catch(_){}if(!p||!p.username||!p.name||key.length<32)return{skipped:true};var data=build(),m=stats(data.completedCourses.length);
 var a=await fetch("/api/perfiles",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"register",username:p.username,name:p.name,ownerKey:key,stats:m}),cache:"no-store"});if(!a.ok)throw Error("No se pudieron sincronizar las estadísticas del perfil.");
