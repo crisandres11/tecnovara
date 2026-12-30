@@ -9,12 +9,15 @@ const APP_ORIGIN = "https://tecnovara.vercel.app";
 const CODE_TTL_MS = 5 * 60 * 1000;
 const TOKEN_TTL_MS = 90 * 24 * 60 * 60 * 1000;
 const CODE_COOLDOWN_MS = 30 * 1000;
+const EXCHANGE_WINDOW_MS = 60 * 1000;
+const EXCHANGE_MAX_ATTEMPTS = 12;
 
 const COURSE_IDS = new Set([
-  "tecnovara-canva", "tecnovara-canva2", "tecnovara-gmail",
-  "tecnovara-gmail2", "tecnovara-gmail3", "tecnovara-forms",
-  "tecnovara-docs", "tecnovara-docs3", "tecnovara-meet",
-  "tecnovara-classroom", "tecnovara-drive", "tecnovara-chatgpt"
+  "canva", "canva-parte-2",
+  "gmail", "gmail-parte-2", "gmail-parte-3",
+  "google-forms", "google-docs", "google-docs-parte-2", "google-docs-parte-3",
+  "google-meet", "classroom", "google-drive",
+  "chatgpt-resumir-documento"
 ]);
 
 function database() {
@@ -54,6 +57,27 @@ function validOwnerKey(value) {
 function owns(profile, ownerKey) {
   return Boolean(profile && profile.ownerHash && validOwnerKey(ownerKey) &&
     hash(ownerKey) === profile.ownerHash);
+}
+
+function exchangeAddress(req) {
+  const raw = req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "";
+  const value = Array.isArray(raw) ? raw[0] : String(raw).split(",")[0].trim();
+  return value.slice(0, 100) || "unknown";
+}
+
+async function allowExchangeAttempt(db, req) {
+  const now = Date.now();
+  const key = hash(exchangeAddress(req));
+  const ref = db.ref("chatgpt_dashboard/exchange_rate").child(key);
+  const result = await ref.transaction(current => {
+    if (!current || now - Number(current.windowStart) >= EXCHANGE_WINDOW_MS) {
+      return { windowStart: now, count: 1 };
+    }
+    const count = Number(current.count) || 0;
+    if (count >= EXCHANGE_MAX_ATTEMPTS) return;
+    return { windowStart: Number(current.windowStart), count: count + 1 };
+  });
+  return result.committed;
 }
 
 function cleanProgress(value) {
@@ -127,7 +151,7 @@ module.exports = async function handler(req, res) {
       });
       if (!rate.committed) return send(res, 429, { error: "Espera unos segundos antes de generar otro código." });
 
-      const code = randomBytes(5).toString("hex");
+      const code = randomBytes(8).toString("hex");
       const codeHash = hash(code);
       await root.child("codes").child(codeHash).set({
         username,
@@ -146,7 +170,10 @@ module.exports = async function handler(req, res) {
     if (action === "exchange") {
       if (origin) return send(res, 403, { error: "El canje debe realizarse desde el servicio de conexión." });
       const code = typeof body.code === "string" ? body.code.trim().toLowerCase() : "";
-      if (!/^[a-f0-9]{10}$/.test(code)) return send(res, 400, { error: "El código no es válido." });
+      if (!/^[a-f0-9]{16}$/.test(code)) return send(res, 400, { error: "El código no es válido." });
+      if (!await allowExchangeAttempt(db, req)) {
+        return send(res, 429, { error: "Has realizado demasiados intentos. Espera un minuto y vuelve a intentarlo." });
+      }
 
       const codeRef = root.child("codes").child(hash(code));
       const now = Date.now();

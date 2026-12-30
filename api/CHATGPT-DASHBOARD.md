@@ -8,8 +8,8 @@ Ruta: `POST /api/chatgpt-dashboard`
 
 ### Acciones
 
-- `create-code`: llamada desde TECNOVARA. Requiere `username` y `ownerKey`; comprueba el hash de propietario en `perfiles_publicos/{username}`. Genera un código aleatorio de 10 caracteres hexadecimales, válido durante 5 minutos y de un solo uso. Limita la generación a una solicitud cada 30 segundos por perfil.
-- `exchange`: llamada servidor a servidor desde el conector/plugin. Recibe el código y devuelve un token aleatorio de 256 bits. El código se reclama mediante una transacción atómica y no puede canjearse dos veces.
+- `create-code`: llamada desde TECNOVARA. Requiere `username` y `ownerKey`; comprueba el hash de propietario en `perfiles_publicos/{username}`. Genera un código aleatorio de 16 caracteres hexadecimales, válido durante 5 minutos y de un solo uso. Limita la generación a una solicitud cada 30 segundos por perfil.
+- `exchange`: llamada servidor a servidor desde el conector/plugin. Recibe un código aleatorio de 64 bits y devuelve un token aleatorio de 256 bits. Limita los intentos de canje a 12 por minuto y dirección de origen; solo guarda un hash de esa dirección para aplicar el límite. El código se reclama mediante una transacción atómica y no puede canjearse dos veces.
 - `dashboard`: requiere `Authorization: Bearer <access_token>`. Devuelve únicamente estadísticas públicas del perfil y los datos de aprendizaje sincronizados para ese mismo perfil.
 - `sync`: llamada desde TECNOVARA con la clave de propietario. Guarda una lista permitida de cursos completados/en progreso y la fecha de última actividad.
 - `revoke`: llamada desde TECNOVARA con la clave de propietario. Revoca todos los tokens del perfil.
@@ -21,8 +21,9 @@ Ruta: `POST /api/chatgpt-dashboard`
 - `chatgpt_dashboard/users/{username}/{sha256(access_token)}`
 - `chatgpt_dashboard/data/{username}`
 - `chatgpt_dashboard/code_rate/{username}`
+- `chatgpt_dashboard/exchange_rate/{sha256(direccion_de_origen)}`
 
-Los códigos y tokens en claro no se almacenan en Firebase. El token de acceso se muestra una sola vez al servicio de conexión y nunca se devuelve desde la API del navegador.
+Los códigos y tokens en claro no se almacenan en Firebase. Los códigos tienen 64 bits de entropía y los intentos de canje se limitan para dificultar la adivinación. El token de acceso se muestra una sola vez al servicio de conexión y nunca se devuelve desde la API del navegador.
 
 ### Límites conocidos que deben resolverse en las siguientes etapas
 
@@ -39,7 +40,7 @@ Los códigos y tokens en claro no se almacenan en Firebase. El token de acceso s
 - Un token solo lee los datos del perfil vinculado.
 - Un token revocado o vencido no permite consultar el Dashboard.
 - Un perfil no puede sincronizar ni revocar datos de otro perfil.
-- Los valores no permitidos y los IDs de curso desconocidos se descartan.
+- Los valores no permitidos y los IDs de curso desconocidos se descartan. Los IDs permitidos deben coincidir con `data-course` en las páginas reales de finalización.
 - Las rutas de opiniones, reportes, amistades y administración no se modifican.
 
 ### Seguridad
