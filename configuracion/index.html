@@ -78,10 +78,31 @@
       <p class="privacy">El archivo se genera en tu dispositivo. No lo compartas públicamente: puede contener tu nombre y tus preferencias. Al importar, se reemplazarán esos datos y el progreso de cursos por los del archivo; el resto de la configuración no se modificará.</p>
     </section>
 
+
+    <section class="panel backup-panel" id="chatgpt-dashboard-panel" aria-labelledby="chatgpt-dashboard-title">
+      <p class="eyebrow">INTEGRACIONES</p>
+      <h2 id="chatgpt-dashboard-title">Conectar con ChatGPT</h2>
+      <p>Vincula tu perfil para consultar desde ChatGPT tus cursos completados, cursos en progreso, XP, racha y semanas perfectas.</p>
+      <div class="backup-actions">
+        <button class="primary" id="chatgpt-generate" type="button">Generar código de conexión</button>
+        <button class="secondary" id="chatgpt-revoke" type="button">Revocar conexiones</button>
+      </div>
+      <p id="chatgpt-status" class="status" role="status" aria-live="polite">La conexión aún no se ha configurado.</p>
+      <div id="chatgpt-code-area" hidden>
+        <p><strong>Tu código temporal</strong></p>
+        <p><code id="chatgpt-code" style="display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:1.2rem;letter-spacing:.12em;user-select:all"></code></p>
+        <button class="secondary" id="chatgpt-copy" type="button">Copiar código</button>
+        <small>Caduca en cinco minutos y solo puede utilizarse una vez. No compartas este código con otras personas.</small>
+      </div>
+      <p class="privacy">ChatGPT tendrá permiso de solo lectura para consultar las estadísticas y el progreso sincronizado de este perfil. Tu clave privada de propietario nunca se comparte.</p>
+    </section>
+
     <p class="back"><a href="/cursos/">← Volver a los cursos</a></p>
   </main>
   <script src="/configuracion/configuracion.js" defer></script>
   <script src="/configuracion/respaldo.js" defer></script>
+  <script src="/assets/chatgpt-dashboard-sync.js" defer></script>
+  <script src="/configuracion/chatgpt-dashboard.js" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
