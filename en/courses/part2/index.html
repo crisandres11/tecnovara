@@ -50,6 +50,8 @@ a.curso:hover{border-color:var(--acc)}
 .resultados-filtro{grid-column:1/-1;margin:0;color:var(--mut);font-size:15px}
 .curso[hidden]{display:none!important}
 @media(max-width:640px){.filtros{grid-template-columns:1fr}}
+/* Glass + iPhone finish, aligned with the Spanish catalog */
+:root{--bg:#edf3fc;--surf:rgba(255,255,255,.72);--ink:#14213d;--mut:#596783;--line:rgba(123,145,185,.22);--acc:#315df5;--acc2:#ffd45c;--onacc:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1224;--surf:rgba(28,42,72,.72);--ink:#f4f6ff;--mut:#b5c0d8;--line:rgba(174,191,228,.17);--acc:#91aaff;--onacc:#101a35}}body{background:radial-gradient(ellipse at 12% 0%,rgba(93,137,255,.14),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(255,212,92,.12),transparent 28%),var(--bg);background-attachment:fixed}.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid var(--line)}.in{height:68px}.logo{letter-spacing:-.045em}main{padding-top:clamp(34px,6vw,66px)}h1{letter-spacing:-.055em}.lead{font-size:1.12rem;line-height:1.55}.filtros{background:var(--surf);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.62);border-radius:24px;box-shadow:0 14px 38px rgba(30,55,105,.07);padding:20px}.filtros input,.filtros select{border-radius:14px;background:rgba(255,255,255,.56);padding:13px 15px}.lista{gap:16px}.curso{position:relative;isolation:isolate;min-height:178px;background:var(--surf);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.68);border-radius:24px;padding:clamp(20px,3vw,30px);box-shadow:0 12px 34px rgba(29,48,89,.065);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.curso h2{font-size:clamp(1.25rem,2.6vw,1.65rem);letter-spacing:-.025em}.curso p{line-height:1.5}.tags li{border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.35);font-size:14px}.tags .free{background:rgba(255,212,92,.28);border-color:rgba(219,165,24,.35)}.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(49,93,245,.2);transition:filter .2s ease,transform .2s ease}a.curso:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 42%,var(--line));box-shadow:0 18px 42px rgba(29,48,89,.12)}a.curso:hover .go{filter:brightness(1.06);transform:translateX(2px)}.prog .bar{height:7px;border-radius:99px;background:rgba(125,145,180,.2)}.prog .bar i{border-radius:99px;background:linear-gradient(90deg,#24a879,#66d4a6)}@media(max-width:640px){.in{height:auto;min-height:62px;gap:12px}.curso{grid-template-columns:1fr;gap:16px}.go{justify-self:start}.filtros{padding:16px;border-radius:20px}}@media(hover:none){a.curso:hover{transform:none}}@media(prefers-reduced-motion:reduce){.curso,.go{transition:none}}
 </style>
   <link rel="stylesheet" href="/tecnotin.css">
 </head>
@@ -126,6 +128,7 @@ a.curso:hover{border-color:var(--acc)}
     </li>
     <li><a class="curso" href="/en/gemininotebookcourse/" data-platform="Google Gemini" data-key="tecnovara-gemini" data-total="5"><div><h2>Gemini Notebook Course: How to Research and Study with AI</h2><p>Learn how to create a notebook in Gemini Notebook and use AI to research or study a topic, step by step.</p><ul class="tags"><li>Digital tools</li><li>Beginner</li><li>Self-paced</li><li>5 lessons</li><li class="free">100% free</li></ul><div class="prog" aria-live="polite"></div><div class="valora" data-rating="gemini-notebook" data-readonly="1"></div></div><span class="go">Start course</span></a></li>
   <li><a class="curso" href="/en/chatgptcourse/summarize-document/" data-platform="ChatGPT" data-key="tecnovara-chatgpt-resumen" data-total="6"><div><h2>ChatGPT Course: How to Summarize a Document</h2><p>Learn to request a clear summary, choose a format, check the information, and use AI responsibly.</p><ul class="tags"><li>Artificial intelligence</li><li>Level 2</li><li>Self-paced</li><li>6 lessons</li><li class="free">100% free</li></ul><div class="prog" aria-live="polite"></div><div class="valora" data-rating="chatgpt-resumir-documento" data-readonly="1"></div></div><span class="go">Start course</span></a></li>
+  <li><a class="curso" href="/en/spotifycourse/" data-platform="Spotify" data-key="tecnovara-spotify" data-total="8"><div><h2>Spotify Course: How to Use Spotify</h2><p>Learn to organize playlists, discover music, manage your library, control playback, and use Spotify Connect.</p><ul class="tags"><li>Digital tools</li><li>Level 2</li><li>Self-paced</li><li>8 lessons</li><li class="free">100% free</li></ul><div class="prog" aria-live="polite"></div><div class="valora" data-rating="spotify-nivel-2" data-readonly="1"></div></div><span class="go">Start course</span></a></li>
 </ul>
 
 
@@ -137,12 +140,13 @@ document.querySelectorAll("a.curso[data-key]").forEach(function(a){
     var st=JSON.parse(localStorage.getItem(a.dataset.key)||"null");
     if(!st||!Array.isArray(st.done)||!st.done.length)return;
     var total=+a.dataset.total,n=Math.min(st.done.length,total);
-    var ok=n>=total&&st.quiz&&st.quiz.fin&&st.quiz.fin.pass;
+    var ok=n>=total&&((st.quiz&&st.quiz.fin&&st.quiz.fin.pass)||st.passed);
     var p=a.querySelector(".prog"),bar=document.createElement("div"),i=document.createElement("i"),t=document.createElement("span");
     bar.className="bar";i.style.width=Math.round(n/total*100)+"%";bar.appendChild(i);
-    t.textContent=n+" de "+total+" lecciones"+(ok?" · ✓ Completado":"");
+    var english=document.documentElement.lang.toLowerCase().startsWith("en");
+    t.textContent=english?(n+" of "+total+" lessons"+(ok?" · ✓ Completed":"")):(n+" de "+total+" lecciones"+(ok?" · ✓ Completado":""));
     p.appendChild(bar);p.appendChild(t);
-    a.querySelector(".go").textContent=ok?"Repasar curso":"Continue course";
+    a.querySelector(".go").textContent=ok?(english?"Review course":"Repasar curso"):(english?"Continue course":"Continuar curso");
   }catch(e){}
 });
 </script>
