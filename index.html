@@ -112,6 +112,14 @@
     .newyear-dialog p{margin:0 auto 24px;max-width:39ch;color:var(--mut)}
     .newyear-dialog .btn{min-width:155px}
     @media(prefers-reduced-motion:no-preference){.newyear-dialog[open] .newyear-content{animation:newyearIn .45s cubic-bezier(.2,.7,.2,1) both}@keyframes newyearIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}}
+    .launch-countdown{max-width:1060px;margin:0 auto 34px;padding:0 20px}
+    .launch-countdown-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 26px;border:1px solid rgba(255,255,255,.78);border-radius:24px;background:linear-gradient(120deg,rgba(255,255,255,.76),rgba(226,235,255,.58));box-shadow:0 18px 48px rgba(29,48,89,.09);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%)}
+    :root[data-theme=dark] .launch-countdown-card{background:linear-gradient(120deg,rgba(25,38,68,.82),rgba(36,51,91,.72));border-color:rgba(255,255,255,.16)}
+    .launch-countdown-copy{min-width:0}.launch-countdown-copy strong{display:block;font:700 clamp(1.15rem,3vw,1.55rem)/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.025em}.launch-countdown-copy span{display:block;margin-top:5px;color:var(--mut);font-size:.92rem}
+    .launch-countdown-clock{display:flex;gap:9px;flex:none}.launch-countdown-unit{min-width:62px;padding:9px 8px;text-align:center;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.48)}:root[data-theme=dark] .launch-countdown-unit{background:rgba(255,255,255,.06)}
+    .launch-countdown-unit b{display:block;font:700 1.55rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}.launch-countdown-unit small{display:block;margin-top:4px;color:var(--mut);font-size:.7rem}
+    .launch-countdown-done{color:#16845a!important}
+    @media(max-width:650px){.launch-countdown-card{align-items:flex-start;flex-direction:column;padding:20px}.launch-countdown-clock{width:100%;gap:7px}.launch-countdown-unit{min-width:0;flex:1}.launch-countdown-unit b{font-size:1.35rem}}
     /* Animaciones de entrada y pequeños detalles de interacción */
     .js .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
     .js .reveal.visible { opacity:1; transform:translateY(0); }
@@ -288,6 +296,20 @@
       <span class="float-chip chip-one">Aprende ✨</span><span class="float-chip chip-two">A tu ritmo</span>
     </div>
   </div>
+  <section class="launch-countdown" aria-label="Cuenta regresiva para la mejora oficial de TECNOVARA">
+    <div class="launch-countdown-card">
+      <div class="launch-countdown-copy">
+        <strong>Mejora completa oficial de Tecnovara</strong>
+        <span id="launch-countdown-status">La cuenta regresiva termina el 2 de enero de 2027.</span>
+      </div>
+      <div class="launch-countdown-clock" id="launch-countdown-clock" role="timer" aria-label="Tiempo restante">
+        <div class="launch-countdown-unit"><b id="launch-days">--</b><small>DÍAS</small></div>
+        <div class="launch-countdown-unit"><b id="launch-hours">--</b><small>HORAS</small></div>
+        <div class="launch-countdown-unit"><b id="launch-minutes">--</b><small>MIN</small></div>
+        <div class="launch-countdown-unit"><b id="launch-seconds">--</b><small>SEG</small></div>
+      </div>
+    </div>
+  </section>
   <section id="que-es" class="alt-bg reveal">
     <div class="wrap">
       <h2>¿Qué es TECNOVARA?</h2>
@@ -379,6 +401,37 @@
   <button class="btn" id="cinst" type="button">Entendido</button>
 </dialog>
 <script>
+(function () {
+  const ids = ["days","hours","minutes","seconds"];
+  const nodes = ids.map(function (part) { return document.getElementById("launch-" + part); });
+  const status = document.getElementById("launch-countdown-status");
+  const clock = document.getElementById("launch-countdown-clock");
+  if (!status || !clock || nodes.some(function (node) { return !node; })) return;
+  // El plazo comprende todo el 2 de enero, según la hora local del visitante.
+  const deadline = new Date(2027, 0, 3, 0, 0, 0, 0).getTime();
+  function updateCountdown() {
+    const remaining = Math.max(0, deadline - Date.now());
+    if (remaining === 0) {
+      clock.hidden = true;
+      status.textContent = "¡La mejora completa oficial de TECNOVARA ya está aquí!";
+      status.classList.add("launch-countdown-done");
+      return false;
+    }
+    const values = [
+      Math.floor(remaining / 86400000),
+      Math.floor((remaining % 86400000) / 3600000),
+      Math.floor((remaining % 3600000) / 60000),
+      Math.floor((remaining % 60000) / 1000)
+    ];
+    nodes.forEach(function (node, index) { node.textContent = String(values[index]).padStart(2, "0"); });
+    return true;
+  }
+  if (updateCountdown()) {
+    const timer = window.setInterval(function () {
+      if (!updateCountdown()) window.clearInterval(timer);
+    }, 1000);
+  }
+})();
 (function () {
   const dialogo = document.getElementById("newyear-dialog");
   const cerrar = document.getElementById("newyear-close");
