@@ -103,6 +103,15 @@
     dialog::backdrop { background:rgba(0,0,0,.5); }
     dialog h2 { font-size:1.5rem; margin-bottom:8px; }
 
+    .newyear-dialog{max-width:520px;padding:0;overflow:hidden;text-align:center;border-radius:28px;border:1px solid rgba(255,255,255,.78);background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(231,238,255,.88));box-shadow:0 28px 90px rgba(15,28,70,.28)}
+    :root[data-theme=dark] .newyear-dialog{background:linear-gradient(145deg,rgba(31,46,83,.97),rgba(22,34,64,.97));border-color:rgba(255,255,255,.18)}
+    .newyear-dialog::backdrop{background:rgba(8,16,38,.58);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+    .newyear-content{padding:clamp(28px,6vw,44px)}
+    .newyear-spark{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:21px;background:linear-gradient(145deg,#fff0b8,#ffcf4d);color:#624500;font-size:32px;box-shadow:0 12px 28px rgba(207,153,0,.2)}
+    .newyear-dialog h2{margin:0 0 12px;font-size:clamp(1.8rem,6vw,2.45rem);letter-spacing:-.04em}
+    .newyear-dialog p{margin:0 auto 24px;max-width:39ch;color:var(--mut)}
+    .newyear-dialog .btn{min-width:155px}
+    @media(prefers-reduced-motion:no-preference){.newyear-dialog[open] .newyear-content{animation:newyearIn .45s cubic-bezier(.2,.7,.2,1) both}@keyframes newyearIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}}
     /* Animaciones de entrada y pequeños detalles de interacción */
     .js .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
     .js .reveal.visible { opacity:1; transform:translateY(0); }
@@ -351,6 +360,14 @@
   </section>
 </main>
 <footer><div class="wrap"><p><b>TECNOVARA</b> · Academia Digital</p><p>Aprende. Descubre. Progresa.</p><p>Proyecto educativo independiente y gratuito.</p><p><a href="/noticias/">Noticias</a> · <a href="/historia/">Historia</a> · <a href="/contacto/">Contacto</a></p></div></footer>
+<dialog id="newyear-dialog" class="newyear-dialog" aria-labelledby="newyear-title" aria-describedby="newyear-message">
+  <div class="newyear-content">
+    <div class="newyear-spark" aria-hidden="true">✦</div>
+    <h2 id="newyear-title">¡Feliz año nuevo!</h2>
+    <p id="newyear-message">TECNOVARA te desea un excelente 2027, lleno de nuevos aprendizajes, oportunidades y proyectos por descubrir. ¡Gracias por ser parte de esta comunidad!</p>
+    <button class="btn" id="newyear-close" type="button">¡Vamos a aprender!</button>
+  </div>
+</dialog>
 <dialog id="dinst" aria-labelledby="tdinst">
   <h2 id="tdinst">Instalar TECNOVARA</h2>
   <p>Tu navegador no mostró la instalación automática. Prueba así:</p>
@@ -362,6 +379,30 @@
   <button class="btn" id="cinst" type="button">Entendido</button>
 </dialog>
 <script>
+(function () {
+  const dialogo = document.getElementById("newyear-dialog");
+  const cerrar = document.getElementById("newyear-close");
+  if (!dialogo || !cerrar || typeof dialogo.showModal !== "function") return;
+  const ahora = new Date();
+  const inicio = new Date(2026, 11, 31);
+  const fin = new Date(2027, 0, 8);
+  if (ahora < inicio || ahora >= fin) return;
+  let visto = false;
+  try { visto = localStorage.getItem("tecnovara-feliz-ano-nuevo-2027") === "1"; } catch (e) {}
+  if (visto) return;
+  dialogo.showModal();
+  function cerrarVentana() {
+    try { localStorage.setItem("tecnovara-feliz-ano-nuevo-2027", "1"); } catch (e) {}
+    dialogo.close();
+  }
+  cerrar.addEventListener("click", cerrarVentana);
+  dialogo.addEventListener("click", function (evento) {
+    if (evento.target === dialogo) cerrarVentana();
+  });
+  dialogo.addEventListener("close", function () {
+    try { localStorage.setItem("tecnovara-feliz-ano-nuevo-2027", "1"); } catch (e) {}
+  }, { once:true });
+})();
 (function () {
   const selector = document.getElementById("tema");
   const raiz = document.documentElement;
