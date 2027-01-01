@@ -173,7 +173,7 @@ document.querySelectorAll("a.curso[data-key]").forEach(function(a){
     var st=JSON.parse(localStorage.getItem(a.dataset.key)||"null");
     if(!st||!Array.isArray(st.done)||!st.done.length)return;
     var total=+a.dataset.total,n=Math.min(st.done.length,total);
-    var ok=n>=total&&st.quiz&&st.quiz.fin&&st.quiz.fin.pass;
+    var ok=n>=total&&((st.quiz&&st.quiz.fin&&st.quiz.fin.pass)||st.passed);
     var p=a.querySelector(".prog"),bar=document.createElement("div"),i=document.createElement("i"),t=document.createElement("span");
     bar.className="bar";i.style.width=Math.round(n/total*100)+"%";bar.appendChild(i);
     t.textContent=n+" de "+total+" lecciones"+(ok?" · ✓ Completado":"");
