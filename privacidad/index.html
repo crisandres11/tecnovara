@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidad · TECNOVARA</title>
+  <meta name="description" content="Conoce cómo TECNOVARA guarda y utiliza la información del navegador, las copias de seguridad y los servicios de la plataforma.">
+  <link rel="canonical" href="https://tecnovara.vercel.app/privacidad/">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("tecnovara-tema");
+      if (savedTheme === "dark" || savedTheme === "light") document.documentElement.setAttribute("data-theme", savedTheme);
+    } catch (e) {}
+  </script>
+  <script src="/lang-float.js" defer></script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/assets/glass-global.css">
+  <style>
+    :root{--bg:#f4f6fb;--surf:#fff;--ink:#14213d;--mut:#4d5a78;--line:#d9dfec;--acc:#2f5bff;--acc2:#ffc93c}
+    @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1730;--surf:#18223f;--ink:#eef1fa;--mut:#a9b4d0;--line:#2c3860;--acc:#91a7ff}}
+    :root[data-theme=dark]{--bg:#0f1730;--surf:#18223f;--ink:#eef1fa;--mut:#a9b4d0;--line:#2c3860;--acc:#91a7ff;color-scheme:dark}
+    :root[data-theme=light]{color-scheme:light}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Source Sans 3",system-ui,sans-serif}
+    a{color:var(--acc)}
+    .top{padding:15px max(22px,calc((100% - 980px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .logo{font:700 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--ink)}
+    .top nav{display:flex;gap:18px;flex-wrap:wrap}.top nav a{text-decoration:none;font-weight:600}
+    main{width:min(900px,calc(100% - 36px));margin:48px auto 70px}
+    .intro{margin-bottom:25px}.eyebrow{font-size:.78rem;letter-spacing:.13em;font-weight:700;color:var(--acc);text-transform:uppercase;margin:0 0 8px}
+    h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+    h1{font-size:clamp(2.2rem,6vw,3.5rem);margin:0 0 12px;letter-spacing:-.04em}
+    h2{font-size:1.35rem;margin:0 0 12px}
+    .updated{color:var(--mut);font-size:.92rem}
+    .policy-section{padding:25px 28px;margin:18px 0;background:var(--tv-glass);border:1px solid var(--tv-glass-line);border-radius:25px;box-shadow:var(--tv-glass-shadow);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+    .policy-section p:last-child,.policy-section ul:last-child{margin-bottom:0}
+    .highlight{border-left:4px solid var(--acc);padding-left:17px}
+    .free-note{border-left-color:#25a56a}
+    li{margin:.45em 0}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-flex;padding:11px 19px;text-decoration:none;font-weight:700;border-radius:999px;background:var(--acc);color:white}
+    .btn.alt{background:transparent;color:var(--acc);border:1px solid var(--line)}
+    footer{text-align:center;padding:24px;color:var(--mut);border-top:1px solid var(--line);font-size:.94rem}
+    @media(max-width:600px){.top{padding:14px 18px}main{margin-top:32px}.policy-section{padding:21px 19px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/">TECNO<b>VARA</b></a>
+    <nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/cursos/">Cursos</a><a href="/contacto/">Contacto</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="eyebrow">Transparencia y confianza</p>
+      <h1>Política de privacidad</h1>
+      <p>En TECNOVARA queremos que sepas qué información se utiliza y dónde se guarda cuando visitas y utilizas la plataforma.</p>
+      <p class="updated">Última actualización: 1 de enero de 2027.</p>
+    </div>
+
+    <section class="policy-section">
+      <h2>1. ¿Dónde se guardan tus datos?</h2>
+      <p>La información de tu experiencia de aprendizaje —por ejemplo, preferencias de Tecnotín, nombre o alias, habilidades, cursos completados y otros datos de progreso que utilice la plataforma— se guarda principalmente en el almacenamiento local de tu navegador o dispositivo. Esto significa que, en general, esos datos permanecen en el navegador donde los generaste y no se sincronizan automáticamente con otros dispositivos.</p>
+      <p>Si borras los datos del sitio, limpias el almacenamiento del navegador, cambias de navegador o utilizas otro dispositivo, podrías perder el acceso a esa información local.</p>
+    </section>
+
+    <section class="policy-section highlight">
+      <h2>2. Cómo trasladar tus datos a otro dispositivo o navegador</h2>
+      <p>Para conservar tu progreso al cambiar de dispositivo o navegador, debes crear una copia de seguridad desde <a href="/configuracion/">Configuración</a>:</p>
+      <ol>
+        <li>Abre TECNOVARA y entra en <a href="/configuracion/">Configuración</a>.</li>
+        <li>En «Copia de seguridad y transferencia», selecciona «Descargar copia JSON».</li>
+        <li>Guarda el archivo descargado en un lugar seguro.</li>
+        <li>En el nuevo dispositivo o navegador, abre TECNOVARA, entra en Configuración y selecciona «Importar copia JSON».</li>
+        <li>Elige el archivo que descargaste para recuperar los datos incluidos en la copia.</li>
+      </ol>
+      <p>La copia incluye los datos que se indican en Configuración, como plataformas, nombre, habilidades y cursos completados. Al importarla, esos datos y el progreso de cursos se reemplazan por los contenidos del archivo; no se trata de una sincronización automática.</p>
+      <p><strong>Cuida tu archivo:</strong> puede contener información personal, como tu nombre y preferencias. No lo publiques ni lo compartas con personas que no sean de confianza.</p>
+    </section>
+
+    <section class="policy-section free-note">
+      <h2>3. Todos los servicios de TECNOVARA son gratuitos</h2>
+      <p><strong>Todos los servicios y cursos ofrecidos por TECNOVARA son gratuitos.</strong> No hay pagos, suscripciones ni cobros posteriores para acceder a los contenidos de la plataforma.</p>
+      <p>La etiqueta «100 % gratuito» que aparece en algunas tarjetas de cursos es un elemento visual de diseño para destacar que el aprendizaje no tiene costo. No significa que exista un precio oculto ni que después aparezca un cobro, por ejemplo, de $1.000 pesos.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2>4. Servicios técnicos y datos de funcionamiento</h2>
+      <p>TECNOVARA utiliza servicios de terceros para funcionar y mantener el sitio disponible. Por ejemplo, el alojamiento y las estadísticas del sitio se gestionan mediante Vercel. Estos servicios pueden procesar información técnica de navegación, como datos de solicitudes, dispositivo o visitas, de acuerdo con sus propias políticas de privacidad.</p>
+      <p>Si activas las notificaciones de estudio, algunos datos técnicos de la suscripción y las preferencias necesarias para enviar esos avisos se procesan mediante el servicio de notificaciones de TECNOVARA. Esta información no forma parte de la copia JSON de progreso descrita anteriormente.</p>
+      <p>Los cursos pueden mencionar o enlazar servicios externos —como Canva o Google—. Si decides visitar o utilizar esos servicios, el tratamiento de tus datos se rige por las políticas de sus respectivos proveedores.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2>5. Cómo puedes gestionar tu información</h2>
+      <ul>
+        <li>Puedes revisar las opciones disponibles en <a href="/configuracion/">Configuración</a>.</li>
+        <li>Puedes descargar una copia de los datos de aprendizaje que admite la herramienta de respaldo.</li>
+        <li>Puedes borrar los datos locales de TECNOVARA desde los ajustes de tu navegador. Ten presente que esto puede eliminar tu progreso guardado en ese navegador.</li>
+        <li>Puedes desactivar las notificaciones desde Configuración o desde los permisos del navegador.</li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>6. Cambios y contacto</h2>
+      <p>Esta política puede actualizarse si TECNOVARA incorpora nuevas funciones o cambia la forma en que opera. La fecha de última actualización aparecerá al comienzo de esta página.</p>
+      <p>Si tienes preguntas sobre esta política o sobre el funcionamiento de tus datos, puedes escribirnos desde la página de contacto.</p>
+      <div class="actions"><a class="btn" href="/contacto/">Ir a Contacto</a><a class="btn alt" href="/configuracion/">Abrir Configuración</a></div>
+    </section>
+  </main>
+  <footer><p><strong>TECNOVARA</strong> · Academia Digital gratuita e independiente</p><p><a href="/">Inicio</a> · <a href="/cursos/">Cursos</a> · <a href="/privacidad/">Política de privacidad</a> · <a href="/contacto/">Contacto</a></p></footer>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
